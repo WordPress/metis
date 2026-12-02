@@ -37,7 +37,7 @@
                 - 'assets/fonts/**'
                 - 'assets/images/**'
                 - 'assets/audio/**'
-                - 'screenshot.png'
+                - 'screenshot.*'
 
 # Existing repo labels, mapped to the files that fit them.
 
