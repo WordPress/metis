@@ -23,6 +23,10 @@
     - changed-files:
           - any-glob-to-any-file: 'assets/css/**'
 
+'[Area] Style variations':
+    - changed-files:
+          - any-glob-to-any-file: 'styles/**'
+
 '[Area] Theme Functions':
     - changed-files:
           - any-glob-to-any-file: 'functions.php'
