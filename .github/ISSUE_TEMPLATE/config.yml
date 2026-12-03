@@ -1,4 +1,4 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
   - name: Block editor bugs and ideas
     url: https://github.com/WordPress/gutenberg/issues/new/choose
