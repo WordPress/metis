@@ -5,11 +5,14 @@
  * Categories: posts
  * Block Types: core/query
  * Description: An archive section opened by a large title, listing posts as magazine rows.
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:group {"metadata":{"name":"Posts with title, magazine archive"},"align":"wide","style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","justifyContent":"center"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"metadata":{"name":"Eyebrow"},"align":"wide","className":"is-style-eyebrow"} -->
-<h2 class="is-style-eyebrow wp-block-heading alignwide"><?php esc_html_e('The Almanac Archive', 'metis');?></h2>
+<h2 class="is-style-eyebrow wp-block-heading alignwide"><?php esc_html_e( 'The Almanac Archive', 'metis' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:query {"queryId":4,"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":null,"parents":[],"excludeCurrent":null},"metadata":{"name":"Posts, media columns"},"align":"wide","layout":{"type":"default"}} -->
@@ -48,7 +51,7 @@
 
 <!-- wp:query-no-results {"align":"wide"} -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e('Sorry, but nothing was found. Please try a search with different keywords.', 'metis');?></p>
+<p><?php esc_html_e( 'Sorry, but nothing was found. Please try a search with different keywords.', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:group --></div>

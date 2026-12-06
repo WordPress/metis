@@ -14,6 +14,9 @@
  * design itself lives in theme.json.
  */
 if ( ! function_exists( 'metis_editor_style' ) ) :
+	/**
+	 * Load the editor stylesheet.
+	 */
 	function metis_editor_style() {
 		add_editor_style( 'assets/css/editor-style.css' );
 	}
@@ -21,6 +24,9 @@ endif;
 add_action( 'after_setup_theme', 'metis_editor_style' );
 
 if ( ! function_exists( 'metis_styles' ) ) :
+	/**
+	 * Enqueue the theme stylesheet.
+	 */
 	function metis_styles() {
 		$src = SCRIPT_DEBUG ? 'style.css' : 'style.min.css';
 
@@ -49,6 +55,9 @@ add_action( 'wp_enqueue_scripts', 'metis_styles' );
  *   renders it natively and every property stays editable per block.
  */
 if ( ! function_exists( 'metis_block_styles' ) ) :
+	/**
+	 * Register the theme's block styles.
+	 */
 	function metis_block_styles() {
 		register_block_style(
 			'core/button',
@@ -107,6 +116,9 @@ add_action( 'init', 'metis_block_styles' );
  * element is invisible. Core prints duotone filters the same way.
  */
 if ( ! function_exists( 'metis_motion_blur_svg' ) ) :
+	/**
+	 * Print the SVG filter behind the metis-motion-blur class.
+	 */
 	function metis_motion_blur_svg() {
 		echo '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="metis-motion-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12 0" /></filter></svg>';
 	}
@@ -119,6 +131,9 @@ add_action( 'wp_body_open', 'metis_motion_blur_svg' );
  * Slugs match the `Categories:` headers the patterns already use.
  */
 if ( ! function_exists( 'metis_pattern_categories' ) ) :
+	/**
+	 * Register the pattern categories the theme's patterns declare.
+	 */
 	function metis_pattern_categories() {
 		$categories = array(
 			'about'          => __( 'About', 'metis' ),
@@ -147,6 +162,9 @@ add_action( 'init', 'metis_pattern_categories' );
  * to sit beside the Comments Link block, which keeps showing the count.
  */
 if ( ! function_exists( 'metis_comments_cta_binding' ) ) :
+	/**
+	 * Register the comments call-to-action binding source.
+	 */
 	function metis_comments_cta_binding() {
 		register_block_bindings_source(
 			'metis/comments-cta',
@@ -176,6 +194,9 @@ add_action( 'init', 'metis_comments_cta_binding' );
  * script shows the same name in the canvas.
  */
 if ( ! function_exists( 'metis_site_title_binding' ) ) :
+	/**
+	 * Register the site name binding source.
+	 */
 	function metis_site_title_binding() {
 		register_block_bindings_source(
 			'metis/site-title',
@@ -191,6 +212,9 @@ endif;
 add_action( 'init', 'metis_site_title_binding' );
 
 if ( ! function_exists( 'metis_site_title_binding_editor' ) ) :
+	/**
+	 * Register the site title binding source in the editor.
+	 */
 	function metis_site_title_binding_editor() {
 		wp_add_inline_script(
 			'wp-blocks',
@@ -200,18 +224,21 @@ if ( ! function_exists( 'metis_site_title_binding_editor' ) ) :
 endif;
 add_action( 'enqueue_block_editor_assets', 'metis_site_title_binding_editor' );
 
-/**
- * Let file-based Playlist tracks render on the front end.
- *
- * The Playlist block's render callback skips any track without an
- * attachment id and returns nothing when no tracks survive — but a
- * theme pattern can only ship file URLs, never media-library ids.
- * Give id-less tracks with a source a placeholder id; the callback
- * only checks that it is non-empty, and every rendered value comes
- * from the track's own attributes. Remove once fixed upstream:
- * https://github.com/WordPress/gutenberg/issues/83857
- */
 if ( ! function_exists( 'metis_playlist_track_placeholder_id' ) ) :
+	/**
+	 * Let file-based Playlist tracks render on the front end.
+	 *
+	 * The Playlist block's render callback skips any track without an
+	 * attachment id and returns nothing when no tracks survive — but a
+	 * theme pattern can only ship file URLs, never media-library ids.
+	 * Give id-less tracks with a source a placeholder id; the callback
+	 * only checks that it is non-empty, and every rendered value comes
+	 * from the track's own attributes. Remove once fixed upstream:
+	 * https://github.com/WordPress/gutenberg/issues/83857
+	 *
+	 * @param array $parsed_block The parsed block.
+	 * @return array The parsed block, with placeholder ids added.
+	 */
 	function metis_playlist_track_placeholder_id( $parsed_block ) {
 		if ( ! empty( $parsed_block['innerBlocks'] ) ) {
 			foreach ( $parsed_block['innerBlocks'] as $i => $inner_block ) {
@@ -237,6 +264,9 @@ add_filter( 'render_block_data', 'metis_playlist_track_placeholder_id' );
  * core's are dropped and the heading collapses back to one.
  */
 if ( ! function_exists( 'metis_collapse_posts_patterns' ) ) :
+	/**
+	 * Unregister core's generic Query Loop patterns.
+	 */
 	function metis_collapse_posts_patterns() {
 		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
 			$categories = (array) ( $pattern['categories'] ?? array() );
@@ -248,17 +278,21 @@ if ( ! function_exists( 'metis_collapse_posts_patterns' ) ) :
 endif;
 add_action( 'init', 'metis_collapse_posts_patterns', 20 );
 
-/**
- * Dark Mode switch: a per-visitor switch to the colours of the Cimmeria style.
- *
- * Add the class metis-mode-toggle to a Group, such as one holding an Icon, to
- * make it the switch; this filter gives it the role, focus and label of a
- * button. A click sets a flag on <html> that swaps the palette for that
- * visitor only and stays on across every page until the next click, including
- * pages without the switch. Turning it off brings back the site's own style.
- * Colours are read from styles/cimmeria.json.
- */
 if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
+	/**
+	 * Dark Mode switch: a per-visitor switch to the colours of the Cimmeria style.
+	 *
+	 * Add the class metis-mode-toggle to a Group, such as one holding an Icon, to
+	 * make it the switch; this filter gives it the role, focus and label of a
+	 * button. A click sets a flag on <html> that swaps the palette for that
+	 * visitor only and stays on across every page until the next click, including
+	 * pages without the switch. Turning it off brings back the site's own style.
+	 * Colours are read from styles/cimmeria.json.
+	 *
+	 * @param string $block_content The block content.
+	 * @param array  $block         The block.
+	 * @return string The block content, with the toggle attributes added.
+	 */
 	function metis_mode_toggle_render( $block_content, $block ) {
 		if ( ! str_contains( $block['attrs']['className'] ?? '', 'metis-mode-toggle' ) ) {
 			return $block_content;
@@ -276,6 +310,11 @@ endif;
 add_filter( 'render_block_core/group', 'metis_mode_toggle_render', 10, 2 );
 
 if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
+	/**
+	 * Get the Dark Mode colours from styles/cimmeria.json.
+	 *
+	 * @return array The colour settings, or an empty array.
+	 */
 	function metis_mode_toggle_colors() {
 		// Called twice per page (wp_head and wp_body_open), so read the file once.
 		static $colors = null;
@@ -288,16 +327,19 @@ if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 endif;
 
 if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
+	/**
+	 * Print the Dark Mode styles and toggle script in the page head.
+	 */
 	function metis_mode_toggle_head() {
 		$colors = metis_mode_toggle_colors();
 		$css    = 'color-scheme:dark;--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
 		foreach ( $colors['palette'] ?? array() as $color ) {
-			$css .= "--wp--preset--color--{$color['slug']}:{$color['color']};";
+			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
 		foreach ( $colors['gradients'] ?? array() as $gradient ) {
-			$css .= "--wp--preset--gradient--{$gradient['slug']}:{$gradient['gradient']};";
+			$css .= '--wp--preset--gradient--' . esc_attr( $gradient['slug'] ) . ':' . esc_attr( $gradient['gradient'] ) . ';';
 		}
-		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n";
+		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The <style> tag must not be escaped; every value inside $css is escaped with esc_attr() above and the whole string is passed through wp_strip_all_tags().
 		wp_print_inline_script_tag(
 			"(function(){var k='metis-mode',h=document.documentElement,s='.metis-mode-toggle';" .
 			"function sync(){document.querySelectorAll(s).forEach(function(b){b.setAttribute('aria-pressed',h.dataset.metisMode?'true':'false')})}" .
@@ -312,14 +354,14 @@ if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 endif;
 add_action( 'wp_head', 'metis_mode_toggle_head' );
 
-/**
- * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
- * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
- */
 if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
+	/**
+	 * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
+	 * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
+	 */
 	function metis_mode_toggle_svg() {
-		$duotone = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
-		$hex     = reset( $duotone )['colors'][1] ?? '#FFFFFF';
+		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
+		$hex               = reset( $duotone )['colors'][1] ?? '#FFFFFF';
 		list( $r, $g, $b ) = array_map(
 			static function ( $channel ) {
 				return round( $channel / 255, 3 );

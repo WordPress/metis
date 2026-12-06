@@ -5,7 +5,10 @@
  * Categories: posts
  * Block Types: core/query
  * Description: Small thumbnail rows of recent posts, for sidebars.
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:query {"queryId":7,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false,"taxQuery":null,"parents":[],"excludeCurrent":null},"metadata":{"name":"Posts, related sidebar","description":"Small thumbnail rows of recent posts, for sidebars."},"layout":{"type":"default"}} -->
 <div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->

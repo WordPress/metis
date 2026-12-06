@@ -1,0 +1,13 @@
+{
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"description": "Mëtis theme development dependencies.",
+	"name": "wordpress/metis",
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"wp-coding-standards/wpcs": "^3.0"
+	}
+}

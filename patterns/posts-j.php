@@ -5,7 +5,10 @@
  * Categories: posts
  * Block Types: core/query
  * Description: The four latest posts as a list, each with its image beside the title, categories, date, excerpt and a read-more link.
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:group {"tagName":"section","align":"wide","metadata":{"name":"Posts, magazine list"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:query {"queryId":5,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":false,"taxQuery":null,"parents":[],"excludeCurrent":null},"metadata":{"name":"Posts, magazine list","description":"The four latest posts as a list, each with its image beside the title, categories, date, excerpt and a read-more link."},"align":"wide","layout":{"type":"default"}} -->

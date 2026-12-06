@@ -5,7 +5,10 @@
  * Categories: posts
  * Block Types: core/query
  * Description: Recent posts as compact cards with cover, meta, title and excerpt; the middle card steps down on desktop.
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:group {"tagName":"section","align":"wide","metadata":{"name":"Posts, staggered cards"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:query {"queryId":7,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":false,"taxQuery":null,"parents":[],"excludeCurrent":null},"metadata":{"name":"Posts, log cards"},"align":"wide","layout":{"type":"default"}} -->
