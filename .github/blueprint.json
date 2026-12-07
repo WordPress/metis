@@ -25,6 +25,17 @@
 				"activate": true,
 				"targetFolderName": "metis"
 			}
+		},
+		{
+			"step": "resetData",
+			"contentTypes": [ "posts", "pages" ]
+		},
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/WordPress/metis/trunk/.github/metis-demo-content.xml"
+			}
 		}
 	]
 }
