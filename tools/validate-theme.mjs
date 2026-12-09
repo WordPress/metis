@@ -7,9 +7,8 @@
  * `npm run check`. Given file paths, it still reads the whole theme but only
  * reports problems in those files.
  *
- * It comes from Ipsum's bin/validate-theme.mjs. Ipsum's checks for
- * untranslated text and for "queryId" in Query blocks are left out until the
- * patterns pass them.
+ * It started as Ipsum's bin/validate-theme.mjs. Ipsum's check for
+ * untranslated text is left out until the patterns pass it.
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -89,6 +88,27 @@ const BLOCK_DELIMITER =
 	/<!--\s+(\/)?wp:([a-z][a-z0-9_-]*\/)?([a-z][a-z0-9_-]*)\s+({(?:(?=([^}]+|}+(?=})|(?!}\s+\/?-->)[^])*)\5|[^]*?)}\s+)?(\/)?-->/g;
 
 const PHP_SPAN = /<\?(?:php|=)[\s\S]*?(?:\?>|$)/g;
+
+/**
+ * The attribute that holds a media library item, by block. The item only
+ * exists on the site where the pattern was made.
+ */
+const MEDIA_ID_ATTRIBUTES = {
+	'core/audio': 'id',
+	'core/cover': 'id',
+	'core/file': 'id',
+	'core/gallery': 'ids',
+	'core/image': 'id',
+	'core/media-text': 'mediaId',
+	'core/video': 'id',
+};
+
+/**
+ * Media in a site's uploads folder, and the class that names a media library
+ * item. Both only work on the site where the pattern was made.
+ */
+const UPLOADS_URL = /https?:\/\/[^\s"'/]+\/wp-content\/uploads\/[^\s"'<>)]*/g;
+const MEDIA_CLASS = /\bwp-image-\d+\b/g;
 
 const BLOCK_GAP_POINTER = /^\/styles\/blocks\/[^/]+\/spacing\/blockGap(?=\/|$)/;
 
@@ -625,6 +645,18 @@ function validatePatternHeaders( slugPrefix ) {
 			);
 		}
 
+		if (
+			! /^(no|false)$/i.test( inserter?.value ?? '' ) &&
+			! categories?.value
+		) {
+			report(
+				file,
+				firstLine,
+				'pattern-header',
+				'Missing the "Categories" header. Patterns shown in the inserter need one, so they can be found.'
+			);
+		}
+
 		const viewportWidth = headers.get( 'viewport width' );
 		if ( viewportWidth && ! /^\d+$/.test( viewportWidth.value ) ) {
 			report(
@@ -649,12 +681,15 @@ function validatePatternHeaders( slugPrefix ) {
  */
 function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 	const open = [];
+	const queries = [];
+	let blocks = 0;
 
 	for ( const match of markup.text.matchAll( BLOCK_DELIMITER ) ) {
 		const [ , closer, namespace, name, json, , selfClosing ] = match;
 		const block = `${ namespace ?? 'core/' }${ name }`;
 		const label = `wp:${ namespace ?? '' }${ name }`;
 		const line = markup.line( match.index );
+		blocks++;
 
 		if ( closer ) {
 			const index = open.findLastIndex(
@@ -680,10 +715,6 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 			continue;
 		}
 
-		if ( ! selfClosing ) {
-			open.push( { block, label, line } );
-		}
-
 		let attributes = {};
 		if ( json ) {
 			try {
@@ -696,6 +727,28 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 					`"${ label }" has invalid attribute JSON: ${ error.message }`
 				);
 			}
+		}
+
+		let query;
+		if ( block === 'core/query' ) {
+			query = {
+				line,
+				custom: attributes.query?.inherit !== true,
+				queryId: attributes.queryId,
+				paginated: false,
+			};
+			queries.push( query );
+		}
+
+		if ( block === 'core/query-pagination' ) {
+			const parent = open.findLast( ( item ) => item.query )?.query;
+			if ( parent ) {
+				parent.paginated = true;
+			}
+		}
+
+		if ( ! selfClosing ) {
+			open.push( { block, label, line, query } );
 		}
 
 		const slug = typeof attributes.slug === 'string' ? attributes.slug : '';
@@ -749,12 +802,13 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 			}
 		}
 
-		if ( block === 'core/image' && 'id' in attributes ) {
+		const mediaId = MEDIA_ID_ATTRIBUTES[ block ];
+		if ( mediaId && mediaId in attributes ) {
 			report(
 				file,
 				line,
 				'editor-leftovers',
-				`Remove the media "id" from "${ label }".`
+				`Remove the media "${ mediaId }" from "${ label }".`
 			);
 		}
 	}
@@ -765,6 +819,93 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 			unclosed.line,
 			'block-markup',
 			`"${ unclosed.label }" is never closed.`
+		);
+	}
+
+	if ( ! blocks ) {
+		report( file, 1, 'block-markup', 'No blocks found.' );
+	}
+
+	checkQueryIds( file, queries );
+}
+
+/**
+ * Checks that the Query blocks in a file have a "queryId" only where they need
+ * one.
+ *
+ * Core reads the page number of a custom query, one that doesn't inherit the
+ * page's query, from `query-{queryId}-page`, or from `query-page` when it has
+ * no queryId. So when a page shows more than one custom query and one of them
+ * paginates, each custom query needs its own queryId, or they all change page
+ * together. Anywhere else the queryId is left over from the editor, which adds
+ * a fresh one when the block is inserted, while a fixed one can clash with
+ * another pattern's on the same page.
+ *
+ * @param {string}   file    Path relative to the theme root.
+ * @param {Object[]} queries The Query blocks in the file.
+ */
+function checkQueryIds( file, queries ) {
+	const custom = queries.filter( ( query ) => query.custom );
+	const needed =
+		custom.length > 1 && custom.some( ( query ) => query.paginated );
+	const used = new Map();
+
+	for ( const query of queries ) {
+		if ( ! needed || ! query.custom ) {
+			if ( query.queryId !== undefined ) {
+				report(
+					file,
+					query.line,
+					'editor-leftovers',
+					'Remove "queryId" from "wp:query". Only a page with more than one custom query and pagination needs one.'
+				);
+			}
+		} else if ( query.queryId === undefined ) {
+			report(
+				file,
+				query.line,
+				'query-id',
+				'"wp:query" needs a "queryId". This page has more than one custom query and pagination, so each custom query needs its own.'
+			);
+		} else if ( used.has( query.queryId ) ) {
+			report(
+				file,
+				query.line,
+				'query-id',
+				`"queryId" ${ query.queryId } is already used by the Query block on line ${ used.get(
+					query.queryId
+				) }. Each custom query on this page needs its own.`
+			);
+		} else {
+			used.set( query.queryId, query.line );
+		}
+	}
+}
+
+/**
+ * Checks for media that only works on the site where the pattern was made.
+ *
+ * @param {string} file   Path relative to the theme root.
+ * @param {Object} markup Result of stripPhp().
+ */
+function checkSiteMedia( file, markup ) {
+	for ( const match of markup.text.matchAll( UPLOADS_URL ) ) {
+		report(
+			file,
+			markup.line( match.index ),
+			'site-media',
+			`Use a file from the theme instead of ${ quote(
+				match[ 0 ]
+			) }, which only exists on the site it was uploaded to.`
+		);
+	}
+
+	for ( const match of markup.text.matchAll( MEDIA_CLASS ) ) {
+		report(
+			file,
+			markup.line( match.index ),
+			'editor-leftovers',
+			`Remove the "${ match[ 0 ] }" class, which names a media library item.`
 		);
 	}
 }
@@ -786,7 +927,10 @@ function validateBlockMarkup( slugPrefix, patternSlugs ) {
 		const source = read( file );
 
 		// "0" stands in for PHP output both inside and outside JSON strings.
-		checkBlocks( file, stripPhp( source, '0' ), slugPrefix, patternSlugs );
+		const markup = stripPhp( source, '0' );
+
+		checkBlocks( file, markup, slugPrefix, patternSlugs );
+		checkSiteMedia( file, markup );
 	}
 }
 
