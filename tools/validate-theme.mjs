@@ -7,8 +7,7 @@
  * `npm run check`. Given file paths, it still reads the whole theme but only
  * reports problems in those files.
  *
- * It started as Ipsum's bin/validate-theme.mjs. Ipsum's check for
- * untranslated text is left out until the patterns pass it.
+ * It started as Ipsum's bin/validate-theme.mjs.
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -78,6 +77,24 @@ const PATTERN_CATEGORIES = [
 	'footer',
 	'header',
 	'navigation',
+];
+
+/**
+ * Block attributes that hold text visitors see. The block name and
+ * description in metadata are checked separately, since editors see them.
+ */
+const TEXT_ATTRIBUTES = [
+	'album',
+	'ariaLabel',
+	'buttonText',
+	'byline',
+	'content',
+	'label',
+	'moreText',
+	'placeholder',
+	'prefix',
+	'suffix',
+	'title',
 ];
 
 /**
@@ -175,6 +192,10 @@ function lineAt( text, index ) {
 
 function escapeRegExp( text ) {
 	return text.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' );
+}
+
+function hasLetters( text ) {
+	return /\p{L}/u.test( text.replace( /&[#\w]+;/g, '' ) );
 }
 
 function quote( text ) {
@@ -811,6 +832,40 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 				`Remove the media "${ mediaId }" from "${ label }".`
 			);
 		}
+
+		for ( const key of TEXT_ATTRIBUTES ) {
+			const value = attributes[ key ];
+			// Rich text attributes can hold markup, such as a span that hides
+			// a decorative character; only the text between tags is visible.
+			if (
+				typeof value === 'string' &&
+				hasLetters( value.replace( /<[^>]*>/g, '' ) )
+			) {
+				const text = quote( value );
+				report(
+					file,
+					line,
+					'untranslated-text',
+					`"${ label }" has untranslated text in "${ key }": ${ text }`
+				);
+			}
+		}
+
+		// The block name shows in the List View, and the description in the
+		// block settings, so editors see them.
+		for ( const key of [ 'name', 'description' ] ) {
+			const value = attributes.metadata?.[ key ];
+			if ( typeof value === 'string' && hasLetters( value ) ) {
+				report(
+					file,
+					line,
+					'untranslated-text',
+					`"${ label }" has an untranslated block ${ key }: ${ quote(
+						value
+					) }`
+				);
+			}
+		}
 	}
 
 	for ( const unclosed of open ) {
@@ -883,6 +938,45 @@ function checkQueryIds( file, queries ) {
 }
 
 /**
+ * Checks a file for visible text that doesn't come from PHP.
+ *
+ * @param {string} file Path relative to the theme root.
+ * @param {Object} html Result of stripPhp().
+ */
+function checkText( file, html ) {
+	// Blank out comments, block delimiters included, without moving anything.
+	const text = html.text.replace( /<!--[\s\S]*?-->/g, ( comment ) =>
+		comment.replace( /[^\n]/g, ' ' )
+	);
+
+	for ( const match of text.matchAll( /(?:^|>)([^<>]+)/g ) ) {
+		if ( hasLetters( match[ 1 ] ) ) {
+			const index = match.index + match[ 0 ].indexOf( match[ 1 ] );
+			const offset = match[ 1 ].search( /\S/ );
+			report(
+				file,
+				html.line( index + offset ),
+				'untranslated-text',
+				`Untranslated text: ${ quote( match[ 1 ] ) }`
+			);
+		}
+	}
+
+	for ( const match of text.matchAll(
+		/\s(alt|aria-label|placeholder|title)\s*=\s*"([^"]*)"/g
+	) ) {
+		if ( hasLetters( match[ 2 ] ) ) {
+			report(
+				file,
+				html.line( match.index ),
+				'untranslated-text',
+				`Untranslated ${ match[ 1 ] }: ${ quote( match[ 2 ] ) }`
+			);
+		}
+	}
+}
+
+/**
  * Checks for media that only works on the site where the pattern was made.
  *
  * @param {string} file   Path relative to the theme root.
@@ -931,6 +1025,7 @@ function validateBlockMarkup( slugPrefix, patternSlugs ) {
 
 		checkBlocks( file, markup, slugPrefix, patternSlugs );
 		checkSiteMedia( file, markup );
+		checkText( file, stripPhp( source, '' ) );
 	}
 }
 

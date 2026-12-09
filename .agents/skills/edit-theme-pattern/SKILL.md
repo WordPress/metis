@@ -26,7 +26,11 @@ Watch for the things that make a pattern work on one site only:
 - a `theme` attribute pinning a block to one theme;
 - fixed colors, spacing, or fonts where a `theme.json` preset says the same thing.
 
-Keep visible strings translatable with the `metis` text domain, and put a translator comment above any string with placeholders.
+Keep visible strings translatable with the `metis` text domain, and put a translator comment above any string with placeholders. Block names and descriptions in `metadata` need translating too, since editors see them:
+
+```php
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Image Wrapper', 'Name of a Group block', 'metis' ); ?>"}} -->
+```
 
 ## Checking the result
 
