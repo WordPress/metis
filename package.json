@@ -8,6 +8,7 @@
 		"build": "postcss style.css --use cssnano --no-map -o style.min.css",
 		"watch": "postcss style.css --use cssnano --no-map -o style.min.css --watch",
 		"check": "node tools/run-checks.mjs",
+		"verify:css": "stylelint \"**/*.css\"",
 		"verify:phpcs": "vendor/bin/phpcs",
 		"verify:style-min": "node tools/verify-style-min.mjs",
 		"verify:theme": "node tools/validate-theme.mjs",
@@ -21,10 +22,12 @@
 	"devDependencies": {
 		"@wordpress/browserslist-config": "^7.2.0",
 		"@wordpress/env": "^11.13.0",
+		"@wordpress/stylelint-config": "^25.0.0",
 		"ajv": "^8.20.0",
 		"cssnano": "^9.9.0",
 		"postcss": "^8.5.33",
-		"postcss-cli": "^12.0.0"
+		"postcss-cli": "^12.0.0",
+		"stylelint": "^17.16.0"
 	},
 	"browserslist": [
 		"extends @wordpress/browserslist-config"
