@@ -75,6 +75,32 @@
 					"name": "Aqua",
 					"slug": "accent-10"
 				}
+			],
+			"duotone": [
+				{
+					"colors": [
+						"#000000",
+						"#FFFFFF"
+					],
+					"name": "Black and white",
+					"slug": "duotone-1"
+				},
+				{
+					"colors": [
+						"#000000",
+						"#FFFFFF"
+					],
+					"name": "Artwork",
+					"slug": "duotone-2"
+				},
+				{
+					"colors": [
+						"#FFF4E6",
+						"#FFF4E6"
+					],
+					"name": "Reversed artwork",
+					"slug": "duotone-3"
+				}
 			]
 		},
 		"typography": {

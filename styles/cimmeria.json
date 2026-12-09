@@ -92,6 +92,14 @@
 					],
 					"name": "Artwork",
 					"slug": "duotone-2"
+				},
+				{
+					"colors": [
+						"#000000",
+						"#000000"
+					],
+					"name": "Reversed artwork",
+					"slug": "duotone-3"
 				}
 			]
 		}

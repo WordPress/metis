@@ -122,6 +122,14 @@
 					],
 					"name": "Artwork",
 					"slug": "duotone-2"
+				},
+				{
+					"colors": [
+						"#FAFAFA",
+						"#FAFAFA"
+					],
+					"name": "Reversed artwork",
+					"slug": "duotone-3"
 				}
 			],
 			"gradients": [
