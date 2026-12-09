@@ -153,6 +153,57 @@ endif;
 add_action( 'init', 'metis_pattern_categories' );
 
 /*
+ * Jetpack is optional. The template sections that use one of its blocks are
+ * patterns that check for the block first and print nothing without it, so the
+ * templates stay complete on sites without Jetpack.
+ */
+if ( ! function_exists( 'metis_has_block' ) ) :
+	/**
+	 * Whether a block type is registered, such as a Jetpack block.
+	 *
+	 * @param string $block_name Block name, including its namespace.
+	 * @return bool
+	 */
+	function metis_has_block( $block_name ) {
+		return WP_Block_Type_Registry::get_instance()->is_registered( $block_name );
+	}
+endif;
+
+/*
+ * The Form patterns and the newsletter calls to action are built around
+ * Jetpack's form block, so they only show in the inserter when it's there.
+ * Priority 20 runs after Jetpack registers the block, on `init` 9.
+ */
+if ( ! function_exists( 'metis_unregister_jetpack_form_patterns' ) ) :
+	/**
+	 * Unregister the patterns that need Jetpack's form block when it isn't available.
+	 */
+	function metis_unregister_jetpack_form_patterns() {
+		if ( metis_has_block( 'jetpack/contact-form' ) ) {
+			return;
+		}
+		$registry = WP_Block_Patterns_Registry::get_instance();
+		$patterns = array(
+			'cta-newsletter',
+			'cta-newsletter-card',
+			'form-contact',
+			'form-lead',
+			'form-rsvp',
+			'form-registration',
+			'form-appointment',
+			'form-feedback',
+			'form-salesforce',
+		);
+		foreach ( $patterns as $pattern ) {
+			if ( $registry->is_registered( 'metis/' . $pattern ) ) {
+				unregister_block_pattern( 'metis/' . $pattern );
+			}
+		}
+	}
+endif;
+add_action( 'init', 'metis_unregister_jetpack_form_patterns', 20 );
+
+/*
  * Core bundles its generic Query Loop patterns under a category that is
  * also labelled "Posts", so the inserter shows two Posts groups beside
  * the theme's own. The theme's Posts collection covers that ground, so
