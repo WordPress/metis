@@ -189,9 +189,9 @@ add_action( 'init', 'metis_comments_cta_binding' );
 
 /*
  * Site name binding source. Bind a paragraph's content to "metis/site-title"
- * and it shows the site's own name. The Fit Text watermarks in Footer C and
- * Footer D use it, since the Site Title block has no Fit Text. The Editor
- * script shows the same name in the canvas.
+ * and it shows the site's own name. The Fit Text watermarks in the `footer`
+ * and `footer-links` parts use it, since the Site Title block has no Fit
+ * Text. The Editor script shows the same name in the canvas.
  */
 if ( ! function_exists( 'metis_site_title_binding' ) ) :
 	/**
