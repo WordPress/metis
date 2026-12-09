@@ -154,6 +154,14 @@
 					],
 					"name": "Artwork",
 					"slug": "duotone-2"
+				},
+				{
+					"colors": [
+						"#255228",
+						"#255228"
+					],
+					"name": "Reversed artwork",
+					"slug": "duotone-3"
 				}
 			]
 		},

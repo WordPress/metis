@@ -326,13 +326,31 @@ if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'metis_mode_toggle_duotones' ) ) :
+	/**
+	 * Get the duotones that Dark Mode repaints in Cimmeria's colours.
+	 *
+	 * @return array The ID of each one's Dark Mode filter and its colour if
+	 *               Cimmeria doesn't set one, keyed by duotone slug.
+	 */
+	function metis_mode_toggle_duotones() {
+		return array(
+			'duotone-2' => array( 'metis-mode-artwork', '#FFFFFF' ),  // Artwork: dark logos and icons.
+			'duotone-3' => array( 'metis-mode-reversed', '#000000' ), // Reversed artwork: logos on contrast bars, as in the `header-filled` part.
+		);
+	}
+endif;
+
 if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 	/**
 	 * Print the Dark Mode styles and toggle script in the page head.
 	 */
 	function metis_mode_toggle_head() {
 		$colors = metis_mode_toggle_colors();
-		$css    = 'color-scheme:dark;--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
+		$css    = 'color-scheme:dark;';
+		foreach ( metis_mode_toggle_duotones() as $slug => $filter ) {
+			$css .= '--wp--preset--duotone--' . esc_attr( $slug ) . ':url(#' . esc_attr( $filter[0] ) . ');';
+		}
 		foreach ( $colors['palette'] ?? array() as $color ) {
 			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
@@ -356,24 +374,31 @@ add_action( 'wp_head', 'metis_mode_toggle_head' );
 
 if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
 	/**
-	 * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
-	 * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
+	 * Keeps logos and icons on the Artwork and Reversed artwork duotones visible
+	 * in Dark Mode: for each one, a filter that paints them in Cimmeria's colour
+	 * for that duotone and keeps their alpha.
 	 */
 	function metis_mode_toggle_svg() {
-		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
-		$hex               = reset( $duotone )['colors'][1] ?? '#FFFFFF';
-		list( $r, $g, $b ) = array_map(
-			static function ( $channel ) {
-				return round( $channel / 255, 3 );
-			},
-			sscanf( $hex, '#%02x%02x%02x' )
-		);
-		printf(
-			'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="metis-mode-artwork" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 %1$s 0 0 0 0 %2$s 0 0 0 0 %3$s 0 0 0 1 0" /></filter></svg>',
-			esc_attr( $r ),
-			esc_attr( $g ),
-			esc_attr( $b )
-		);
+		$duotones = metis_mode_toggle_colors()['duotone'] ?? array();
+		echo '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">';
+		foreach ( metis_mode_toggle_duotones() as $slug => $filter ) {
+			$duotone           = wp_list_filter( $duotones, array( 'slug' => $slug ) );
+			$hex               = reset( $duotone )['colors'][1] ?? $filter[1];
+			list( $r, $g, $b ) = array_map(
+				static function ( $channel ) {
+					return round( $channel / 255, 3 );
+				},
+				sscanf( $hex, '#%02x%02x%02x' )
+			);
+			printf(
+				'<filter id="%1$s" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 %2$s 0 0 0 0 %3$s 0 0 0 0 %4$s 0 0 0 1 0" /></filter>',
+				esc_attr( $filter[0] ),
+				esc_attr( $r ),
+				esc_attr( $g ),
+				esc_attr( $b )
+			);
+		}
+		echo '</svg>';
 	}
 endif;
 add_action( 'wp_body_open', 'metis_mode_toggle_svg' );
