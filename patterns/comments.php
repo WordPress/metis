@@ -3,11 +3,14 @@
  * Title: Comments
  * Slug: metis/comments
  * Inserter: no
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:comments {"className":"wp-block-comments-query-loop","style":{"spacing":{"margin":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"}}}} -->
 <div class="wp-block-comments wp-block-comments-query-loop" style="margin-top:var(--wp--preset--spacing--80);margin-bottom:var(--wp--preset--spacing--80)"><!-- wp:heading {"level":6} -->
-<h6 class="wp-block-heading"><?php esc_html_e('Comments', 'metis');?></h6>
+<h6 class="wp-block-heading"><?php esc_html_e( 'Comments', 'metis' ); ?></h6>
 <!-- /wp:heading -->
 
 <!-- wp:comments-title {"level":3} /-->

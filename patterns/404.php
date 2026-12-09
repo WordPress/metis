@@ -3,7 +3,10 @@
  * Title: 404
  * Slug: metis/404
  * Inserter: no
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:group {"tagName":"section","metadata":{"name":"Masthead with Gradient"},"align":"full","className":"is-style-gradient-flow","style":{"spacing":{"blockGap":"0"},"border":{"top":{"color":"var:preset|color|theme-1","width":"10px"},"right":{"color":"var:preset|color|theme-1","width":"10px"},"left":{"color":"var:preset|color|theme-1","width":"10px"}},"@mobile":{"border":{"width":"0px","style":"none"}},"@tablet":{"border":{"width":"0px","style":"none"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-gradient-flow" style="border-top-color:var(--wp--preset--color--theme-1);border-top-width:10px;border-right-color:var(--wp--preset--color--theme-1);border-right-width:10px;border-left-color:var(--wp--preset--color--theme-1);border-left-width:10px"><!-- wp:group {"metadata":{"name":"Header Wrapper"},"align":"wide","className":"on-top","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
@@ -24,11 +27,11 @@
 <!-- wp:column {"width":"66.66%","style":{"@tablet":{"spacing":{"padding":{"right":"0","left":"0"}}},"@mobile":{"spacing":{"padding":{"right":"0","left":"0"}}}}} -->
 <div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:group {"metadata":{"name":"404 Copy Wrapper"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:heading {"style":{"typography":{"lineHeight":"1.4"},"@mobile":{"typography":{"fontSize":"var:preset|font-size|4-x-large"}}},"fontSize":"4-x-large"} -->
-<h2 class="wp-block-heading has-4-x-large-font-size" style="line-height:1.4"><?php esc_html_e('Page Not Found', 'metis');?></h2>
+<h2 class="wp-block-heading has-4-x-large-font-size" style="line-height:1.4"><?php esc_html_e( 'Page Not Found', 'metis' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"typography":{"letterSpacing":"-0.02rem","fontStyle":"normal","fontWeight":"600"}},"fontSize":"large","fontFamily":"openrunde"} -->
-<p class="has-openrunde-font-family has-large-font-size" style="font-style:normal;font-weight:600;letter-spacing:-0.02rem"><?php esc_html_e('The page you are looking for does not exist, or it has been moved.', 'metis');?><br><?php esc_html_e('Please try a new search.', 'metis');?></p>
+<p class="has-openrunde-font-family has-large-font-size" style="font-style:normal;font-weight:600;letter-spacing:-0.02rem"><?php esc_html_e( 'The page you are looking for does not exist, or it has been moved.', 'metis' ); ?><br><?php esc_html_e( 'Please try a new search.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>

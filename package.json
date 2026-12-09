@@ -8,7 +8,9 @@
 		"build": "postcss style.css --use cssnano --no-map -o style.min.css",
 		"watch": "postcss style.css --use cssnano --no-map -o style.min.css --watch",
 		"check": "node tools/run-checks.mjs",
+		"verify:phpcs": "vendor/bin/phpcs",
 		"verify:style-min": "node tools/verify-style-min.mjs",
+		"verify:theme": "node tools/validate-theme.mjs",
 		"wp-env": "wp-env",
 		"env:setup": "wp-env start && wp-env run cli wp theme activate metis && wp-env run cli wp plugin install theme-check --activate",
 		"env:start": "wp-env start",
@@ -19,6 +21,7 @@
 	"devDependencies": {
 		"@wordpress/browserslist-config": "^7.2.0",
 		"@wordpress/env": "^11.13.0",
+		"ajv": "^8.20.0",
 		"cssnano": "^9.9.0",
 		"postcss": "^8.5.33",
 		"postcss-cli": "^12.0.0"

@@ -4,34 +4,37 @@
  * Slug: metis/features-a
  * Categories: services
  * Description: Two image-and-text rows, mirrored, closed by a line of figures.
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:group {"tagName":"section","metadata":{"name":"Features, mirrored rows"},"align":"wide","className":"balance-text","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignwide balance-text" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"33.33%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:33.33%"><!-- wp:group {"metadata":{"name":"Eyebrow and Title"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"metadata":{"name":"Eyebrow"},"className":"is-style-eyebrow"} -->
-<p class="is-style-eyebrow"><?php esc_html_e('How we work', 'metis');?></p>
+<p class="is-style-eyebrow"><?php esc_html_e( 'How we work', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"className":"balance-text","fontSize":"3-x-large"} -->
-<h3 class="wp-block-heading balance-text has-3-x-large-font-size"><?php esc_html_e('We read the situation first.', 'metis');?></h3>
+<h3 class="wp-block-heading balance-text has-3-x-large-font-size"><?php esc_html_e( 'We read the situation first.', 'metis' ); ?></h3>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e('Every project starts with the same question: what is actually needed here? Sometimes the honest answer is smaller than the brief. We say so.', 'metis');?></p>
+<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Every project starts with the same question: what is actually needed here? Sometimes the honest answer is smaller than the brief. We say so.', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"name":"Link"},"className":"no-underline","style":{"typography":{"fontStyle":"normal","fontWeight":"600"},"elements":{"link":{"color":{"text":"var:preset|color|theme-3"},":hover":{"color":{"text":"var:preset|color|theme-2"}}}}},"textColor":"theme-3","fontSize":"small","fontFamily":"openrunde"} -->
-<p class="no-underline has-theme-3-color has-text-color has-link-color has-openrunde-font-family has-small-font-size" style="font-style:normal;font-weight:600"><a href="#"><?php esc_html_e('+ Learn more', 'metis');?></a></p>
+<p class="no-underline has-theme-3-color has-text-color has-link-color has-openrunde-font-family has-small-font-size" style="font-style:normal;font-weight:600"><a href="#"><?php esc_html_e( '+ Learn more', 'metis' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"center","width":"66.66%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:66.66%"><!-- wp:cover {"overlayColor":"theme-11","isUserOverlayColor":true,"contentPosition":"bottom right","isDark":false,"style":{"border":{"radius":{"topLeft":"10px","topRight":"10px","bottomLeft":"10px","bottomRight":"10px"}},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"0","left":"var:preset|spacing|30","right":"0"}},"dimensions":{"aspectRatio":"4/3"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-cover is-light has-custom-content-position is-position-bottom-right" style="border-top-left-radius:10px;border-top-right-radius:10px;border-bottom-left-radius:10px;border-bottom-right-radius:10px;padding-top:var(--wp--preset--spacing--30);padding-right:0;padding-bottom:0;padding-left:var(--wp--preset--spacing--30)"><span aria-hidden="true" class="wp-block-cover__background has-theme-11-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact--system-alma-press.webp" alt="<?php esc_attr_e('Dark editing screen for The Almanac Press: an Issue 13 essay draft, an empty opening-image slot and a tags sidebar', 'metis');?>"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact--system-alma-press.webp" alt="<?php esc_attr_e( 'Dark editing screen for The Almanac Press: an Issue 13 essay draft, an empty opening-image slot and a tags sidebar', 'metis' ); ?>"/></figure>
 <!-- /wp:image --></div></div>
 <!-- /wp:cover --></div>
 <!-- /wp:column --></div>
@@ -45,22 +48,22 @@
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"66.66%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:66.66%"><!-- wp:cover {"overlayColor":"theme-11","isUserOverlayColor":true,"contentPosition":"bottom center","isDark":false,"style":{"border":{"radius":{"topLeft":"10px","topRight":"10px","bottomLeft":"10px","bottomRight":"10px"}},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"0","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}},"dimensions":{"aspectRatio":"4/3"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-cover is-light has-custom-content-position is-position-bottom-center" style="border-top-left-radius:10px;border-top-right-radius:10px;border-bottom-left-radius:10px;border-bottom-right-radius:10px;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:0;padding-left:var(--wp--preset--spacing--50)"><span aria-hidden="true" class="wp-block-cover__background has-theme-11-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact--system-wend-app-edited.webp" alt="<?php esc_attr_e('Two phones with the Wend app: a garden wall project note, and its splash screen over hands chiselling stone', 'metis');?>"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact--system-wend-app-edited.webp" alt="<?php esc_attr_e( 'Two phones with the Wend app: a garden wall project note, and its splash screen over hands chiselling stone', 'metis' ); ?>"/></figure>
 <!-- /wp:image --></div></div>
 <!-- /wp:cover --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"center","width":"33.33%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:33.33%"><!-- wp:heading {"level":3,"className":"balance-text","fontSize":"2-x-large"} -->
-<h3 class="wp-block-heading balance-text has-2-x-large-font-size"><?php esc_html_e('We build for the long way around.', 'metis');?></h3>
+<h3 class="wp-block-heading balance-text has-2-x-large-font-size"><?php esc_html_e( 'We build for the long way around.', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e('Work should survive its launch. We hand over things you can edit, extend, and repair without calling us. Though you can always call.', 'metis');?></p>
+<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Work should survive its launch. We hand over things you can edit, extend, and repair without calling us. Though you can always call.', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"name":"Link"},"className":"no-underline","style":{"typography":{"fontStyle":"normal","fontWeight":"600"},"elements":{"link":{"color":{"text":"var:preset|color|theme-3"},":hover":{"color":{"text":"var:preset|color|theme-2"}}}}},"textColor":"theme-3","fontSize":"small","fontFamily":"openrunde"} -->
-<p class="no-underline has-theme-3-color has-text-color has-link-color has-openrunde-font-family has-small-font-size" style="font-style:normal;font-weight:600"><a href="#"><?php esc_html_e('+ Learn more', 'metis');?></a></p>
+<p class="no-underline has-theme-3-color has-text-color has-link-color has-openrunde-font-family has-small-font-size" style="font-style:normal;font-weight:600"><a href="#"><?php esc_html_e( '+ Learn more', 'metis' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -77,7 +80,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"name":"Detail"},"className":"is-style-eyebrow","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e('Years', 'metis');?></p>
+<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'Years', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -89,7 +92,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"name":"Detail"},"className":"is-style-eyebrow","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e('Projects', 'metis');?></p>
+<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'Projects', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -101,7 +104,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"name":"Detail"},"className":"is-style-eyebrow","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e('People', 'metis');?></p>
+<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'People', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -113,13 +116,13 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"name":"Detail"},"className":"is-style-eyebrow","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e('Studio Dog', 'metis');?></p>
+<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'Studio Dog', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:cover {"url":"<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact\u002d\u002dbusiness-dog.webp","alt":"<?php esc_attr_e('Ody, a white short-haired dog with amber eyes and a pink nose, head tilted', 'metis');?>","dimRatio":0,"isUserOverlayColor":true,"minHeight":100,"contentPosition":"bottom center","isDark":false,"sizeSlug":"full","style":{"layout":{"selfStretch":"fill","flexSize":null},"dimensions":{"aspectRatio":"16/9"},"border":{"radius":{"topLeft":"10px","topRight":"10px","bottomLeft":"10px","bottomRight":"10px"}}},"fontFamily":"openrunde","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover is-light has-custom-content-position is-position-bottom-center has-openrunde-font-family" style="border-top-left-radius:10px;border-top-right-radius:10px;border-bottom-left-radius:10px;border-bottom-right-radius:10px;min-height:100px"><img class="wp-block-cover__image-background size-full" alt="<?php esc_attr_e('Ody, a white short-haired dog with amber eyes and a pink nose, head tilted', 'metis');?>" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact--business-dog.webp" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"placeholder":"Write title…","style":{"typography":{"textAlign":"center"}},"fontSize":"x-small"} -->
+<!-- wp:cover {"url":"<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact\u002d\u002dbusiness-dog.webp","alt":"<?php esc_attr_e( 'Ody, a white short-haired dog with amber eyes and a pink nose, head tilted', 'metis' ); ?>","dimRatio":0,"isUserOverlayColor":true,"minHeight":100,"contentPosition":"bottom center","isDark":false,"sizeSlug":"full","style":{"layout":{"selfStretch":"fill","flexSize":null},"dimensions":{"aspectRatio":"16/9"},"border":{"radius":{"topLeft":"10px","topRight":"10px","bottomLeft":"10px","bottomRight":"10px"}}},"fontFamily":"openrunde","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover is-light has-custom-content-position is-position-bottom-center has-openrunde-font-family" style="border-top-left-radius:10px;border-top-right-radius:10px;border-bottom-left-radius:10px;border-bottom-right-radius:10px;min-height:100px"><img class="wp-block-cover__image-background size-full" alt="<?php esc_attr_e( 'Ody, a white short-haired dog with amber eyes and a pink nose, head tilted', 'metis' ); ?>" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/metis-artifact--business-dog.webp" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"placeholder":"Write title…","style":{"typography":{"textAlign":"center"}},"fontSize":"x-small"} -->
 <p class="has-text-align-center has-x-small-font-size"></p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover --></div>

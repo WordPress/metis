@@ -3,7 +3,10 @@
  * Title: Header, dark bar with inline menu
  * Slug: metis/header-b
  * Inserter: no
+ *
+ * @package metis
  */
+
 ?>
 <!-- wp:group {"tagName":"header","metadata":{"name":"Header, dark bar with inline menu"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
 <header class="wp-block-group" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:group {"metadata":{"name":"Header Filled Container"},"align":"wide","style":{"border":{"radius":{"topLeft":"20px","topRight":"20px","bottomLeft":"20px","bottomRight":"20px"}},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30","right":"0"},"blockGap":{"left":"0"}},"@mobile":{"spacing":{"padding":{"right":"0","left":"var:preset|spacing|40"}}}},"backgroundColor":"theme-2","textColor":"theme-1","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->

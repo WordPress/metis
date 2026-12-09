@@ -10,6 +10,7 @@ The recommended development environment uses [`wp-env`](https://developer.wordpr
 
 - Node.js 24.18 or later
 - npm
+- Composer, for the PHP checks
 - Docker Desktop or another running Docker-compatible daemon
 
 If you use `nvm`, run `nvm use` to select the version in `.nvmrc`.
@@ -67,6 +68,19 @@ npm run watch   # Or regenerate it every time style.css changes.
 ```
 
 If `style.min.css` conflicts in a merge or rebase, don't edit it: resolve `style.css`, then run `npm run build`.
+
+### Checks
+
+Every pull request runs the same checks as `npm run check`. To run them yourself:
+
+```sh
+composer install
+npm run check
+```
+
+- `npm run verify:phpcs` checks PHP against the WordPress Coding Standards. `composer run format` fixes what it can.
+- `npm run verify:style-min` checks that `style.min.css` matches `style.css`.
+- `npm run verify:theme` checks the pattern headers and the block markup in patterns, templates, and template parts, and validates `theme.json` and the style variations against the schema for the theme's "Requires at least" version.
 
 ### Browser-only testing
 
