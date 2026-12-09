@@ -37,8 +37,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Identity', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Names, marks, and the systems around them. The part people remember after the tab is closed.', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-link-color"><?php esc_html_e( 'Names, marks, and the systems around them. The part people remember after the tab is closed.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -59,8 +59,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Words', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Editorial voice and site copy. Writing carries an idea further, so we treat it as structure, not decoration.', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-link-color"><?php esc_html_e( 'Editorial voice and site copy. Writing carries an idea further, so we treat it as structure, not decoration.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -81,8 +81,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Sites', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Design and build, on WordPress. Fast, accessible, and easy to keep alive long after we leave.', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-link-color"><?php esc_html_e( 'Design and build, on WordPress. Fast, accessible, and easy to keep alive long after we leave.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -105,8 +105,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Identity', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Names, marks, and the systems around them. The part people remember after the tab is closed.', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-link-color"><?php esc_html_e( 'Names, marks, and the systems around them. The part people remember after the tab is closed.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -127,8 +127,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Words', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Editorial voice and site copy. Writing carries an idea further, so we treat it as structure, not decoration.', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-link-color"><?php esc_html_e( 'Editorial voice and site copy. Writing carries an idea further, so we treat it as structure, not decoration.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -149,8 +149,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Sites', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color has-link-color"><?php esc_html_e( 'Design and build, on WordPress. Fast, accessible, and easy to keep alive long after we leave.', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-link-color"><?php esc_html_e( 'Design and build, on WordPress. Fast, accessible, and easy to keep alive long after we leave.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
