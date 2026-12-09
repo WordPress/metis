@@ -29,11 +29,16 @@ HEADER_GROUP = re.compile(
     r'<!-- wp:group \{[^\n]*\} -->\n<div class="wp-block-group[^"]*"><!-- wp:template-part \{[^\n]*"area":"header"\} /--></div>\n<!-- /wp:group -->\n\n'
 )
 
+# The masthead's block name is translatable, so it's wrapped in esc_html_x().
+MASTHEAD = re.compile(r'<!-- wp:group \{"tagName":"section","metadata":\{"name":"[^"]*\bMasthead with Gradient\b')
+
 
 def build(slug, description):
     src = open(os.path.join(ROOT, "patterns", f"{slug}.php"), encoding="utf-8").read()
     body = src.split("?>\n", 1)[1]
-    start = body.index('<!-- wp:group {"tagName":"section","metadata":{"name":"Masthead with Gradient"}')
+    masthead = MASTHEAD.search(body)
+    assert masthead, f"{slug}: no \"Masthead with Gradient\" section"
+    start = masthead.start()
     end = body.index("<!-- wp:template-part ", body.index("</main>"))
     page = body[start:end].rstrip() + "\n"
 
@@ -54,7 +59,9 @@ def build(slug, description):
         " * Block Types: core/post-content\n"
         " * Viewport Width: 1400\n"
         f" * Description: {description}\n"
-        " */\n?>\n"
+        " *\n"
+        " * @package metis\n"
+        " */\n\n?>\n"
     )
     out = os.path.join(ROOT, "patterns", f"page-{slug}.php")
     open(out, "w", encoding="utf-8").write(header + page)
