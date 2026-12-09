@@ -727,23 +727,23 @@
 						},
 						"border": {
 							"bottom": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							},
 							"left": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							},
 							"radius": "var(--wp--preset--border-radius--x-large)",
 							"right": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							},
 							"top": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							}
