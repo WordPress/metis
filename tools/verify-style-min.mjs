@@ -3,14 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import process from 'node:process';
 
-/*
- * Checks that the committed style.min.css is what `npm run build` makes from
- * style.css, so the site never loads a stale copy.
- *
- * Runs the same postcss-cli command as the build script, writing to stdout
- * instead of the file, and compares the output with style.min.css.
- */
-
+// Builds style.css as `npm run build` does, to stdout, and compares it with style.min.css.
 const require = createRequire( import.meta.url );
 const postcssCli = require.resolve( 'postcss-cli' );
 

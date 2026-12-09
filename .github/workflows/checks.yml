@@ -37,7 +37,5 @@ jobs:
             - name: Install npm dependencies
               run: npm ci
 
-            # Runs every verify:* script in package.json, including the check that
-            # style.min.css was rebuilt from the current style.css.
             - name: Run checks
               run: npm run check

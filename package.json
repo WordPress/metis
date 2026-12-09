@@ -5,7 +5,7 @@
 		"node": ">=24.18.0"
 	},
 	"scripts": {
-		"build": "postcss style.css --use cssnano --no-map -o style.min.css && node tools/touch-style-min.mjs",
+		"build": "postcss style.css --use cssnano --no-map -o style.min.css",
 		"watch": "postcss style.css --use cssnano --no-map -o style.min.css --watch",
 		"check": "node tools/run-checks.mjs",
 		"verify:style-min": "node tools/verify-style-min.mjs",
