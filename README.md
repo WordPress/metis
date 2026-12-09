@@ -79,6 +79,7 @@ npm run check
 ```
 
 - `npm run verify:css` checks the CSS against the WordPress CSS Coding Standards.
+- `npm run verify:page-patterns` checks that the six starter-site page patterns match their templates. `python3 tools/build-page-patterns.py` rebuilds them.
 - `npm run verify:phpcs` checks PHP against the WordPress Coding Standards. `composer run format` fixes what it can.
 - `npm run verify:style-min` checks that `style.min.css` matches `style.css`.
 - `npm run verify:theme` checks the pattern headers and the block markup in patterns, templates, and template parts, including any text that isn't translatable, and validates `theme.json` and the style variations against the schema for the theme's "Requires at least" version.

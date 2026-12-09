@@ -10,9 +10,13 @@ offers them when someone creates a new page.
 
 Run after any change to patterns/business.php, news.php, magazine.php, portfolio.php, writer.php or
 personal.php:  python3 tools/build-page-patterns.py
+
+With --check it writes nothing and fails if a page pattern doesn't match its template. `npm run check`
+runs it that way, as `npm run verify:page-patterns`.
 """
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -34,6 +38,7 @@ MASTHEAD = re.compile(r'<!-- wp:group \{"tagName":"section","metadata":\{"name":
 
 
 def build(slug, description):
+    """Return the page pattern's path and its contents."""
     src = open(os.path.join(ROOT, "patterns", f"{slug}.php"), encoding="utf-8").read()
     body = src.split("?>\n", 1)[1]
     masthead = MASTHEAD.search(body)
@@ -63,11 +68,34 @@ def build(slug, description):
         " * @package metis\n"
         " */\n\n?>\n"
     )
-    out = os.path.join(ROOT, "patterns", f"page-{slug}.php")
-    open(out, "w", encoding="utf-8").write(header + page)
-    return out
+    return os.path.join(ROOT, "patterns", f"page-{slug}.php"), header + page
+
+
+def read(path):
+    try:
+        return open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return None
 
 
 if __name__ == "__main__":
+    check = "--check" in sys.argv[1:]
+    stale = []
     for slug, description in PAGES.items():
-        print(os.path.relpath(build(slug, description), ROOT))
+        out, contents = build(slug, description)
+        name = os.path.relpath(out, ROOT)
+        if check:
+            if read(out) != contents:
+                stale.append(name)
+        else:
+            open(out, "w", encoding="utf-8").write(contents)
+            print(name)
+
+    if stale:
+        print("These page patterns don't match their templates:", file=sys.stderr)
+        for name in stale:
+            print(f"  {name}", file=sys.stderr)
+        print("Run python3 tools/build-page-patterns.py and commit the result.", file=sys.stderr)
+        sys.exit(1)
+    if check:
+        print(f"All {len(PAGES)} page patterns match their templates.")
