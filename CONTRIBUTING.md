@@ -36,5 +36,5 @@ and its pattern, that is worth an issue rather than a silent fix: knowing
 
 ## Development environment
 
-See the repository README for the `wp-env` setup and the available lint and
-validation scripts.
+See [Development environment](README.md#development-environment) in the README
+for the `wp-env` setup.
