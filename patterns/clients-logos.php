@@ -2,7 +2,7 @@
 /**
  * Title: Clients, logo row
  * Slug: metis/clients-logos
- * Categories: clients
+ * Categories: metis_clients
  * Description: A quiet row of client logos, matched in black and white.
  *
  * @package metis
