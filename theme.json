@@ -1412,17 +1412,17 @@
 	"templateParts": [
 		{
 			"area": "header",
-			"name": "header-a",
+			"name": "header",
 			"title": "Header, uppercase title and search bar"
 		},
 		{
 			"area": "header",
-			"name": "header-b",
+			"name": "header-filled",
 			"title": "Header, dark bar with inline menu"
 		},
 		{
 			"area": "header",
-			"name": "header-c",
+			"name": "header-minimal",
 			"title": "Header, minimal with menu button"
 		},
 		{
@@ -1437,27 +1437,27 @@
 		},
 		{
 			"area": "footer",
-			"name": "footer-a",
+			"name": "footer-tagline",
 			"title": "Footer, tagline and pill bar"
 		},
 		{
 			"area": "footer",
-			"name": "footer-b",
+			"name": "footer-contact",
 			"title": "Footer, studio contact grid"
 		},
 		{
 			"area": "footer",
-			"name": "footer-c",
+			"name": "footer",
 			"title": "Footer, watermark on gradient"
 		},
 		{
 			"area": "footer",
-			"name": "footer-d",
+			"name": "footer-links",
 			"title": "Footer, dark with link pills"
 		},
 		{
 			"area": "footer",
-			"name": "footer-e",
+			"name": "footer-newsletter",
 			"title": "Footer, newsletter and columns"
 		}
 	]
