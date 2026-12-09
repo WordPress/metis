@@ -23,7 +23,7 @@
 <div class="wp-block-group alignwide"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Branding', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group"><!-- wp:site-logo {"width":64,"isLink":false,"align":"center","className":"is-style-rounded"} /-->
 
-<!-- wp:site-title {"style":{"typography":{"textAlign":"center"}},"fontSize":"2-x-large"} /--></div>
+<!-- wp:site-title {"level":0,"style":{"typography":{"textAlign":"center"}},"fontSize":"2-x-large"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Nav Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
