@@ -26,7 +26,7 @@ if ( ! function_exists( 'metis_styles' ) ) :
 			'metis-style',
 			get_parent_theme_file_uri( 'style.css' ),
 			array(),
-			wp_get_theme()->get( 'Version' )
+			wp_get_theme( get_template() )->get( 'Version' )
 		);
 		wp_enqueue_style( 'metis-style' );
 	}
