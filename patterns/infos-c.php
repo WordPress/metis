@@ -9,7 +9,7 @@
  */
 
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Infos and ledger"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_html_x( 'Infos and ledger', 'Name of a Group block', 'metis' ); ?>"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"75%"} -->
 <div class="wp-block-column" style="flex-basis:75%"><!-- wp:paragraph -->
@@ -26,10 +26,10 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:group {"metadata":{"name":"Ledger"},"align":"wide","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Ledger', 'Name of a Group block', 'metis' ); ?>"},"align":"wide","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignwide"><!-- wp:columns {"align":"wide","style":{"border":{"top":{"style":"dotted","width":"1px"},"right":[],"bottom":[],"left":[]},"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns alignwide" style="border-top-style:dotted;border-top-width:1px;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"metadata":{"name":"Eyebrow"},"className":"is-style-eyebrow","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}}} -->
+<div class="wp-block-column"><!-- wp:paragraph {"metadata":{"name":"<?php echo esc_html_x( 'Eyebrow', 'Name of a Paragraph block', 'metis' ); ?>"},"className":"is-style-eyebrow","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}}} -->
 <p class="is-style-eyebrow" style="margin-bottom:var(--wp--preset--spacing--30)"><?php esc_html_e( 'Services', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -55,7 +55,7 @@
 
 <!-- wp:columns {"align":"wide","style":{"border":{"top":{"style":"dotted","width":"1px"},"right":[],"left":[]},"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns alignwide" style="border-top-style:dotted;border-top-width:1px;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"metadata":{"name":"Eyebrow"},"className":"is-style-eyebrow","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}}} -->
+<div class="wp-block-column"><!-- wp:paragraph {"metadata":{"name":"<?php echo esc_html_x( 'Eyebrow', 'Name of a Paragraph block', 'metis' ); ?>"},"className":"is-style-eyebrow","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}}} -->
 <p class="is-style-eyebrow" style="margin-bottom:var(--wp--preset--spacing--30)"><?php esc_html_e( 'Ventures', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->

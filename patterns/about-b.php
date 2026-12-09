@@ -9,7 +9,7 @@
  */
 
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"About, ledger and portrait","description":"Label-left ledger rows — awards, influences, approach — closed by a portrait and contact block."},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"},"anchor":"about"} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_html_x( 'About, ledger and portrait', 'Name of a Group block', 'metis' ); ?>","description":"<?php echo esc_html_x( 'Label-left ledger rows — awards, influences, approach — closed by a portrait and contact block.', 'Description of a Group block', 'metis' ); ?>"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"},"anchor":"about"} -->
 <section class="wp-block-group alignwide" id="about" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"top","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-top"><!-- wp:column {"verticalAlignment":"top","width":"","style":{"@tablet":{"spacing":{"blockGap":"var:preset|spacing|60"}},"@mobile":{"spacing":{"blockGap":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-column is-vertically-aligned-top"><!-- wp:columns {"verticalAlignment":"top","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
@@ -20,7 +20,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"top","style":{"spacing":{"padding":{"right":"var:preset|spacing|60"}}},"layout":{"type":"constrained","justifyContent":"left"}} -->
-<div class="wp-block-column is-vertically-aligned-top" style="padding-right:var(--wp--preset--spacing--60)"><!-- wp:group {"metadata":{"name":"Links"},"style":{"spacing":{"blockGap":{"top":"0"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-column is-vertically-aligned-top" style="padding-right:var(--wp--preset--spacing--60)"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Links', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"0"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"600"}},"fontFamily":"openrunde"} -->
 <p class="has-openrunde-font-family" style="font-style:normal;font-weight:600"><?php esc_html_e( 'D&amp;AD Pencil', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
@@ -60,12 +60,12 @@
 <p class="has-openrunde-font-family" style="font-style:normal;font-weight:600"><?php esc_html_e( 'She starts on paper and stays there as long as she can. The best systems are the ones you stop noticing—the map that gets you home without asking to be admired on the way. She would rather cut a feature than explain it.', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"metadata":{"name":"Big Links"},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"metadata":{"name":"Big Link"},"style":{"typography":{"fontStyle":"normal","fontWeight":"600"}},"fontSize":"x-large","fontFamily":"openrunde"} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Big Links', 'Name of a Group block', 'metis' ); ?>"},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"metadata":{"name":"<?php echo esc_html_x( 'Big Link', 'Name of a Paragraph block', 'metis' ); ?>"},"style":{"typography":{"fontStyle":"normal","fontWeight":"600"}},"fontSize":"x-large","fontFamily":"openrunde"} -->
 <p class="has-openrunde-font-family has-x-large-font-size" style="font-style:normal;font-weight:600"><a href="mailto:cora@example.com"><?php esc_html_e( 'Email', 'metis' ); ?></a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"metadata":{"name":"Big Link"},"style":{"typography":{"fontStyle":"normal","fontWeight":"600"}},"fontSize":"x-large","fontFamily":"openrunde"} -->
+<!-- wp:paragraph {"metadata":{"name":"<?php echo esc_html_x( 'Big Link', 'Name of a Paragraph block', 'metis' ); ?>"},"style":{"typography":{"fontStyle":"normal","fontWeight":"600"}},"fontSize":"x-large","fontFamily":"openrunde"} -->
 <p class="has-openrunde-font-family has-x-large-font-size" style="font-style:normal;font-weight:600"><a href="#"><?php esc_html_e( 'LinkedIn', 'metis' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>

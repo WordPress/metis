@@ -80,7 +80,7 @@ npm run check
 
 - `npm run verify:phpcs` checks PHP against the WordPress Coding Standards. `composer run format` fixes what it can.
 - `npm run verify:style-min` checks that `style.min.css` matches `style.css`.
-- `npm run verify:theme` checks the pattern headers and the block markup in patterns, templates, and template parts, and validates `theme.json` and the style variations against the schema for the theme's "Requires at least" version.
+- `npm run verify:theme` checks the pattern headers and the block markup in patterns, templates, and template parts, including any text that isn't translatable, and validates `theme.json` and the style variations against the schema for the theme's "Requires at least" version.
 
 ### Browser-only testing
 

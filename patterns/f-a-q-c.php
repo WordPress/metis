@@ -9,7 +9,7 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"F.A.Q. Large type, one column"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'F.A.Q. Large type, one column', 'Name of a Group block', 'metis' ); ?>"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"align":"wide","className":"text-balance","fontSize":"x-large","anchor":"frequently-asked-questions"} -->
 <h2 class="wp-block-heading alignwide text-balance has-x-large-font-size" id="frequently-asked-questions"><?php esc_html_e( 'Frequently asked questions answered directly.', 'metis' ); ?></h2>
 <!-- /wp:heading -->
