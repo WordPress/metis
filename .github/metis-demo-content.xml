@@ -2463,7 +2463,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>The dark one: black and white in the default type. <strong>It changes only the colors, so you’ll find it under Styles → Colors → Palette instead of Browse styles. </strong>Its colors are what visitors get when they turn on Dark Mode.</p>
+<p>The dark one: black and white in the default type. <strong>It changes only the colors, so you’ll find it under Styles → Colors → Palette instead of Browse styles.</strong></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -2887,10 +2887,6 @@
 
 <!-- wp:paragraph -->
 <p>Use one header. Mētis includes three to show the range, but a site reads better when every page shares the same one.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Visitors can turn on Dark Mode from the minimal header and from the menu overlay. Their choice holds on every page until they switch it off.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

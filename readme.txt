@@ -9,15 +9,12 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates share one pattern library, six style variations, and a Dark Mode switch, all designed to be customized in the Site Editor until the site feels like yours.
+Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates share one pattern library and six style variations, all designed to be customized in the Site Editor until the site feels like yours.
 
 == Frequently Asked Questions ==
 
 = Which header should I use? =
 Mētis comes with three headers to show the range of what's possible. For a consistent site, pick one and use it in every template: in the Site Editor, open a template, select its header and replace it with the one you chose. Headers A and B include a search field and Header C doesn't, so if you choose Header C, add a Search block to the 404 template to keep search on that page.
-
-= How do I add the Dark Mode switch? =
-The header "Header, minimal with menu button" and the Navigation Overlay already include it. To turn any Group into the switch, select it, open Advanced → Additional CSS class(es) and add metis-mode-toggle. Visitors switch to the colours of the Cimmeria style, and their choice stays on every page until they switch back.
 
 = What are the extra CSS classes? =
 Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as equal-widths, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). Each one is described in style.css, most with an example pattern.

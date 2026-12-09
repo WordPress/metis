@@ -3,7 +3,7 @@ Theme Name: Metis
 Theme URI: https://themeshaper.com/metis/
 Author: Automattic
 Author URI: https://automattic.com/
-Description: Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates share one pattern library, six style variations, and a Dark Mode switch, all designed to be customized in the Site Editor until the site feels like yours.
+Description: Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates share one pattern library and six style variations, all designed to be customized in the Site Editor until the site feels like yours.
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -437,15 +437,6 @@ footer.wp-block-template-part {
    Example: "Header, uppercase title and search bar". */
 .search-inset .wp-block-search__input {
 	padding-inline-start: var(--wp--preset--spacing--30);
-}
-
-/* metis-mode-toggle: turns a Group (an Icon inside works well) into the
-   Dark Mode switch. Visitors switch to the Cimmeria colours, and their
-   choice stays on every page until they switch back. functions.php makes
-   the Group a keyboard-accessible button.
-   Example: "Header, minimal with menu button" and the Navigation Overlay. */
-.metis-mode-toggle {
-	cursor: pointer;
 }
 
 /* --- Sections ------------------------------------------------------------ */
