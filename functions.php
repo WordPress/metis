@@ -46,6 +46,8 @@ add_action( 'wp_enqueue_scripts', 'metis_styles' );
  * Block styles, picked in the Editor from a block's Styles panel.
  *
  * - Button, Glossy: a see-through sheen over the colours you choose (CSS in style.css).
+ * - Cover, Motion blur: blurs the background image sideways, like movement;
+ *   the content stays sharp (CSS in theme.json).
  * - Group, Gradient: a breathing fade into the page background (CSS in style.css).
  * - Quote, Hanging: the ❝ sits beside the text, testimonial-style (CSS in theme.json).
  * - Quote, Blank: keeps the bubble without the mark (CSS in theme.json).
@@ -63,6 +65,13 @@ if ( ! function_exists( 'metis_block_styles' ) ) :
 			array(
 				'name'  => 'glossy',
 				'label' => __( 'Glossy', 'metis' ),
+			)
+		);
+		register_block_style(
+			'core/cover',
+			array(
+				'name'  => 'motion-blur',
+				'label' => __( 'Motion blur', 'metis' ),
 			)
 		);
 		register_block_style(
@@ -107,22 +116,6 @@ if ( ! function_exists( 'metis_block_styles' ) ) :
 	}
 endif;
 add_action( 'init', 'metis_block_styles' );
-
-/*
- * The SVG filter behind the metis-motion-blur class (see style.css): 12px of
- * blur along x and none along y, so a Cover's image streaks sideways. Printed
- * in the page because CSS filters only reach SVG in the same document; the
- * element is invisible. Core prints duotone filters the same way.
- */
-if ( ! function_exists( 'metis_motion_blur_svg' ) ) :
-	/**
-	 * Print the SVG filter behind the metis-motion-blur class.
-	 */
-	function metis_motion_blur_svg() {
-		echo '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="metis-motion-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12 0" /></filter></svg>';
-	}
-endif;
-add_action( 'wp_body_open', 'metis_motion_blur_svg' );
 
 /*
  * Register the two pattern categories core doesn't have: full page layouts and
