@@ -390,6 +390,14 @@ footer.wp-block-template-part {
 	padding-left: 0;
 }
 
+/* comments-cta: add to the Row holding a Comments Link and its "Comment
+   first ›" call to action. Core leaves the Comments Link out when comments
+   are closed, and the call to action renders nothing then, so the Row hides
+   rather than leave a lone "›". Example: the Single templates. */
+.comments-cta:not(:has(.wp-block-post-comments-link)) {
+	display: none;
+}
+
 /* --- Images -------------------------------------------------------------- */
 
 /* dim-images: images inside show at half strength and brighten when

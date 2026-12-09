@@ -160,6 +160,7 @@ add_action( 'init', 'metis_pattern_categories' );
  * "metis/comments-cta" and it renders "Comment first" when the post has no
  * comments, "Join in" once it has some - meant
  * to sit beside the Comments Link block, which keeps showing the count.
+ * It renders nothing when comments are closed, since there's no form to join.
  */
 if ( ! function_exists( 'metis_comments_cta_binding' ) ) :
 	/**
@@ -176,10 +177,16 @@ if ( ! function_exists( 'metis_comments_cta_binding' ) ) :
 					if ( ! $post_id ) {
 						return '';
 					}
+					if ( ! comments_open( $post_id ) ) {
+						return '';
+					}
 					$label = ( 0 === (int) get_comments_number( $post_id ) )
-						? __( 'Comment first', 'metis' )
-						: __( 'Join in', 'metis' );
-					return '<a href="' . esc_url( get_comments_link( $post_id ) ) . '">' . esc_html( $label ) . '</a>';
+						/* translators: %s: Post title. */
+						? __( 'Comment first<span class="screen-reader-text"> on %s</span>', 'metis' )
+						/* translators: %s: Post title. */
+						: __( 'Join in<span class="screen-reader-text"> on %s</span>', 'metis' );
+					$label = sprintf( $label, esc_html( wp_strip_all_tags( get_the_title( $post_id ) ) ) );
+					return '<a href="' . esc_url( get_comments_link( $post_id ) ) . '">' . wp_kses_post( $label ) . '</a>';
 				},
 			)
 		);
