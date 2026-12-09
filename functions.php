@@ -22,12 +22,16 @@ add_action( 'after_setup_theme', 'metis_editor_style' );
 
 if ( ! function_exists( 'metis_styles' ) ) :
 	function metis_styles() {
+		$src = SCRIPT_DEBUG ? 'style.css' : 'style.min.css';
+
 		wp_register_style(
 			'metis-style',
-			get_parent_theme_file_uri( 'style.css' ),
+			get_parent_theme_file_uri( $src ),
 			array(),
 			wp_get_theme( get_template() )->get( 'Version' )
 		);
+		// The path lets WordPress print the stylesheet inline.
+		wp_style_add_data( 'metis-style', 'path', get_parent_theme_file_path( $src ) );
 		wp_enqueue_style( 'metis-style' );
 	}
 endif;
