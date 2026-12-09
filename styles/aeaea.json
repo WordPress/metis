@@ -8,122 +8,132 @@
 				{
 					"color": "#FFF4E6",
 					"name": "Cream",
-					"slug": "theme-1"
+					"slug": "base"
 				},
 				{
 					"color": "#331E00",
 					"name": "Espresso",
-					"slug": "theme-2"
+					"slug": "contrast"
+				},
+				{
+					"color": "#331E00",
+					"name": "Strong Contrast",
+					"slug": "accent-3"
 				},
 				{
 					"color": "#331E00BF",
 					"name": "Espresso 75%",
-					"slug": "theme-3"
+					"slug": "accent-4"
 				},
 				{
 					"color": "#331E000D",
 					"name": "Espresso 5%",
-					"slug": "theme-4"
+					"slug": "accent-5"
+				},
+				{
+					"color": "#331E000D",
+					"name": "Border",
+					"slug": "accent-6"
 				},
 				{
 					"color": "#FFF4E6BF",
 					"name": "Cream 75%",
-					"slug": "theme-5"
+					"slug": "base-3"
 				},
 				{
 					"color": "#FFFAF5",
 					"name": "Cream Light",
-					"slug": "theme-6"
+					"slug": "base-2"
 				},
 				{
 					"color": "#FFBF66",
 					"name": "Honey",
-					"slug": "theme-7"
+					"slug": "accent-1"
 				},
 				{
 					"color": "#D4CCFF",
 					"name": "Lavender",
-					"slug": "theme-8"
+					"slug": "accent-2"
 				},
 				{
 					"color": "#DF6DCC",
 					"name": "Orchid",
-					"slug": "theme-9"
+					"slug": "accent-7"
 				},
 				{
 					"color": "#a4b4c1",
 					"name": "Slate",
-					"slug": "theme-10"
+					"slug": "accent-8"
 				},
 				{
 					"color": "#44C0C0",
 					"name": "Teal",
-					"slug": "theme-11"
+					"slug": "accent-9"
 				},
 				{
 					"color": "#99EEFF",
 					"name": "Aqua",
-					"slug": "theme-12"
+					"slug": "accent-10"
 				}
 			],
 			"gradients": [
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-7) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-1) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Honey fade",
 					"slug": "gradient-1"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-8) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-2) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Lavender fade",
 					"slug": "gradient-2"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-9) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-7) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Orchid fade",
 					"slug": "gradient-3"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-10) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-8) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Slate fade",
 					"slug": "gradient-4"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-11) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-9) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Teal fade",
 					"slug": "gradient-5"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-12) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-10) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Aqua fade",
 					"slug": "gradient-6"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-4) 0%, rgb(from var(--wp--preset--color--theme-4) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-5) 0%, rgb(from var(--wp--preset--color--accent-5) r g b / 0%) 100%)",
 					"name": "Veil fade",
 					"slug": "gradient-7"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-4) r g b / 0%) 0%, var(--wp--preset--color--theme-4) 100%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--accent-5) r g b / 0%) 0%, var(--wp--preset--color--accent-5) 100%)",
 					"name": "Veil rise",
 					"slug": "gradient-8"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-1) r g b / 60%) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 60%) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Glow fade",
 					"slug": "gradient-9"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 60%) 100%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 0%) 0%, rgb(from var(--wp--preset--color--base) r g b / 60%) 100%)",
 					"name": "Shade rise",
 					"slug": "gradient-10"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-6) 40%, rgb(from var(--wp--preset--color--theme-6) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--base-2) 40%, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 100%)",
 					"name": "White fade",
 					"slug": "gradient-11"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-6) r g b / 0%) 0%, var(--wp--preset--color--theme-6) 60%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 0%, var(--wp--preset--color--base-2) 60%)",
 					"name": "White rise",
 					"slug": "gradient-12"
 				}
@@ -171,7 +181,7 @@
 					},
 					"name": "2X-Large",
 					"size": "2.5rem",
-					"slug": "2-x-large"
+					"slug": "xx-large"
 				},
 				{
 					"fluid": {

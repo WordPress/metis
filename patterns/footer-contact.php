@@ -79,7 +79,7 @@
 
 <!-- wp:columns {"verticalAlignment":"center","metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}},"name":"<?php echo esc_html_x( 'Columns (Desktop)', 'Name of a Columns block', 'metis' ); ?>"},"align":"wide"} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":""} -->
-<div class="wp-block-column is-vertically-aligned-center"><!-- wp:social-links {"iconColor":"theme-2","iconColorValue":"var(--wp--preset--color--theme-2)","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:social-links {"iconColor":"contrast","iconColorValue":"var(--wp--preset--color--contrast)","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}} -->
 <ul class="wp-block-social-links has-icon-color is-style-logos-only"><!-- wp:social-link {"url":"#","service":"linkedin"} /-->
 
 <!-- wp:social-link {"url":"#","service":"instagram"} /-->
@@ -110,7 +110,7 @@
 <!-- /wp:columns -->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Last line (Mobile)', 'Name of a Group block', 'metis' ); ?>","blockVisibility":{"viewport":{"desktop":false}}},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|20"}}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:social-links {"iconColor":"theme-2","iconColorValue":"var(--wp--preset--color--theme-2)","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}} -->
+<div class="wp-block-group"><!-- wp:social-links {"iconColor":"contrast","iconColorValue":"var(--wp--preset--color--contrast)","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}} -->
 <ul class="wp-block-social-links has-icon-color is-style-logos-only"><!-- wp:social-link {"url":"#","service":"linkedin"} /-->
 
 <!-- wp:social-link {"url":"#","service":"instagram"} /-->

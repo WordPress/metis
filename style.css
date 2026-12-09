@@ -91,7 +91,7 @@ footer.wp-block-template-part {
    ========================================================================== */
 
 /* Every Button grows on hover, squishes on press, and shows the same
-   pressed colours (theme-4 surface, theme-2 text and border). !important
+   pressed colours (accent-5 surface, contrast text and border). !important
    outranks the colour picked for a single button. */
 .wp-block-button .wp-block-button__link {
 	transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -103,14 +103,14 @@ footer.wp-block-template-part {
 
 .wp-block-button .wp-block-button__link:active {
 	transform: scale(0.97);
-	background: var(--wp--preset--color--theme-4) !important;
-	border-color: var(--wp--preset--color--theme-2) !important;
-	color: var(--wp--preset--color--theme-2) !important;
+	background: var(--wp--preset--color--accent-5) !important;
+	border-color: var(--wp--preset--color--contrast) !important;
+	color: var(--wp--preset--color--contrast) !important;
 }
 
 /* Glossy (Button → Styles): a see-through sheen and a soft inner rim over
    the colour and corners you choose. On hover the sheen settles and the
-   button turns theme-2, whatever colour was picked. No
+   button turns contrast, whatever colour was picked. No
    overflow: hidden, which would knock the button off its row's baseline;
    the sheen follows the corners through border-radius: inherit. */
 .wp-block-button.is-style-glossy .wp-block-button__link {
@@ -136,7 +136,7 @@ footer.wp-block-template-part {
 }
 
 .is-style-glossy .wp-block-button__link:hover:not(:active) {
-	background-color: var(--wp--preset--color--theme-2) !important;
+	background-color: var(--wp--preset--color--contrast) !important;
 }
 
 .wp-block-button.is-style-glossy .wp-block-button__link:hover::before {
@@ -160,17 +160,17 @@ footer.wp-block-template-part {
    3. Gradient
    ========================================================================== */
 
-/* Gradient (Group → Styles): fades from theme-7 at the top into theme-1,
+/* Gradient (Group → Styles): fades from accent-1 at the top into base,
    the page background, and the fade slowly breathes. On short sections it
    still ends at the bottom edge, so it never leaves a seam. When the
-   visitor's device is in dark mode the top colour becomes theme-11.
+   visitor's device is in dark mode the top colour becomes accent-9.
    Leave the Group's own Background empty: a picked colour shows below the
    fade, leaving a hard edge on tall sections, and a picked gradient or
    image replaces the fade. */
 .wp-block-group.is-style-gradient-flow {
-	--metis-gradient-top: var(--wp--preset--color--theme-7);
-	background-color: var(--wp--preset--color--theme-1);
-	background-image: linear-gradient(180deg, var(--metis-gradient-top) 0%, var(--wp--preset--color--theme-1) 100%);
+	--metis-gradient-top: var(--wp--preset--color--accent-1);
+	background-color: var(--wp--preset--color--base);
+	background-image: linear-gradient(180deg, var(--metis-gradient-top) 0%, var(--wp--preset--color--base) 100%);
 	background-repeat: no-repeat;
 	background-size: 100% min(60rem, 100%);
 	background-position: 50% 0%;
@@ -194,19 +194,19 @@ footer.wp-block-template-part {
 }
 
 /* metis-day-night: a solid background that matches the Gradient's top
-   colour: theme-7, or theme-11 when the visitor's device is in dark mode.
+   colour: accent-1, or accent-9 when the visitor's device is in dark mode.
    Clear the block's own Background colour. */
 .metis-day-night {
-	background-color: var(--wp--preset--color--theme-7);
+	background-color: var(--wp--preset--color--accent-1);
 }
 
 @media (prefers-color-scheme: dark) {
 	.wp-block-group.is-style-gradient-flow {
-		--metis-gradient-top: var(--wp--preset--color--theme-11);
+		--metis-gradient-top: var(--wp--preset--color--accent-9);
 	}
 
 	.metis-day-night {
-		background-color: var(--wp--preset--color--theme-11);
+		background-color: var(--wp--preset--color--accent-9);
 	}
 }
 
@@ -638,11 +638,11 @@ footer.wp-block-template-part {
 	margin-top: var(--wp--preset--spacing--40) !important;
 }
 
-/* Search placeholder on reversed colours (theme-1 text, as in the bar of
-   "Header, dark bar with inline menu"): the light 75% colour, theme-5.
-   Everywhere else the Search block uses theme-3 (theme.json). */
-.has-theme-1-color .wp-block-search__input::placeholder {
-	color: var(--wp--preset--color--theme-5);
+/* Search placeholder on reversed colours (base text, as in the bar of
+   "Header, dark bar with inline menu"): the light 75% colour, base-3.
+   Everywhere else the Search block uses accent-4 (theme.json). */
+.has-base-color .wp-block-search__input::placeholder {
+	color: var(--wp--preset--color--base-3);
 }
 
 /* Navigation submenus open above Groups marked on-top (z-index 100), such

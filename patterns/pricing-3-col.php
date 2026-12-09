@@ -39,12 +39,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<p class="has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<p class="has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ul class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ul class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'A working session, not a pitch', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
@@ -57,8 +57,8 @@
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
-<!-- wp:list {"ordered":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ol class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"ordered":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ol class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'A working session, not a pitch', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
@@ -81,8 +81,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Plan Card', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","right":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30"}},"border":{"radius":{"topLeft":"15px","topRight":"15px","bottomLeft":"15px","bottomRight":"15px"}},"dimensions":{"minHeight":"100%"}},"backgroundColor":"theme-6","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch","verticalAlignment":"space-between"}} -->
-<div class="wp-block-group has-theme-6-background-color has-background" style="border-top-left-radius:15px;border-top-right-radius:15px;border-bottom-left-radius:15px;border-bottom-right-radius:15px;min-height:100%;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Titles', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"0","left":"0"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Plan Card', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","right":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30"}},"border":{"radius":{"topLeft":"15px","topRight":"15px","bottomLeft":"15px","bottomRight":"15px"}},"dimensions":{"minHeight":"100%"}},"backgroundColor":"base-2","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch","verticalAlignment":"space-between"}} -->
+<div class="wp-block-group has-base-2-background-color has-background" style="border-top-left-radius:15px;border-top-right-radius:15px;border-bottom-left-radius:15px;border-bottom-right-radius:15px;min-height:100%;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Titles', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"0","left":"0"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"large"} -->
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Project', 'metis' ); ?></h3>
 <!-- /wp:heading -->
@@ -103,12 +103,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<p class="has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<p class="has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ul class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ul class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'Identity, words, or a site', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
@@ -153,12 +153,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<p class="has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<p class="has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ul class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ul class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'Priority scheduling', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
@@ -205,12 +205,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<p class="has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<p class="has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ul class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ul class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'A working session, not a pitch', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
@@ -233,8 +233,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Plan Card', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","right":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30"}},"border":{"radius":{"topLeft":"15px","topRight":"15px","bottomLeft":"15px","bottomRight":"15px"}},"dimensions":{"minHeight":"100%"}},"backgroundColor":"theme-6","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch","verticalAlignment":"space-between"}} -->
-<div class="wp-block-group has-theme-6-background-color has-background" style="border-top-left-radius:15px;border-top-right-radius:15px;border-bottom-left-radius:15px;border-bottom-right-radius:15px;min-height:100%;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Titles', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"0","left":"0"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Plan Card', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","right":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30"}},"border":{"radius":{"topLeft":"15px","topRight":"15px","bottomLeft":"15px","bottomRight":"15px"}},"dimensions":{"minHeight":"100%"}},"backgroundColor":"base-2","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch","verticalAlignment":"space-between"}} -->
+<div class="wp-block-group has-base-2-background-color has-background" style="border-top-left-radius:15px;border-top-right-radius:15px;border-bottom-left-radius:15px;border-bottom-right-radius:15px;min-height:100%;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Titles', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"0","left":"0"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"large"} -->
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Project', 'metis' ); ?></h3>
 <!-- /wp:heading -->
@@ -255,12 +255,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<p class="has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<p class="has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ul class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ul class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'Identity, words, or a site', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
@@ -305,12 +305,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<p class="has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<p class="has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><?php esc_html_e( 'What\'s included:', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|theme-3"}}}},"textColor":"theme-3","fontFamily":"openrunde"} -->
-<ul class="wp-block-list has-theme-3-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
+<!-- wp:list {"style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontFamily":"openrunde"} -->
+<ul class="wp-block-list has-accent-4-color has-text-color has-link-color has-openrunde-font-family"><!-- wp:list-item -->
 <li><?php esc_html_e( 'Priority scheduling', 'metis' ); ?></li>
 <!-- /wp:list-item -->
 
