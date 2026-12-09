@@ -458,7 +458,7 @@
 							"fontDisplay": "swap",
 							"fontFamily": "Faculty Glyphic",
 							"fontStyle": "normal",
-							"fontWeight": "400 900",
+							"fontWeight": "400",
 							"src": [
 								"file:./assets/fonts/faculty-glyphic/faculty-glyphic-400-normal.woff2"
 							]
