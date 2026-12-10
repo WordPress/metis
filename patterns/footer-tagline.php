@@ -18,9 +18,9 @@
 <div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Title Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:site-title {"level":0,"fontSize":"large"} /-->
 
-<!-- wp:heading {"level":4,"className":"text-balance","style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontSize":"large"} -->
-<h4 class="wp-block-heading text-balance has-accent-4-color has-text-color has-link-color has-large-font-size"><?php esc_html_e( 'A place of your own, for work that keeps changing shape. You find your way without a complete map—reading the moment, making something from what’s at hand, and keeping a record you can return to.', 'metis' ); ?></h4>
-<!-- /wp:heading --></div>
+<!-- wp:paragraph {"className":"text-balance","style":{"typography":{"fontWeight":"600","lineHeight":"1.3","letterSpacing":"-0.02em"},"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontSize":"large","fontFamily":"openrunde"} -->
+<p class="text-balance has-accent-4-color has-text-color has-link-color has-openrunde-font-family has-large-font-size" style="font-weight:600;line-height:1.3;letter-spacing:-0.02em"><?php esc_html_e( 'A place of your own, for work that keeps changing shape. You find your way without a complete map—reading the moment, making something from what’s at hand, and keeping a record you can return to.', 'metis' ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
