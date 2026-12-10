@@ -55,7 +55,7 @@ button * {
 	overflow-x: auto;
 }
 
-footer:where(.wp-block-template-part) {
+footer.wp-block-template-part {
 	margin-block-start: 0;
 }
 
