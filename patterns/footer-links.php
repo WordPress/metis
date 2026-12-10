@@ -22,7 +22,7 @@
 
 <!-- wp:navigation {"overlayMenu":"never","metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}}},"style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"spacing":{"blockGap":"0"},"@tablet":{"layout":{"orientation":"horizontal"},"spacing":{"blockGap":"var:preset|spacing|40"}},"@mobile":{"spacing":{"blockGap":"var:preset|spacing|40"}}},"fontSize":"x-large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} /-->
 
-<!-- wp:navigation {"overlayMenu":"never","metadata":{"blockVisibility":{"viewport":{"desktop":false}}},"style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"0"},"@tablet":{"layout":{"orientation":"horizontal"},"spacing":{"blockGap":"var:preset|spacing|40"}},"@mobile":{"spacing":{"blockGap":"var:preset|spacing|40"}}},"fontSize":"x-large","layout":{"type":"flex","orientation":"horizontal","flexWrap":"nowrap"}} -->
+<!-- wp:navigation {"overlayMenu":"never","metadata":{"blockVisibility":{"viewport":{"desktop":false}}},"style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"0"},"@tablet":{"layout":{"orientation":"horizontal"},"spacing":{"blockGap":"var:preset|spacing|40"}},"@mobile":{"spacing":{"blockGap":"var:preset|spacing|40"}}},"fontSize":"x-large","layout":{"type":"flex","orientation":"horizontal","flexWrap":"wrap"}} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Matches', 'metis' ); ?>","url":"#"} /-->
