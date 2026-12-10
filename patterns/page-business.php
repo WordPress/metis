@@ -2,7 +2,7 @@
 /**
  * Title: Page, business
  * Slug: metis/page-business
- * Categories: pages
+ * Categories: metis_page
  * Post Types: page, wp_template
  * Block Types: core/post-content
  * Viewport Width: 1400

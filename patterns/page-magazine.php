@@ -2,7 +2,7 @@
 /**
  * Title: Page, magazine
  * Slug: metis/page-magazine
- * Categories: pages
+ * Categories: metis_page
  * Post Types: page, wp_template
  * Block Types: core/post-content
  * Viewport Width: 1400

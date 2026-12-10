@@ -2,7 +2,7 @@
 /**
  * Title: Page, writer
  * Slug: metis/page-writer
- * Categories: pages
+ * Categories: metis_page
  * Post Types: page, wp_template
  * Block Types: core/post-content
  * Viewport Width: 1400
