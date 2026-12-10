@@ -8,13 +8,16 @@
  * @since Metis 1.0
  */
 
-// Loads style.css in the Editor too, then the few overrides only the Editor needs.
+// Loads the theme stylesheet in the Editor too, then the few overrides only the Editor needs.
 if ( ! function_exists( 'metis_editor_style' ) ) :
 	/**
-	 * Load style.css and editor-style.css in the Editor.
+	 * Load the theme stylesheet and editor-style.css in the Editor.
 	 */
 	function metis_editor_style() {
-		add_editor_style( array( 'style.css', 'assets/css/editor-style.css' ) );
+		// In a child theme, the Editor would load the child's style.css instead.
+		$src = SCRIPT_DEBUG && ! is_child_theme() ? 'style.css' : 'style.min.css';
+
+		add_editor_style( array( $src, 'assets/css/editor-style.css' ) );
 	}
 endif;
 add_action( 'after_setup_theme', 'metis_editor_style' );
