@@ -2,6 +2,7 @@
 /**
  * Title: Mētis Portfolio
  * Slug: metis/portfolio
+ * Template Types: front-page
  * Inserter: no
  *
  * @package metis

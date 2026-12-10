@@ -2,6 +2,7 @@
 /**
  * Title: Mētis Business
  * Slug: metis/business
+ * Template Types: front-page
  * Inserter: no
  *
  * @package metis

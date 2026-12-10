@@ -2,6 +2,7 @@
 /**
  * Title: Single with Sidebar
  * Slug: metis/single-with-sidebar
+ * Template Types: single
  * Inserter: no
  *
  * @package metis

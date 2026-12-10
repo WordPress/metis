@@ -2,7 +2,8 @@
 /**
  * Title: Footer, watermark on gradient
  * Slug: metis/footer
- * Inserter: no
+ * Categories: footer
+ * Block Types: core/template-part/footer
  *
  * @package metis
  */

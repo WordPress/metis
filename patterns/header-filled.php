@@ -2,7 +2,8 @@
 /**
  * Title: Header, dark bar with inline menu
  * Slug: metis/header-filled
- * Inserter: no
+ * Categories: header
+ * Block Types: core/template-part/header
  *
  * @package metis
  */

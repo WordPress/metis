@@ -2,7 +2,8 @@
 /**
  * Title: Footer, newsletter and columns
  * Slug: metis/footer-newsletter
- * Inserter: no
+ * Categories: footer
+ * Block Types: core/template-part/footer
  *
  * @package metis
  */

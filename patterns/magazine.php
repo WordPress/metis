@@ -2,6 +2,7 @@
 /**
  * Title: Mētis Magazine
  * Slug: metis/magazine
+ * Template Types: front-page
  * Inserter: no
  *
  * @package metis

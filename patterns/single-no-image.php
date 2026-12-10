@@ -2,6 +2,7 @@
 /**
  * Title: Single without Image
  * Slug: metis/single-no-image
+ * Template Types: single
  * Inserter: no
  *
  * @package metis

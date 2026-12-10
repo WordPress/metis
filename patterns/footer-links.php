@@ -2,7 +2,8 @@
 /**
  * Title: Footer, dark with link pills
  * Slug: metis/footer-links
- * Inserter: no
+ * Categories: footer
+ * Block Types: core/template-part/footer
  *
  * @package metis
  */

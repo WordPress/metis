@@ -2,7 +2,8 @@
 /**
  * Title: Header, minimal with menu button
  * Slug: metis/header-minimal
- * Inserter: no
+ * Categories: header
+ * Block Types: core/template-part/header
  *
  * @package metis
  */

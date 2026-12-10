@@ -2,7 +2,8 @@
 /**
  * Title: Navigation Overlay
  * Slug: metis/navigation-overlay
- * Inserter: no
+ * Categories: navigation
+ * Block Types: core/template-part/navigation-overlay
  *
  * @package metis
  */
