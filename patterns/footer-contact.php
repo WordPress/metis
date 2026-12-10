@@ -9,8 +9,8 @@
  */
 
 ?>
-<!-- wp:group {"tagName":"footer","metadata":{"name":"<?php echo esc_html_x( 'Footer, studio contact grid', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained"}} -->
-<footer class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}},"name":"<?php echo esc_html_x( 'Columns (Desktop)', 'Name of a Columns block', 'metis' ); ?>"},"align":"wide"} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Footer, studio contact grid', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}},"name":"<?php echo esc_html_x( 'Columns (Desktop)', 'Name of a Columns block', 'metis' ); ?>"},"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:paragraph {"metadata":{"name":"<?php echo esc_html_x( 'Monograms', 'Name of a Paragraph block', 'metis' ); ?>"},"style":{"typography":{"letterSpacing":"-0.25rem"}},"fontSize":"4-x-large","fontFamily":"openrunde"} -->
 <p class="has-openrunde-font-family has-4-x-large-font-size" style="letter-spacing:-0.25rem">ⒸⓋ</p>
@@ -134,5 +134,5 @@
 <p class="has-x-small-font-size" style="text-transform:uppercase"><?php printf( /* translators: Designed with WordPress. %s: WordPress link. */ esc_html__( 'Designed with %s', 'metis' ), '<a href="' . esc_url( __( 'https://wordpress.org', 'metis' ) ) . '" rel="nofollow">WordPress</a>' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --></footer>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
