@@ -1,6 +1,6 @@
 == Mētis ==
 
-Contributors: Automattic
+Contributors: wordpressdotorg
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.2
