@@ -16,7 +16,7 @@ Tags: one-column, full-site-editing, block-patterns, block-styles, style-variati
 
 /*
  * The site loads style.min.css, built from this file with `npm run build`.
- * The Editor loads assets/css/editor-style.css; change rules in both.
+ * The Editor loads this file, then assets/css/editor-style.css.
  */
 
 /* Base */
