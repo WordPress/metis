@@ -153,15 +153,11 @@ footer.wp-block-template-part {
 
    Select a block, open Advanced → Additional CSS class(es), and type the
    class name. Separate several classes with spaces. Doubled selectors
-   (.grow.grow) let a class win over the block's own layout settings.
+   (.fill-cover.fill-cover) let a class win over the block's own layout
+   settings.
    ========================================================================== */
 
 /* --- Layout -------------------------------------------------------------- */
-
-/* grow: a Row child takes the space left over. */
-.grow.grow {
-	flex-grow: 1;
-}
 
 /* equal-widths: on a Row, every child gets the same width, whatever its
    content. The Editor's inserter button is left out of the count. */
@@ -185,12 +181,6 @@ footer.wp-block-template-part {
 	.equal-widths-phone.equal-widths-phone > .wp-block-button > .wp-block-button__link {
 		width: 100%;
 	}
-}
-
-/* fill-width: a block fills its Row cell. */
-.fill-width.fill-width {
-	width: 100%;
-	flex-grow: 1;
 }
 
 /* fill-cover: add to a Cover so its content fills the full height. */
@@ -342,7 +332,7 @@ footer.wp-block-template-part {
 	text-transform: uppercase;
 }
 
-.menu-and-icon .wp-block-navigation__responsive-container-open::before {
+.menu-and-icon .wp-block-navigation__responsive-container-open:not(:has(svg))::before {
 	content: "";
 	width: 1.1em;
 	height: 1.1em;
@@ -537,13 +527,6 @@ footer.wp-block-template-part {
 /* Space between the Playlist's current track and its track list. */
 .wp-block-playlist .wp-block-playlist__tracklist {
 	margin-top: var(--wp--preset--spacing--40) !important;
-}
-
-/* Search placeholder on reversed colours (base text, as in the bar of
-   "Header, dark bar with inline menu"): the light 75% colour, base-3.
-   Everywhere else the Search block uses accent-4 (theme.json). */
-.has-base-color .wp-block-search__input::placeholder {
-	color: var(--wp--preset--color--base-3);
 }
 
 /* Navigation submenus open above Groups marked on-top (z-index 100), such
