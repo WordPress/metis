@@ -39,8 +39,8 @@
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Ada Fenn', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color"><?php esc_html_e( 'Build. Gets us home.', 'metis' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Build. Gets us home.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
@@ -55,8 +55,8 @@
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Cora Vale', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color"><?php esc_html_e( 'Design. Draws the maps.', 'metis' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Design. Draws the maps.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
@@ -71,8 +71,8 @@
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Iris Calder', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color"><?php esc_html_e( 'Words. Names the plates.', 'metis' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Words. Names the plates.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
@@ -89,8 +89,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Ada Fenn', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color"><?php esc_html_e( 'Build. Gets us home.', 'metis' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Build. Gets us home.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
@@ -105,8 +105,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Cora Vale', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color"><?php esc_html_e( 'Design. Draws the maps.', 'metis' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Design. Draws the maps.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
@@ -121,8 +121,8 @@
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Iris Calder', 'metis' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"textColor":"theme-3"} -->
-<p class="has-theme-3-color has-text-color"><?php esc_html_e( 'Words. Names the plates.', 'metis' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Words. Names the plates.', 'metis' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>

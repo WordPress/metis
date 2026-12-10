@@ -37,23 +37,11 @@ const PATTERN_HEADERS = [
  * Pattern categories the theme registers itself — see
  * metis_pattern_categories() in functions.php.
  */
-const THEME_PATTERN_CATEGORIES = [
-	'about',
-	'call-to-action',
-	'clients',
-	'contact',
-	'pages',
-	'portfolio',
-	'posts',
-	'services',
-	'team',
-	'testimonials',
-	'text',
-];
+const THEME_PATTERN_CATEGORIES = [ 'metis_clients', 'metis_page' ];
 
 /**
  * Pattern categories that core registers, from
- * _register_core_block_patterns_and_categories() in WordPress 7.1.
+ * _register_core_block_patterns_and_categories() in WordPress 7.2.
  */
 const PATTERN_CATEGORIES = [
 	'banner',

@@ -126,31 +126,28 @@ endif;
 add_action( 'wp_body_open', 'metis_motion_blur_svg' );
 
 /*
- * Register the pattern categories the theme's patterns declare, so every pattern
- * groups under a labelled tab in the inserter instead of scattering or hiding.
- * Slugs match the `Categories:` headers the patterns already use.
+ * Register the two pattern categories core doesn't have: full page layouts and
+ * client logos. Every other pattern uses one of core's categories as it is.
  */
 if ( ! function_exists( 'metis_pattern_categories' ) ) :
 	/**
-	 * Register the pattern categories the theme's patterns declare.
+	 * Register the theme's own pattern categories.
 	 */
 	function metis_pattern_categories() {
-		$categories = array(
-			'about'          => __( 'About', 'metis' ),
-			'pages'          => __( 'Pages', 'metis' ),
-			'call-to-action' => __( 'Call to Action', 'metis' ),
-			'clients'        => __( 'Clients', 'metis' ),
-			'contact'        => __( 'Contact', 'metis' ),
-			'portfolio'      => __( 'Portfolio', 'metis' ),
-			'posts'          => __( 'Posts', 'metis' ),
-			'services'       => __( 'Services', 'metis' ),
-			'team'           => __( 'Team', 'metis' ),
-			'testimonials'   => __( 'Testimonials', 'metis' ),
-			'text'           => __( 'Text', 'metis' ),
+		register_block_pattern_category(
+			'metis_page',
+			array(
+				'label'       => _x( 'Pages', 'Block pattern category', 'metis' ),
+				'description' => __( 'Full page layouts, ready to be applied to a page.', 'metis' ),
+			)
 		);
-		foreach ( $categories as $slug => $label ) {
-			register_block_pattern_category( $slug, array( 'label' => $label ) );
-		}
+		register_block_pattern_category(
+			'metis_clients',
+			array(
+				'label'       => _x( 'Clients', 'Block pattern category', 'metis' ),
+				'description' => __( 'Logos of the clients and partners you work with.', 'metis' ),
+			)
+		);
 	}
 endif;
 add_action( 'init', 'metis_pattern_categories' );

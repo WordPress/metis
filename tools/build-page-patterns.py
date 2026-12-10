@@ -59,7 +59,7 @@ def build(slug, description):
         "<?php\n/**\n"
         f" * Title: Page, {slug}\n"
         f" * Slug: metis/page-{slug}\n"
-        " * Categories: pages\n"
+        " * Categories: metis_page\n"
         " * Post Types: page, wp_template\n"
         " * Block Types: core/post-content\n"
         " * Viewport Width: 1400\n"
