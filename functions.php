@@ -47,6 +47,7 @@ add_action( 'wp_enqueue_scripts', 'metis_styles' );
  *
  * - Button, Glossy: a see-through sheen over the colours you choose (CSS in style.css).
  * - Group, Gradient: a breathing fade into the page background (CSS in style.css).
+ * - Accordion, Overlap: each item covers the bottom of the closed one above it (CSS in theme.json).
  * - Quote, Hanging: the ❝ sits beside the text, testimonial-style (CSS in theme.json).
  * - Quote, Blank: keeps the bubble without the mark (CSS in theme.json).
  * - Paragraph, Heading and the overlay's Close button, Eyebrow: the small
@@ -70,6 +71,13 @@ if ( ! function_exists( 'metis_block_styles' ) ) :
 			array(
 				'name'  => 'gradient-flow',
 				'label' => __( 'Gradient', 'metis' ),
+			)
+		);
+		register_block_style(
+			'core/accordion',
+			array(
+				'name'  => 'overlap',
+				'label' => __( 'Overlap', 'metis' ),
 			)
 		);
 		register_block_style(
