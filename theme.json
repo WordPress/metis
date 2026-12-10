@@ -92,62 +92,62 @@
 			],
 			"gradients": [
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-7) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-1) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Gold fade",
 					"slug": "gradient-1"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-8) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-2) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Coral fade",
 					"slug": "gradient-2"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-9) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-7) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Green fade",
 					"slug": "gradient-3"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-10) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-8) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Blue fade",
 					"slug": "gradient-4"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-11) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-9) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Periwinkle fade",
 					"slug": "gradient-5"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-12) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-10) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Pink fade",
 					"slug": "gradient-6"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-4) 0%, rgb(from var(--wp--preset--color--theme-4) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-5) 0%, rgb(from var(--wp--preset--color--accent-5) r g b / 0%) 100%)",
 					"name": "Veil fade",
 					"slug": "gradient-7"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-4) r g b / 0%) 0%, var(--wp--preset--color--theme-4) 100%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--accent-5) r g b / 0%) 0%, var(--wp--preset--color--accent-5) 100%)",
 					"name": "Veil rise",
 					"slug": "gradient-8"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-1) r g b / 60%) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 60%) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
 					"name": "Glow fade",
 					"slug": "gradient-9"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-1) r g b / 0%) 0%, rgb(from var(--wp--preset--color--theme-1) r g b / 60%) 100%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 0%) 0%, rgb(from var(--wp--preset--color--base) r g b / 60%) 100%)",
 					"name": "Shade rise",
 					"slug": "gradient-10"
 				},
 				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--theme-6) 40%, rgb(from var(--wp--preset--color--theme-6) r g b / 0%) 100%)",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--base-2) 40%, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 100%)",
 					"name": "White fade",
 					"slug": "gradient-11"
 				},
 				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--theme-6) r g b / 0%) 0%, var(--wp--preset--color--theme-6) 60%)",
+					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 0%, var(--wp--preset--color--base-2) 60%)",
 					"name": "White rise",
 					"slug": "gradient-12"
 				}
@@ -156,62 +156,72 @@
 				{
 					"color": "#FAFAFA",
 					"name": "Snow",
-					"slug": "theme-1"
+					"slug": "base"
 				},
 				{
 					"color": "#1A1A1A",
 					"name": "Black",
-					"slug": "theme-2"
+					"slug": "contrast"
+				},
+				{
+					"color": "#1A1A1A",
+					"name": "Strong Contrast",
+					"slug": "accent-3"
 				},
 				{
 					"color": "#1a1a1abf",
 					"name": "Black 75%",
-					"slug": "theme-3"
+					"slug": "accent-4"
 				},
 				{
 					"color": "#1A1A1A0D",
 					"name": "Black 5%",
-					"slug": "theme-4"
+					"slug": "accent-5"
+				},
+				{
+					"color": "#1A1A1A0D",
+					"name": "Border",
+					"slug": "accent-6"
 				},
 				{
 					"color": "#FAFAFABF",
 					"name": "Snow 75%",
-					"slug": "theme-5"
+					"slug": "base-3"
 				},
 				{
 					"color": "#FFFFFF",
 					"name": "White",
-					"slug": "theme-6"
+					"slug": "base-2"
 				},
 				{
 					"color": "#FFC844",
 					"name": "Gold",
-					"slug": "theme-7"
+					"slug": "accent-1"
 				},
 				{
 					"color": "#FFA080",
 					"name": "Coral",
-					"slug": "theme-8"
+					"slug": "accent-2"
 				},
 				{
 					"color": "#81DF6E",
 					"name": "Green",
-					"slug": "theme-9"
+					"slug": "accent-7"
 				},
 				{
 					"color": "#4dc3ff",
 					"name": "Blue",
-					"slug": "theme-10"
+					"slug": "accent-8"
 				},
 				{
 					"color": "#A8AEF0",
 					"name": "Periwinkle",
-					"slug": "theme-11"
+					"slug": "accent-9"
 				},
 				{
 					"color": "#EC86F9",
 					"name": "Pink",
-					"slug": "theme-12"
+					"slug": "accent-10"
 				}
 			]
 		},
@@ -224,7 +234,7 @@
 				},
 				{
 					"name": "Close",
-					"shadow": "0 2px 8px 0 var(--wp--preset--color--theme-4)",
+					"shadow": "0 2px 8px 0 var(--wp--preset--color--accent-5)",
 					"slug": "shadow-2"
 				},
 				{
@@ -551,7 +561,7 @@
 					},
 					"name": "2X-Large",
 					"size": "2.1875rem",
-					"slug": "2-x-large"
+					"slug": "xx-large"
 				},
 				{
 					"fluid": {
@@ -606,8 +616,8 @@
 			"core/button": {
 				":focus": {
 					"color": {
-						"background": "color-mix(in srgb, var(--wp--preset--color--theme-2) 85%, transparent)",
-						"text": "var(--wp--preset--color--theme-6)"
+						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
+						"text": "var(--wp--preset--color--base-2)"
 					},
 					"outline": {
 						"offset": "4px"
@@ -615,18 +625,18 @@
 				},
 				":hover": {
 					"color": {
-						"background": "color-mix(in srgb, var(--wp--preset--color--theme-2) 85%, transparent)",
-						"text": "var(--wp--preset--color--theme-6)"
+						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
+						"text": "var(--wp--preset--color--base-2)"
 					}
 				},
 				"border": {
 					"bottom": {
-						"color": "var(--wp--preset--color--theme-2)",
+						"color": "var(--wp--preset--color--contrast)",
 						"style": "solid",
 						"width": "1px"
 					},
 					"left": {
-						"color": "var(--wp--preset--color--theme-2)",
+						"color": "var(--wp--preset--color--contrast)",
 						"style": "solid",
 						"width": "1px"
 					},
@@ -637,12 +647,12 @@
 						"topRight": "20px"
 					},
 					"right": {
-						"color": "var(--wp--preset--color--theme-2)",
+						"color": "var(--wp--preset--color--contrast)",
 						"style": "solid",
 						"width": "1px"
 					},
 					"top": {
-						"color": "var(--wp--preset--color--theme-2)",
+						"color": "var(--wp--preset--color--contrast)",
 						"style": "solid",
 						"width": "1px"
 					}
@@ -702,7 +712,7 @@
 						"color": {
 							"gradient": "var(--wp--preset--gradient--gradient-8)"
 						},
-						"css": "&:hover {\n\tbackground: var(--wp--preset--color--theme-6);\n}"
+						"css": "&:hover {\n\tbackground: var(--wp--preset--color--base-2);\n}"
 					}
 				}
 			},
@@ -717,7 +727,7 @@
 			},
 			"core/code": {
 				"border": {
-					"color": "var(--wp--preset--color--theme-7)",
+					"color": "var(--wp--preset--color--accent-1)",
 					"style": "solid",
 					"width": "1px"
 				},
@@ -744,7 +754,7 @@
 				"elements": {
 					"link": {
 						"color": {
-							"text": "var(--wp--preset--color--theme-2)"
+							"text": "var(--wp--preset--color--contrast)"
 						}
 					}
 				}
@@ -759,7 +769,7 @@
 					}
 				},
 				"color": {
-					"background": "var(--wp--preset--color--theme-6)"
+					"background": "var(--wp--preset--color--base-2)"
 				},
 				"spacing": {
 					"padding": {
@@ -780,11 +790,11 @@
 				"elements": {
 					"link": {
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						},
 						":hover": {
 							"color": {
-								"text": "var(--wp--preset--color--theme-2)"
+								"text": "var(--wp--preset--color--contrast)"
 							}
 						}
 					}
@@ -802,11 +812,11 @@
 				"elements": {
 					"link": {
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						},
 						":hover": {
 							"color": {
-								"text": "var(--wp--preset--color--theme-2)"
+								"text": "var(--wp--preset--color--contrast)"
 							}
 						}
 					}
@@ -830,7 +840,7 @@
 				}
 			},
 			"core/list": {
-				"css": "&{padding-inline-start:var(--wp--preset--spacing--40);} & ul{padding-inline-start:var(--wp--preset--spacing--40);} & ol{padding-inline-start:var(--wp--preset--spacing--40);} & li::marker{color:var(--wp--preset--color--theme-3);}"
+				"css": "&{padding-inline-start:var(--wp--preset--spacing--40);} & ul{padding-inline-start:var(--wp--preset--spacing--40);} & ol{padding-inline-start:var(--wp--preset--spacing--40);} & li::marker{color:var(--wp--preset--color--accent-4);}"
 			},
 			"core/navigation": {
 				"css": "& .wp-block-navigation__container{row-gap:0;}",
@@ -851,6 +861,11 @@
 					"fontSize": "var(--wp--preset--font-size--small)"
 				}
 			},
+			"core/navigation-overlay-close": {
+				"border": {
+					"radius": "10px"
+				}
+			},
 			"core/playlist": {
 				"border": {
 					"radius": "10px"
@@ -859,8 +874,8 @@
 					"fontFamily": "var(--wp--preset--font-family--openrunde)"
 				},
 				"color": {
-					"background": "var(--wp--preset--color--theme-2)",
-					"text": "var(--wp--preset--color--theme-1)"
+					"background": "var(--wp--preset--color--accent-3)",
+					"text": "var(--wp--preset--color--base)"
 				},
 				"spacing": {
 					"padding": {
@@ -873,11 +888,11 @@
 				"elements": {
 					"link": {
 						"color": {
-							"text": "var(--wp--preset--color--theme-1)"
+							"text": "var(--wp--preset--color--base)"
 						},
 						":hover": {
 							"color": {
-								"text": "var(--wp--preset--color--theme-6)"
+								"text": "var(--wp--preset--color--base-2)"
 							}
 						}
 					}
@@ -885,18 +900,18 @@
 			},
 			"core/post-author-name": {
 				"color": {
-					"text": "var(--wp--preset--color--theme-3)"
+					"text": "var(--wp--preset--color--accent-4)"
 				},
 				"css": "white-space: nowrap;\n&::before {\n\tcontent: \"¬\";\n\tmargin-inline-end: 0.125rem;\n}",
 				"elements": {
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var(--wp--preset--color--theme-2)"
+								"text": "var(--wp--preset--color--contrast)"
 							}
 						},
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						}
 					}
 				},
@@ -917,7 +932,7 @@
 				}
 			},
 			"core/post-comments-form": {
-				"css": "& textarea {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & textarea:hover {border-color:var(--wp--preset--color--theme-3);} & textarea:focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & input:not([type=submit]):not([type=checkbox]):not([type=radio]) {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover {border-color:var(--wp--preset--color--theme-3);} & input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & select {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & select:hover {border-color:var(--wp--preset--color--theme-3);} & select:focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & input[type=checkbox] {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);border:1px solid var(--wp--preset--color--theme-4);border-radius:3px;} & input[type=checkbox]:hover {border-color:var(--wp--preset--color--theme-3);} & label {font-family:var(--wp--preset--font-family--openrunde);}"
+				"css": "& textarea {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & textarea:hover {border-color:var(--wp--preset--color--accent-4);} & textarea:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & input:not([type=submit]):not([type=checkbox]):not([type=radio]) {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover {border-color:var(--wp--preset--color--accent-4);} & input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & select {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & select:hover {border-color:var(--wp--preset--color--accent-4);} & select:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & input[type=checkbox] {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);border:1px solid var(--wp--preset--color--accent-6);border-radius:3px;} & input[type=checkbox]:hover {border-color:var(--wp--preset--color--accent-4);} & label {font-family:var(--wp--preset--font-family--openrunde);}"
 			},
 			"core/post-comments-link": {
 				"typography": {
@@ -945,18 +960,18 @@
 			},
 			"core/post-date": {
 				"color": {
-					"text": "var(--wp--preset--color--theme-3)"
+					"text": "var(--wp--preset--color--accent-4)"
 				},
 				"css": "white-space: nowrap;",
 				"elements": {
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var(--wp--preset--color--theme-2)"
+								"text": "var(--wp--preset--color--contrast)"
 							}
 						},
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						}
 					}
 				},
@@ -971,7 +986,7 @@
 				},
 				"border": {
 					"left": {
-						"color": "var(--wp--preset--color--theme-4)",
+						"color": "var(--wp--preset--color--accent-6)",
 						"style": "solid",
 						"width": "1px"
 					}
@@ -984,13 +999,13 @@
 			},
 			"core/post-excerpt": {
 				"color": {
-					"text": "var(--wp--preset--color--theme-3)"
+					"text": "var(--wp--preset--color--accent-4)"
 				},
 				"css": "& .wp-block-post-excerpt__more-link{text-decoration: underline;}",
 				"elements": {
 					"link": {
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						}
 					}
 				},
@@ -1015,18 +1030,18 @@
 			},
 			"core/post-terms": {
 				"color": {
-					"text": "var(--wp--preset--color--theme-3)"
+					"text": "var(--wp--preset--color--accent-4)"
 				},
 				"css": "word-break: normal;",
 				"elements": {
 					"link": {
 						":hover": {
 							"color": {
-								"text": "var(--wp--preset--color--theme-2)"
+								"text": "var(--wp--preset--color--contrast)"
 							}
 						},
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						}
 					}
 				},
@@ -1070,10 +1085,10 @@
 					"radius": "10px"
 				},
 				"color": {
-					"background": "var(--wp--preset--color--theme-6)",
-					"text": "var(--wp--preset--color--theme-3)"
+					"background": "var(--wp--preset--color--base-2)",
+					"text": "var(--wp--preset--color--accent-4)"
 				},
-				"css": "& {text-align:left;} & blockquote::before{content:\"❝\";display:block;color:var(--wp--preset--color--theme-4);font-size:var(--wp--preset--font-size--2-x-large);line-height:1;} & cite::before{content:\"— \";} & p:last-of-type {margin-bottom: var(--wp--preset--spacing--40);} & p{color:var(--wp--preset--color--theme-2);}",
+				"css": "& {text-align:left;} & blockquote::before{content:\"❝\";display:block;color:var(--wp--preset--color--accent-6);font-size:var(--wp--preset--font-size--xx-large);line-height:1;} & cite::before{content:\"— \";} & p:last-of-type {margin-bottom: var(--wp--preset--spacing--40);} & p{color:var(--wp--preset--color--contrast);}",
 				"elements": {
 					"cite": {
 						"typography": {
@@ -1104,7 +1119,7 @@
 			"core/query-pagination": {
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--openrunde)",
-					"fontSize": "var(--wp--preset--font-size--2-x-large)",
+					"fontSize": "var(--wp--preset--font-size--xx-large)",
 					"fontStyle": "normal",
 					"fontWeight": "700"
 				},
@@ -1124,10 +1139,10 @@
 					"radius": "10px"
 				},
 				"color": {
-					"background": "var(--wp--preset--color--theme-6)",
-					"text": "var(--wp--preset--color--theme-3)"
+					"background": "var(--wp--preset--color--base-2)",
+					"text": "var(--wp--preset--color--accent-4)"
 				},
-				"css": "&::before{content:\"❝\";display:block;color:var(--wp--preset--color--theme-4);font-size:var(--wp--preset--font-size--2-x-large);line-height:1;} & cite::before{content:\"— \";} & p{color:var(--wp--preset--color--theme-2);} &.is-style-hanging{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:0 0 0 var(--wp--preset--font-size--4-x-large);} &.is-style-hanging::before{position:absolute;left:0;top:0;font-size:var(--wp--preset--font-size--4-x-large);} &.is-style-hanging cite{text-transform:uppercase;letter-spacing:0.01rem;} &.is-style-blank::before{content:none;}",
+				"css": "&::before{content:\"❝\";display:block;color:var(--wp--preset--color--accent-6);font-size:var(--wp--preset--font-size--xx-large);line-height:1;} & cite::before{content:\"— \";} & p{color:var(--wp--preset--color--contrast);} &.is-style-hanging{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:0 0 0 var(--wp--preset--font-size--4-x-large);} &.is-style-hanging::before{position:absolute;left:0;top:0;font-size:var(--wp--preset--font-size--4-x-large);} &.is-style-hanging cite{text-transform:uppercase;letter-spacing:0.01rem;} &.is-style-blank::before{content:none;}",
 				"elements": {
 					"cite": {
 						"typography": {
@@ -1170,23 +1185,23 @@
 			"core/read-more": {
 				"border": {
 					"left": {
-						"color": "var(--wp--preset--color--theme-4)",
+						"color": "var(--wp--preset--color--accent-6)",
 						"style": "solid",
 						"width": "1px"
 					},
 					"right": {
-						"color": "var(--wp--preset--color--theme-4)",
+						"color": "var(--wp--preset--color--accent-6)",
 						"style": "solid",
 						"width": "1px"
 					}
 				},
 				"color": {
-					"text": "var(--wp--preset--color--theme-3)"
+					"text": "var(--wp--preset--color--accent-4)"
 				},
 				"elements": {
 					"link": {
 						"color": {
-							"text": "var(--wp--preset--color--theme-3)"
+							"text": "var(--wp--preset--color--accent-4)"
 						}
 					}
 				},
@@ -1205,7 +1220,7 @@
 				}
 			},
 			"core/search": {
-				"css": "& .wp-block-search__input {\n\tcolor: inherit;\n\tbackground-color: rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);\n\tborder: 1px solid var(--wp--preset--color--theme-4);\n}\n& .wp-block-search__input::placeholder {\n\tcolor: var(--wp--preset--color--theme-3);\n\topacity: 1;\n}\n& .wp-block-search__input:hover {\n\tborder-color: var(--wp--preset--color--theme-3);\n}\n& .wp-block-search__input:focus {\n\tborder-color: var(--wp--preset--color--theme-3);\n\toutline: none;\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper {\n\tbackground-color: rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);\n\tborder: 1px solid var(--wp--preset--color--theme-4);\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper:hover {\n\tborder-color: var(--wp--preset--color--theme-3);\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {\n\tborder-color: var(--wp--preset--color--theme-3);\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__input {\n\tbackground-color: transparent;\n\tborder: none;\n}",
+				"css": "& .wp-block-search__input {\n\tcolor: inherit;\n\tbackground-color: rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);\n\tborder: 1px solid var(--wp--preset--color--accent-6);\n}\n& .wp-block-search__input::placeholder {\n\tcolor: var(--wp--preset--color--accent-4);\n\topacity: 1;\n}\n& .wp-block-search__input:hover {\n\tborder-color: var(--wp--preset--color--accent-4);\n}\n& .wp-block-search__input:focus {\n\tborder-color: var(--wp--preset--color--accent-4);\n\toutline: none;\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper {\n\tbackground-color: rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);\n\tborder: 1px solid var(--wp--preset--color--accent-6);\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper:hover {\n\tborder-color: var(--wp--preset--color--accent-4);\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {\n\tborder-color: var(--wp--preset--color--accent-4);\n}\n&.wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__input {\n\tbackground-color: transparent;\n\tborder: none;\n}",
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--openrunde)"
 				}
@@ -1217,7 +1232,7 @@
 					"width": "0 0 1px 0"
 				},
 				"color": {
-					"text": "var(--wp--preset--color--theme-2)"
+					"text": "var(--wp--preset--color--contrast)"
 				}
 			},
 			"core/site-tagline": {
@@ -1282,7 +1297,7 @@
 				}
 			},
 			"jetpack/contact-form": {
-				"css": "& .grunion-field:not([type=checkbox]):not([type=radio]) {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & .grunion-field:not([type=checkbox]):not([type=radio]):hover {border-color:var(--wp--preset--color--theme-3);} & .grunion-field:not([type=checkbox]):not([type=radio]):focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & .jetpack-field__input {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & .jetpack-field__input:hover {border-color:var(--wp--preset--color--theme-3);} & .jetpack-field__input:focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & .jetpack-field__input-element {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & .jetpack-field__input-element:hover {border-color:var(--wp--preset--color--theme-3);} & .jetpack-field__input-element:focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & .jetpack-field__textarea {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & .jetpack-field__textarea:hover {border-color:var(--wp--preset--color--theme-3);} & .jetpack-field__textarea:focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & .jetpack-field select {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);color:var(--wp--preset--color--theme-2);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--theme-4);border-radius:5px;} & .jetpack-field select:hover {border-color:var(--wp--preset--color--theme-3);} & .jetpack-field select:focus {border-color:var(--wp--preset--color--theme-3);outline:none;} & .grunion-field[type=checkbox] {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);border:1px solid var(--wp--preset--color--theme-4);border-radius:3px;} & .jetpack-field__checkbox {background-color:rgb(from var(--wp--preset--color--theme-2) r g b / 3.14%);border:1px solid var(--wp--preset--color--theme-4);border-radius:3px;} & label {font-family:var(--wp--preset--font-family--openrunde);} & .grunion-field-wrap .grunion-field:not([type=checkbox]):not([type=radio]) {padding:26px 16px 10px;} & .jetpack-field .jetpack-field__input {padding:26px 16px 10px;} & .jetpack-field .jetpack-field__textarea {padding:26px 16px 10px;}"
+				"css": "& .grunion-field:not([type=checkbox]):not([type=radio]) {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & .grunion-field:not([type=checkbox]):not([type=radio]):hover {border-color:var(--wp--preset--color--accent-4);} & .grunion-field:not([type=checkbox]):not([type=radio]):focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & .jetpack-field__input {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & .jetpack-field__input:hover {border-color:var(--wp--preset--color--accent-4);} & .jetpack-field__input:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & .jetpack-field__input-element {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & .jetpack-field__input-element:hover {border-color:var(--wp--preset--color--accent-4);} & .jetpack-field__input-element:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & .jetpack-field__textarea {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & .jetpack-field__textarea:hover {border-color:var(--wp--preset--color--accent-4);} & .jetpack-field__textarea:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & .jetpack-field select {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & .jetpack-field select:hover {border-color:var(--wp--preset--color--accent-4);} & .jetpack-field select:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & .grunion-field[type=checkbox] {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);border:1px solid var(--wp--preset--color--accent-6);border-radius:3px;} & .jetpack-field__checkbox {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);border:1px solid var(--wp--preset--color--accent-6);border-radius:3px;} & label {font-family:var(--wp--preset--font-family--openrunde);} & .grunion-field-wrap .grunion-field:not([type=checkbox]):not([type=radio]) {padding:26px 16px 10px;} & .jetpack-field .jetpack-field__input {padding:26px 16px 10px;} & .jetpack-field .jetpack-field__textarea {padding:26px 16px 10px;}"
 			},
 			"jetpack/label": {
 				"typography": {
@@ -1294,16 +1309,16 @@
 			}
 		},
 		"color": {
-			"background": "var(--wp--preset--color--theme-1)",
-			"text": "var(--wp--preset--color--theme-2)"
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
 		},
-		"css": ".wp-block-post-template li:hover .wp-block-read-more {\n  border-left-color: var(--wp--preset--color--theme-3);\n  border-right-color: var(--wp--preset--color--theme-3);\n}\n.wp-block-post-template li:hover .wp-block-post-excerpt {\n\tcolor: var(--wp--preset--color--theme-2);\n}\n.wp-block-post-template li:hover .wp-block-post-date {\n  border-left-color: var(--wp--preset--color--theme-3);\n}",
+		"css": ".wp-block-post-template li:hover .wp-block-read-more {\n  border-left-color: var(--wp--preset--color--accent-4);\n  border-right-color: var(--wp--preset--color--accent-4);\n}\n.wp-block-post-template li:hover .wp-block-post-excerpt {\n\tcolor: var(--wp--preset--color--contrast);\n}\n.wp-block-post-template li:hover .wp-block-post-date {\n  border-left-color: var(--wp--preset--color--accent-4);\n}",
 		"elements": {
 			"button": {
 				":focus": {
 					"color": {
-						"background": "color-mix(in srgb, var(--wp--preset--color--theme-2) 85%, transparent)",
-						"text": "var(--wp--preset--color--theme-6)"
+						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
+						"text": "var(--wp--preset--color--base-2)"
 					},
 					"outline": {
 						"offset": "4px"
@@ -1311,13 +1326,13 @@
 				},
 				":hover": {
 					"color": {
-						"background": "color-mix(in srgb, var(--wp--preset--color--theme-2) 85%, transparent)",
-						"text": "var(--wp--preset--color--theme-6)"
+						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
+						"text": "var(--wp--preset--color--base-2)"
 					}
 				},
 				"color": {
-					"background": "var(--wp--preset--color--theme-2)",
-					"text": "var(--wp--preset--color--theme-6)"
+					"background": "var(--wp--preset--color--contrast)",
+					"text": "var(--wp--preset--color--base-2)"
 				},
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
@@ -1341,7 +1356,7 @@
 			},
 			"h3": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--2-x-large)",
+					"fontSize": "var(--wp--preset--font-size--xx-large)",
 					"letterSpacing": "-0.02em",
 					"lineHeight": "1.3"
 				}
@@ -1378,11 +1393,11 @@
 			"link": {
 				":hover": {
 					"color": {
-						"text": "var(--wp--preset--color--theme-3)"
+						"text": "var(--wp--preset--color--accent-4)"
 					}
 				},
 				"color": {
-					"text": "var(--wp--preset--color--theme-2)"
+					"text": "var(--wp--preset--color--contrast)"
 				}
 			}
 		},
@@ -1407,17 +1422,17 @@
 	"templateParts": [
 		{
 			"area": "header",
-			"name": "header-a",
+			"name": "header",
 			"title": "Header, uppercase title and search bar"
 		},
 		{
 			"area": "header",
-			"name": "header-b",
+			"name": "header-filled",
 			"title": "Header, dark bar with inline menu"
 		},
 		{
 			"area": "header",
-			"name": "header-c",
+			"name": "header-minimal",
 			"title": "Header, minimal with menu button"
 		},
 		{
@@ -1432,27 +1447,27 @@
 		},
 		{
 			"area": "footer",
-			"name": "footer-a",
+			"name": "footer-tagline",
 			"title": "Footer, tagline and pill bar"
 		},
 		{
 			"area": "footer",
-			"name": "footer-b",
+			"name": "footer-contact",
 			"title": "Footer, studio contact grid"
 		},
 		{
 			"area": "footer",
-			"name": "footer-c",
+			"name": "footer",
 			"title": "Footer, watermark on gradient"
 		},
 		{
 			"area": "footer",
-			"name": "footer-d",
+			"name": "footer-links",
 			"title": "Footer, dark with link pills"
 		},
 		{
 			"area": "footer",
-			"name": "footer-e",
+			"name": "footer-newsletter",
 			"title": "Footer, newsletter and columns"
 		}
 	]

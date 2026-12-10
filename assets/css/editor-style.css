@@ -53,7 +53,7 @@ footer.wp-block-template-part {
 
 /* Glossy (Button → Styles): a see-through sheen and a soft inner rim over
    the colour and corners you choose. On hover the sheen settles and the
-   button turns theme-2, whatever colour was picked. No
+   button turns contrast, whatever colour was picked. No
    overflow: hidden, which would knock the button off its row's baseline;
    the sheen follows the corners through border-radius: inherit. */
 .wp-block-button.is-style-glossy .wp-block-button__link {
@@ -78,8 +78,8 @@ footer.wp-block-template-part {
 		linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 40%);
 }
 
-.wp-block-button.is-style-glossy .wp-block-button__link:hover:not(:active) {
-	background-color: var(--wp--preset--color--theme-2) !important;
+.is-style-glossy .wp-block-button__link:hover:not(:active) {
+	background-color: var(--wp--preset--color--contrast) !important;
 }
 
 .wp-block-button.is-style-glossy .wp-block-button__link:hover::before {
@@ -97,17 +97,17 @@ footer.wp-block-template-part {
    3. Gradient
    ========================================================================== */
 
-/* Gradient (Group → Styles): fades from theme-7 at the top into theme-1,
+/* Gradient (Group → Styles): fades from accent-1 at the top into base,
    the page background, and the fade slowly breathes. On short sections it
    still ends at the bottom edge, so it never leaves a seam. When the
-   visitor's device is in dark mode the top colour becomes theme-11.
+   visitor's device is in dark mode the top colour becomes accent-9.
    Leave the Group's own Background empty: a picked colour shows below the
    fade, leaving a hard edge on tall sections, and a picked gradient or
    image replaces the fade. */
 .wp-block-group.is-style-gradient-flow {
-	--metis-gradient-top: var(--wp--preset--color--theme-7);
-	background-color: var(--wp--preset--color--theme-1);
-	background-image: linear-gradient(180deg, var(--metis-gradient-top) 0%, var(--wp--preset--color--theme-1) 100%);
+	--metis-gradient-top: var(--wp--preset--color--accent-1);
+	background-color: var(--wp--preset--color--base);
+	background-image: linear-gradient(180deg, var(--metis-gradient-top) 0%, var(--wp--preset--color--base) 100%);
 	background-repeat: no-repeat;
 	background-size: 100% min(60rem, 100%);
 	background-position: 50% 0%;
@@ -131,19 +131,19 @@ footer.wp-block-template-part {
 }
 
 /* metis-day-night: a solid background that matches the Gradient's top
-   colour: theme-7, or theme-11 when the visitor's device is in dark mode.
+   colour: accent-1, or accent-9 when the visitor's device is in dark mode.
    Clear the block's own Background colour. */
 .metis-day-night {
-	background-color: var(--wp--preset--color--theme-7);
+	background-color: var(--wp--preset--color--accent-1);
 }
 
 @media (prefers-color-scheme: dark) {
 	.wp-block-group.is-style-gradient-flow {
-		--metis-gradient-top: var(--wp--preset--color--theme-11);
+		--metis-gradient-top: var(--wp--preset--color--accent-9);
 	}
 
 	.metis-day-night {
-		background-color: var(--wp--preset--color--theme-11);
+		background-color: var(--wp--preset--color--accent-9);
 	}
 }
 
@@ -252,7 +252,7 @@ footer.wp-block-template-part {
 	aspect-ratio: 1/1 !important;
 }
 
-.alternate-ratios .wp-block-post-featured-image img {
+.alternate-ratios.alternate-ratios .wp-block-post-featured-image img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -313,13 +313,13 @@ footer.wp-block-template-part {
 
 /* dim-images: images inside show at half strength and brighten when
    hovered or focused. */
-.dim-images .wp-block-image img {
+.dim-images.dim-images .wp-block-image img {
 	opacity: 0.5;
 	transition: opacity 0.2s ease-out;
 }
 
-.dim-images .wp-block-image img:hover,
-.dim-images .wp-block-image:focus-within img {
+.dim-images.dim-images .wp-block-image img:hover,
+.dim-images.dim-images .wp-block-image:focus-within img {
 	opacity: 1;
 }
 
@@ -346,7 +346,7 @@ footer.wp-block-template-part {
 	content: "";
 	width: 1.1em;
 	height: 1.1em;
-	background-color: currentColor;
+	background-color: currentcolor;
 	-webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M5 8v1.5h14V8H5zm0 6.5v1.5h14v-1.5H5z%22/%3E%3C/svg%3E') no-repeat center / contain;
 	mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M5 8v1.5h14V8H5zm0 6.5v1.5h14v-1.5H5z%22/%3E%3C/svg%3E') no-repeat center / contain;
 }
@@ -389,20 +389,17 @@ footer.wp-block-template-part {
 }
 
 /* The cycle is timed for four Covers; these retime it for two, three or five. */
-.hero-rotate.hero-rotate > .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover),
-.hero-rotate.hero-rotate > .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover) ~ .wp-block-cover {
+.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover)) > .wp-block-cover {
 	animation-name: metis-hero-turn-2;
 	animation-duration: 8s;
 }
 
-.hero-rotate.hero-rotate > .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover),
-.hero-rotate.hero-rotate > .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover) ~ .wp-block-cover {
+.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover)) > .wp-block-cover {
 	animation-name: metis-hero-turn-3;
 	animation-duration: 12s;
 }
 
-.hero-rotate.hero-rotate > .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover),
-.hero-rotate.hero-rotate > .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover) ~ .wp-block-cover {
+.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover)) > .wp-block-cover {
 	animation-name: metis-hero-turn-5;
 	animation-duration: 20s;
 }
@@ -483,7 +480,7 @@ footer.wp-block-template-part {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		border-top: 1px dotted currentColor;
+		border-top: 1px dotted currentcolor;
 		padding: var(--wp--preset--spacing--30) 0;
 		font-family: inherit;
 		font-size: var(--wp--preset--font-size--x-large);
@@ -540,11 +537,11 @@ footer.wp-block-template-part {
 	margin-top: var(--wp--preset--spacing--40) !important;
 }
 
-/* Search placeholder on reversed colours (theme-1 text, as in the bar of
-   "Header, dark bar with inline menu"): the light 75% colour, theme-5.
-   Everywhere else the Search block uses theme-3 (theme.json). */
-.has-theme-1-color .wp-block-search__input::placeholder {
-	color: var(--wp--preset--color--theme-5);
+/* Search placeholder on reversed colours (base text, as in the bar of
+   "Header, dark bar with inline menu"): the light 75% colour, base-3.
+   Everywhere else the Search block uses accent-4 (theme.json). */
+.has-base-color .wp-block-search__input::placeholder {
+	color: var(--wp--preset--color--base-3);
 }
 
 /* Navigation submenus open above Groups marked on-top (z-index 100), such

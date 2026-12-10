@@ -1,7 +1,7 @@
 {
-	"themes": [
-		"."
-	],
+	"mappings": {
+		"wp-content/themes/metis": "."
+	},
 	"port": 8898,
 	"testsEnvironment": false,
 	"config": {

@@ -8,8 +8,9 @@ The recommended development environment uses [`wp-env`](https://developer.wordpr
 
 ### Requirements
 
-- Node.js 20 or later
+- Node.js 24.18 or later
 - npm
+- Composer, for the PHP checks
 - Docker Desktop or another running Docker-compatible daemon
 
 If you use `nvm`, run `nvm use` to select the version in `.nvmrc`.
@@ -52,7 +53,36 @@ define( 'WP_DEVELOPMENT_MODE', 'theme' );
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
+define( 'SCRIPT_DEBUG', true );
 ```
+
+### Editing the stylesheet
+
+Sites load `style.min.css`, a minified copy of `style.css`. When `SCRIPT_DEBUG` is on, as it is in the `wp-env` setup above, the theme loads `style.css` instead, so your edits show up right away.
+
+Edit `style.css`, never `style.min.css`, then regenerate the minified copy and commit both files:
+
+```sh
+npm run build   # Regenerate style.min.css from style.css.
+npm run watch   # Or regenerate it every time style.css changes.
+```
+
+If `style.min.css` conflicts in a merge or rebase, don't edit it: resolve `style.css`, then run `npm run build`.
+
+### Checks
+
+Every pull request runs the same checks as `npm run check`. To run them yourself:
+
+```sh
+composer install
+npm run check
+```
+
+- `npm run verify:css` checks the CSS against the WordPress CSS Coding Standards.
+- `npm run verify:page-patterns` checks that the six starter-site page patterns match their templates. `python3 tools/build-page-patterns.py` rebuilds them.
+- `npm run verify:phpcs` checks PHP against the WordPress Coding Standards. `composer run format` fixes what it can.
+- `npm run verify:style-min` checks that `style.min.css` matches `style.css`.
+- `npm run verify:theme` checks the pattern headers and the block markup in patterns, templates, and template parts, including any text that isn't translatable, and validates `theme.json` and the style variations against the schema for the theme's "Requires at least" version.
 
 ### Browser-only testing
 
