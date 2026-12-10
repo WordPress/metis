@@ -34,17 +34,7 @@
 <!-- wp:post-time-to-read {"displayAsRange":false} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Comments CTA', 'Name of a Group block', 'metis' ); ?>","blockVisibility":{"viewport":{"mobile":false}}},"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
-<div class="wp-block-group"><!-- wp:post-comments-link {"className":"no-underline"} /-->
-
-<!-- wp:paragraph {"metadata":{"name":"<?php echo esc_html_x( 'Comments CTA', 'Name of a Paragraph block', 'metis' ); ?>","bindings":{"content":{"source":"metis/comments-cta"}}},"style":{"typography":{"lineHeight":"1"}},"fontSize":"small","fontFamily":"openrunde"} -->
-<p class="has-openrunde-font-family has-small-font-size" style="line-height:1"><?php esc_html_e( 'Comment first', 'metis' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"metadata":{"name":"›"},"fontSize":"small"} -->
-<p class="has-small-font-size">›</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
+<!-- wp:post-comments-link {"metadata":{"blockVisibility":{"viewport":{"mobile":false}}},"className":"no-underline"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

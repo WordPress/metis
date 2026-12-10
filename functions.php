@@ -126,99 +126,31 @@ endif;
 add_action( 'wp_body_open', 'metis_motion_blur_svg' );
 
 /*
- * Register the pattern categories the theme's patterns declare, so every pattern
- * groups under a labelled tab in the inserter instead of scattering or hiding.
- * Slugs match the `Categories:` headers the patterns already use.
+ * Register the two pattern categories core doesn't have: full page layouts and
+ * client logos. Every other pattern uses one of core's categories as it is.
  */
 if ( ! function_exists( 'metis_pattern_categories' ) ) :
 	/**
-	 * Register the pattern categories the theme's patterns declare.
+	 * Register the theme's own pattern categories.
 	 */
 	function metis_pattern_categories() {
-		$categories = array(
-			'about'          => __( 'About', 'metis' ),
-			'pages'          => __( 'Pages', 'metis' ),
-			'call-to-action' => __( 'Call to Action', 'metis' ),
-			'clients'        => __( 'Clients', 'metis' ),
-			'contact'        => __( 'Contact', 'metis' ),
-			'portfolio'      => __( 'Portfolio', 'metis' ),
-			'posts'          => __( 'Posts', 'metis' ),
-			'services'       => __( 'Services', 'metis' ),
-			'team'           => __( 'Team', 'metis' ),
-			'testimonials'   => __( 'Testimonials', 'metis' ),
-			'text'           => __( 'Text', 'metis' ),
-		);
-		foreach ( $categories as $slug => $label ) {
-			register_block_pattern_category( $slug, array( 'label' => $label ) );
-		}
-	}
-endif;
-add_action( 'init', 'metis_pattern_categories' );
-
-/*
- * Comments call-to-action binding source. Bind a paragraph's content to
- * "metis/comments-cta" and it renders "Comment first" when the post has no
- * comments, "Join in" once it has some - meant
- * to sit beside the Comments Link block, which keeps showing the count.
- */
-if ( ! function_exists( 'metis_comments_cta_binding' ) ) :
-	/**
-	 * Register the comments call-to-action binding source.
-	 */
-	function metis_comments_cta_binding() {
-		register_block_bindings_source(
-			'metis/comments-cta',
+		register_block_pattern_category(
+			'metis_page',
 			array(
-				'label'              => __( 'Comments CTA', 'metis' ),
-				'uses_context'       => array( 'postId' ),
-				'get_value_callback' => function ( $args, $block ) {
-					$post_id = isset( $block->context['postId'] ) ? $block->context['postId'] : get_the_ID();
-					if ( ! $post_id ) {
-						return '';
-					}
-					$label = ( 0 === (int) get_comments_number( $post_id ) )
-						? __( 'Comment first', 'metis' )
-						: __( 'Join in', 'metis' );
-					return '<a href="' . esc_url( get_comments_link( $post_id ) ) . '">' . esc_html( $label ) . '</a>';
-				},
+				'label'       => _x( 'Pages', 'Block pattern category', 'metis' ),
+				'description' => __( 'Full page layouts, ready to be applied to a page.', 'metis' ),
+			)
+		);
+		register_block_pattern_category(
+			'metis_clients',
+			array(
+				'label'       => _x( 'Clients', 'Block pattern category', 'metis' ),
+				'description' => __( 'Logos of the clients and partners you work with.', 'metis' ),
 			)
 		);
 	}
 endif;
-add_action( 'init', 'metis_comments_cta_binding' );
-
-if ( ! function_exists( 'metis_playlist_track_placeholder_id' ) ) :
-	/**
-	 * Let file-based Playlist tracks render on the front end.
-	 *
-	 * The Playlist block's render callback skips any track without an
-	 * attachment id and returns nothing when no tracks survive — but a
-	 * theme pattern can only ship file URLs, never media-library ids.
-	 * Give id-less tracks with a source a placeholder id; the callback
-	 * only checks that it is non-empty, and every rendered value comes
-	 * from the track's own attributes. Remove once fixed upstream:
-	 * https://github.com/WordPress/gutenberg/issues/83857
-	 *
-	 * @param array $parsed_block The parsed block.
-	 * @return array The parsed block, with placeholder ids added.
-	 */
-	function metis_playlist_track_placeholder_id( $parsed_block ) {
-		if ( ! empty( $parsed_block['innerBlocks'] ) ) {
-			foreach ( $parsed_block['innerBlocks'] as $i => $inner_block ) {
-				$parsed_block['innerBlocks'][ $i ] = metis_playlist_track_placeholder_id( $inner_block );
-			}
-		}
-		if (
-			'core/playlist-track' === $parsed_block['blockName'] &&
-			empty( $parsed_block['attrs']['id'] ) &&
-			! empty( $parsed_block['attrs']['src'] )
-		) {
-			$parsed_block['attrs']['id'] = -1;
-		}
-		return $parsed_block;
-	}
-endif;
-add_filter( 'render_block_data', 'metis_playlist_track_placeholder_id' );
+add_action( 'init', 'metis_pattern_categories' );
 
 /*
  * Core bundles its generic Query Loop patterns under a category that is
