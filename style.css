@@ -69,12 +69,8 @@ footer.wp-block-template-part {
 	transform: scale(1.04);
 }
 
-/* The !important outranks colors picked on a single button. */
 .wp-block-button .wp-block-button__link:active {
 	transform: scale(0.97);
-	background: var(--wp--preset--color--accent-5) !important;
-	border-color: var(--wp--preset--color--contrast) !important;
-	color: var(--wp--preset--color--contrast) !important;
 }
 
 /* No overflow: hidden: it would knock the button off its row's baseline. */
@@ -98,10 +94,6 @@ footer.wp-block-template-part {
 	background:
 		radial-gradient(120% 75% at 50% 8%, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 46%),
 		linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 40%);
-}
-
-.is-style-glossy .wp-block-button__link:hover:not(:active) {
-	background-color: var(--wp--preset--color--contrast) !important;
 }
 
 .wp-block-button.is-style-glossy .wp-block-button__link:hover::before {

@@ -614,6 +614,15 @@
 				}
 			},
 			"core/button": {
+				":active": {
+					"border": {
+						"color": "var(--wp--preset--color--contrast)"
+					},
+					"color": {
+						"background": "var(--wp--preset--color--accent-5)",
+						"text": "var(--wp--preset--color--contrast)"
+					}
+				},
 				":focus": {
 					"color": {
 						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
@@ -672,7 +681,35 @@
 					"letterSpacing": "-0.1%"
 				},
 				"variations": {
+					"glossy": {
+						":active": {
+							"color": {
+								"background": "var(--wp--preset--color--accent-5)"
+							}
+						},
+						":hover": {
+							"color": {
+								"background": "var(--wp--preset--color--contrast)"
+							}
+						}
+					},
 					"outline": {
+						":active": {
+							"border": {
+								"color": "var(--wp--preset--color--contrast)"
+							},
+							"color": {
+								"background": "var(--wp--preset--color--accent-5)",
+								"gradient": "none",
+								"text": "var(--wp--preset--color--contrast)"
+							}
+						},
+						":hover": {
+							"color": {
+								"background": "var(--wp--preset--color--base-2)",
+								"gradient": "none"
+							}
+						},
 						"border": {
 							"bottom": {
 								"color": "#d8d8d8",
@@ -711,8 +748,7 @@
 						},
 						"color": {
 							"gradient": "var(--wp--preset--gradient--gradient-8)"
-						},
-						"css": "&:hover {\n\tbackground: var(--wp--preset--color--base-2);\n}"
+						}
 					}
 				}
 			},
