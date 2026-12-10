@@ -225,17 +225,15 @@ footer.wp-block-template-part {
 }
 
 /* :not([style*="none"]) skips the hidden copy the Editor adds of the selected post. */
-.alternate-ratios > li:nth-child(odd of li:not([style*="none"])) .wp-block-post-featured-image {
-	aspect-ratio: 3/4 !important;
+:where(.alternate-ratios > li:nth-child(odd of li:not([style*="none"])) :is(.wp-block-post-featured-image img, .wp-block-post-featured-image:not(:has(img)))) {
+	aspect-ratio: 3/4;
 }
 
-.alternate-ratios > li:nth-child(even of li:not([style*="none"])) .wp-block-post-featured-image {
-	aspect-ratio: 1/1 !important;
+:where(.alternate-ratios > li:nth-child(even of li:not([style*="none"])) :is(.wp-block-post-featured-image img, .wp-block-post-featured-image:not(:has(img)))) {
+	aspect-ratio: 1/1;
 }
 
-.alternate-ratios.alternate-ratios .wp-block-post-featured-image img {
-	width: 100%;
-	height: 100%;
+:where(.alternate-ratios .wp-block-post-featured-image img) {
 	object-fit: cover;
 }
 
