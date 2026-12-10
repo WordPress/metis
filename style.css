@@ -55,7 +55,7 @@ button * {
 	overflow-x: auto;
 }
 
-footer.wp-block-template-part {
+footer:where(.wp-block-template-part) {
 	margin-block-start: 0;
 }
 
@@ -441,7 +441,7 @@ footer.wp-block-template-part {
 }
 
 /* Core resets the list's margin and already leaves a spacing 20 gap. */
-.wp-block-playlist__tracklist {
+:where(.wp-block-playlist__tracklist) {
 	padding-top: calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--20));
 }
 
