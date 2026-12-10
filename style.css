@@ -162,12 +162,8 @@ footer.wp-block-template-part {
 	}
 }
 
-/* Utility classes. Doubled selectors (.grow.grow) outrank the block's own
-   layout styles. */
-
-.grow.grow {
-	flex-grow: 1;
-}
+/* Utility classes. Doubled selectors (.fill-cover.fill-cover) outrank the
+   block's own layout styles. */
 
 .equal-widths.equal-widths > *:not(.block-list-appender) {
 	flex: 1 1 0;
@@ -188,11 +184,6 @@ footer.wp-block-template-part {
 	.equal-widths-phone.equal-widths-phone > .wp-block-button > .wp-block-button__link {
 		width: 100%;
 	}
-}
-
-.fill-width.fill-width {
-	width: 100%;
-	flex-grow: 1;
 }
 
 .fill-cover.fill-cover > .wp-block-cover__inner-container {
@@ -309,7 +300,7 @@ footer.wp-block-template-part {
 	text-transform: uppercase;
 }
 
-.menu-and-icon .wp-block-navigation__responsive-container-open::before {
+.menu-and-icon .wp-block-navigation__responsive-container-open:not(:has(svg))::before {
 	content: "";
 	width: 1.1em;
 	height: 1.1em;
@@ -496,10 +487,6 @@ footer.wp-block-template-part {
 
 .wp-block-playlist .wp-block-playlist__tracklist {
 	margin-top: var(--wp--preset--spacing--40) !important;
-}
-
-.has-base-color .wp-block-search__input::placeholder {
-	color: var(--wp--preset--color--base-3);
 }
 
 /* Above .on-top. */
