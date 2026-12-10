@@ -13,8 +13,8 @@
 <div class="wp-block-group alignwide on-top" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:template-part {"slug":"header"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:heading {"align":"wide","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},"typography":{"lineHeight":"0.65"}},"textColor":"base","fitText":true} -->
-<h2 class="wp-block-heading alignwide has-fit-text has-base-color has-text-color has-link-color" style="line-height:0.65">404</h2>
+<!-- wp:heading {"level":1,"align":"wide","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},"typography":{"lineHeight":"0.65"}},"textColor":"base","fitText":true} -->
+<h1 class="wp-block-heading alignwide has-fit-text has-base-color has-text-color has-link-color" style="line-height:0.65">404</h1>
 <!-- /wp:heading --></section>
 <!-- /wp:group -->
 
