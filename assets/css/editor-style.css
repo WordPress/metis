@@ -241,30 +241,19 @@ footer.wp-block-template-part {
 
 /* --- Query Loops (add to the Post Template) ------------------------------ */
 
-/* alternate-ratios: Featured Images alternate between 3:4 and 1:1. The
-   Editor adds a hidden copy of the selected post, so only visible items
-   are counted. */
-.alternate-ratios > li:nth-child(odd of li:not([style*="none"])) .wp-block-post-featured-image {
-	aspect-ratio: 3/4 !important;
+/* alternate-ratios: Featured Images alternate between 3:4 and 1:1, unless
+   their Aspect ratio is set in the Editor. The Editor adds a hidden copy
+   of the selected post, so only visible items are counted. */
+:where(.alternate-ratios > li:nth-child(odd of li:not([style*="none"])) .wp-block-post-featured-image img) {
+	aspect-ratio: 3/4;
 }
 
-.alternate-ratios > li:nth-child(even of li:not([style*="none"])) .wp-block-post-featured-image {
-	aspect-ratio: 1/1 !important;
+:where(.alternate-ratios > li:nth-child(even of li:not([style*="none"])) .wp-block-post-featured-image img) {
+	aspect-ratio: 1/1;
 }
 
-.alternate-ratios.alternate-ratios .wp-block-post-featured-image img {
-	width: 100%;
-	height: 100%;
+:where(.alternate-ratios .wp-block-post-featured-image img) {
 	object-fit: cover;
-}
-
-/* no-orphan: on a Grid of four posts with 16rem columns and a 16px gap,
-   hides the fourth post while only three fit in a row, so the last card
-   never sits alone. Four, two or one per row show all four. */
-@container (width >= calc(48rem + 32px)) and (width < calc(64rem + 48px)) {
-	.no-orphan > li:nth-child(4 of li:not([style*="none"])) {
-		display: none;
-	}
 }
 
 /* stagger-middle: on a three-column grid, steps the middle card down.

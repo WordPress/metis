@@ -36,6 +36,10 @@ HEADER_GROUP = re.compile(
 # The masthead's block name is translatable, so it's wrapped in esc_html_x().
 MASTHEAD = re.compile(r'<!-- wp:group \{"tagName":"section","metadata":\{"name":"[^"]*\bMasthead with Gradient\b')
 
+# A page's content is too narrow for four columns of posts, so its grid fits as many as there's room for.
+FOUR_COLUMNS = ',"@tablet":{"layout":{"columnCount":2}},"@mobile":{"layout":{"columnCount":1}}},"layout":{"type":"grid","columnCount":4}'
+FILL_COLUMNS = '},"layout":{"type":"grid","autoFit":true,"minimumColumnWidth":"16rem"}'
+
 
 def build(slug, description):
     """Return the page pattern's path and its contents."""
@@ -53,6 +57,7 @@ def build(slug, description):
     page = page.replace('<!-- wp:group {"tagName":"main",', "<!-- wp:group {", 1)
     page = re.sub(r'<main class="wp-block-group', '<div class="wp-block-group', page, count=1)
     page = page.replace("</main>", "</div>", 1)
+    page = page.replace(FOUR_COLUMNS, FILL_COLUMNS)
     assert "wp:template-part" not in page, f"{slug}: a template part is left in the page"
 
     header = (
