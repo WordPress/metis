@@ -37,13 +37,12 @@ h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
 	text-wrap: pretty;
 }
 
-/* Core underlines some child elements (the Accordion title), and thickness
-   doesn't inherit. */
-a,
-button,
-a *,
-button * {
-	text-decoration-thickness: 1px !important;
+/* Hover and focus underlines from theme.json and core reset the thickness.
+   :where() lets a plain selector win, even in Additional CSS. */
+:where(a, button, a *, button *),
+:root :where(a:hover, a:focus-visible),
+.wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+	text-decoration-thickness: 1px;
 	text-underline-offset: 0.1em;
 }
 
@@ -251,21 +250,12 @@ footer.wp-block-template-part {
 }
 
 .no-underline a {
-	text-decoration: none;
+	text-decoration-line: none;
 }
 
 .no-underline a:hover,
 .no-underline a:focus-visible {
-	text-decoration: underline;
-}
-
-.no-symbol.no-symbol::before {
-	content: none;
-}
-
-.no-stroke.no-stroke {
-	border-left: none;
-	padding-left: 0;
+	text-decoration-line: underline;
 }
 
 .dim-images.dim-images .wp-block-image img {

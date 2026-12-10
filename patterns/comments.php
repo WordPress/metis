@@ -23,10 +23,10 @@
 <div class="wp-block-group"><!-- wp:avatar {"size":64} /-->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Comment Author Details', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group"><!-- wp:comment-author-name {"className":"no-underline"} /-->
+<div class="wp-block-group"><!-- wp:comment-author-name /-->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Comment Date and Buttons', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:comment-date {"className":"no-underline"} /-->
+<div class="wp-block-group"><!-- wp:comment-date /-->
 
 <!-- wp:comment-edit-link /-->
 
