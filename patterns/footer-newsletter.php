@@ -48,9 +48,9 @@
 <div class="wp-block-column is-vertically-aligned-bottom"><!-- wp:columns {"verticalAlignment":"bottom","align":"wide","style":{"spacing":{"blockGap":{"left":"0"},"margin":{"bottom":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-bottom" style="margin-bottom:var(--wp--preset--spacing--60)"><!-- wp:column {"width":""} -->
 <div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Title and Nav Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":6,"fontSize":"x-small"} -->
-<h6 class="wp-block-heading has-x-small-font-size"><?php esc_html_e( 'Menu', 'metis' ); ?></h6>
-<!-- /wp:heading -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","fontSize":"x-small"} -->
+<p class="is-style-eyebrow has-x-small-font-size"><?php esc_html_e( 'Menu', 'metis' ); ?></p>
+<!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"never","style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"spacing":{"blockGap":"0"}},"fontSize":"x-large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->
@@ -64,9 +64,9 @@
 
 <!-- wp:column {"width":""} -->
 <div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Title and Nav Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":6,"fontSize":"x-small"} -->
-<h6 class="wp-block-heading has-x-small-font-size"><?php esc_html_e( 'Social', 'metis' ); ?></h6>
-<!-- /wp:heading -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","fontSize":"x-small"} -->
+<p class="is-style-eyebrow has-x-small-font-size"><?php esc_html_e( 'Social', 'metis' ); ?></p>
+<!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"never","style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"var:preset|spacing|20"}},"fontSize":"medium","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->

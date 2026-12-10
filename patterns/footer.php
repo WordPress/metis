@@ -23,9 +23,9 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"66.66%"} -->
-<div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:heading {"level":4,"fontSize":"large"} -->
-<h4 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'A place of your own, for work that keeps changing shape. You find your way without a complete map—reading the moment, making something from what’s at hand, and keeping the record where you can return to it.', 'metis' ); ?></h4>
-<!-- /wp:heading --></div>
+<div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600","lineHeight":"1.3","letterSpacing":"-0.02em"}},"fontSize":"large","fontFamily":"openrunde"} -->
+<p class="has-openrunde-font-family has-large-font-size" style="font-weight:600;line-height:1.3;letter-spacing:-0.02em"><?php esc_html_e( 'A place of your own, for work that keeps changing shape. You find your way without a complete map—reading the moment, making something from what’s at hand, and keeping the record where you can return to it.', 'metis' ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 

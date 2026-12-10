@@ -16,9 +16,9 @@
 
 <!-- wp:column {"width":"25%"} -->
 <div class="wp-block-column" style="flex-basis:25%"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Title and Nav Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":6,"metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}}},"fontSize":"x-small"} -->
-<h6 class="wp-block-heading has-x-small-font-size"><?php esc_html_e( 'Menu', 'metis' ); ?></h6>
-<!-- /wp:heading -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}}},"fontSize":"x-small"} -->
+<p class="is-style-eyebrow has-x-small-font-size"><?php esc_html_e( 'Menu', 'metis' ); ?></p>
+<!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"never","metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}}},"style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"spacing":{"blockGap":"0"},"@tablet":{"layout":{"orientation":"horizontal"},"spacing":{"blockGap":"var:preset|spacing|40"}},"@mobile":{"spacing":{"blockGap":"var:preset|spacing|40"}}},"fontSize":"x-large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} /-->
 
@@ -34,9 +34,9 @@
 
 <!-- wp:column {"width":"25%"} -->
 <div class="wp-block-column" style="flex-basis:25%"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Title and Newsletter Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":6,"metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}}},"fontSize":"x-small"} -->
-<h6 class="wp-block-heading has-x-small-font-size"><?php esc_html_e( 'Contact', 'metis' ); ?></h6>
-<!-- /wp:heading -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","metadata":{"blockVisibility":{"viewport":{"tablet":false,"mobile":false}}},"fontSize":"x-small"} -->
+<p class="is-style-eyebrow has-x-small-font-size"><?php esc_html_e( 'Contact', 'metis' ); ?></p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontFamily":"openrunde"} -->
 <p class="has-openrunde-font-family"><?php esc_html_e( 'Reach out for collaborations or just say Hello.', 'metis' ); ?></p>
