@@ -9,9 +9,9 @@
  */
 
 ?>
-<!-- wp:tabs {"align":"wide","className":"tabs-split","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}}} -->
-<div class="wp-block-tabs alignwide tabs-split" style="padding-top:0;padding-bottom:0"><!-- wp:tab-list {"style":{"spacing":{"blockGap":"0"}}} -->
-<div role="tablist" class="wp-block-tab-list"><button type="button" role="tab"><?php esc_html_e( 'Magazine Blog', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'News Blog', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Personal Blog', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Portfolio', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Writer', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Business', 'metis' ); ?></button></div>
+<!-- wp:tabs {"align":"wide","className":"tabs-split","style":{"spacing":{"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}}} -->
+<div class="wp-block-tabs alignwide tabs-split" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:tab-list {"style":{"spacing":{"blockGap":"0"},"typography":{"fontWeight":"600","letterSpacing":"-0.02em","lineHeight":"1.3"},"@tablet":{"typography":{"fontSize":"inherit","fontWeight":"inherit","letterSpacing":"inherit","lineHeight":"inherit"}},"@mobile":{"typography":{"fontSize":"var:preset|font-size|small","fontWeight":"inherit","letterSpacing":"inherit","lineHeight":"inherit"}}},"fontSize":"x-large"} -->
+<div role="tablist" class="wp-block-tab-list has-x-large-font-size" style="font-weight:600;letter-spacing:-0.02em;line-height:1.3"><button type="button" role="tab"><?php esc_html_e( 'Magazine Blog', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'News Blog', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Personal Blog', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Portfolio', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Writer', 'metis' ); ?></button><button type="button" role="tab"><?php esc_html_e( 'Business', 'metis' ); ?></button></div>
 <!-- /wp:tab-list -->
 
 <!-- wp:tab-panels -->
