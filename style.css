@@ -27,6 +27,15 @@ Tags: one-column, full-site-editing, block-patterns, block-styles, style-variati
 	}
 }
 
+/* A child theme's palette replaces this one and may not have base-2. */
+:where(:root) {
+	--wp--preset--color--base-2: var(--wp--preset--color--base);
+}
+
+:where(.has-base-2-background-color) {
+	background-color: var(--wp--preset--color--base-2);
+}
+
 body {
 	text-rendering: geometricprecision;
 	-webkit-font-smoothing: antialiased;
