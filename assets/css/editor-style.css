@@ -51,10 +51,7 @@ footer.wp-block-template-part {
    2. Buttons
    ========================================================================== */
 
-/* Glossy (Button → Styles): a see-through sheen and a soft inner rim over
-   the colour and corners you choose. On hover the sheen settles. No
-   overflow: hidden, which would knock the button off its row's baseline;
-   the sheen follows the corners through border-radius: inherit. */
+/* No overflow: hidden: it would knock the button off its row's baseline. */
 .wp-block-button.is-style-glossy .wp-block-button__link {
 	position: relative;
 	isolation: isolate;
