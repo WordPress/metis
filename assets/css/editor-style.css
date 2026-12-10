@@ -52,8 +52,7 @@ footer.wp-block-template-part {
    ========================================================================== */
 
 /* Glossy (Button → Styles): a see-through sheen and a soft inner rim over
-   the colour and corners you choose. On hover the sheen settles and the
-   button turns contrast, whatever colour was picked. No
+   the colour and corners you choose. On hover the sheen settles. No
    overflow: hidden, which would knock the button off its row's baseline;
    the sheen follows the corners through border-radius: inherit. */
 .wp-block-button.is-style-glossy .wp-block-button__link {
@@ -76,10 +75,6 @@ footer.wp-block-template-part {
 	background:
 		radial-gradient(120% 75% at 50% 8%, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 46%),
 		linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 40%);
-}
-
-.is-style-glossy .wp-block-button__link:hover:not(:active) {
-	background-color: var(--wp--preset--color--contrast) !important;
 }
 
 .wp-block-button.is-style-glossy .wp-block-button__link:hover::before {
