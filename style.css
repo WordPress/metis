@@ -56,7 +56,7 @@ button * {
 }
 
 footer.wp-block-template-part {
-	margin-block-start: 0 !important;
+	margin-block-start: 0;
 }
 
 /* Buttons */
@@ -140,43 +140,14 @@ footer.wp-block-template-part {
 	}
 }
 
-.metis-day-night {
-	background-color: var(--wp--preset--color--accent-1);
-}
-
 @media (prefers-color-scheme: dark) {
 	.wp-block-group.is-style-gradient-flow {
 		--metis-gradient-top: var(--wp--preset--color--accent-9);
-	}
-
-	.metis-day-night {
-		background-color: var(--wp--preset--color--accent-9);
 	}
 }
 
 /* Utility classes. Doubled selectors (.fill-cover.fill-cover) outrank the
    block's own layout styles. */
-
-.equal-widths.equal-widths > *:not(.block-list-appender) {
-	flex: 1 1 0;
-	min-width: 0;
-}
-
-.equal-widths.equal-widths > .wp-block-button > .wp-block-button__link,
-.equal-widths.equal-widths > .wp-block-image img {
-	width: 100%;
-}
-
-@media (max-width: 480px) {
-	.equal-widths-phone.equal-widths-phone > *:not(.block-list-appender) {
-		flex: 1 1 0;
-		min-width: 0;
-	}
-
-	.equal-widths-phone.equal-widths-phone > .wp-block-button > .wp-block-button__link {
-		width: 100%;
-	}
-}
 
 .fill-cover.fill-cover > .wp-block-cover__inner-container {
 	align-self: stretch;
@@ -246,10 +217,6 @@ footer.wp-block-template-part {
 	text-wrap: balance;
 }
 
-.indent-first-line {
-	text-indent: 33.33%;
-}
-
 .no-underline a {
 	text-decoration: none;
 }
@@ -313,42 +280,51 @@ footer.wp-block-template-part {
 
 .hero-rotate.hero-rotate > .wp-block-cover {
 	flex: 0 1 15%;
-	aspect-ratio: auto !important;
 	min-height: 0;
 	overflow: hidden;
-	animation: metis-hero-turn-4 16s ease-in-out infinite;
 }
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(2) {
-	animation-delay: 4s;
+/* Without motion, the first Cover stays open. */
+.hero-rotate.hero-rotate > .wp-block-cover:first-child {
+	flex-grow: 1;
 }
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(3) {
-	animation-delay: 8s;
-}
+@media (prefers-reduced-motion: no-preference) {
+	.hero-rotate.hero-rotate > .wp-block-cover {
+		animation: metis-hero-turn-4 16s ease-in-out infinite;
+	}
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(4) {
-	animation-delay: 12s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(2) {
+		animation-delay: 4s;
+	}
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(5) {
-	animation-delay: 16s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(3) {
+		animation-delay: 8s;
+	}
 
-/* The default cycle is for four Covers; these retime it for two, three or five. */
-.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover)) > .wp-block-cover {
-	animation-name: metis-hero-turn-2;
-	animation-duration: 8s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(4) {
+		animation-delay: 12s;
+	}
 
-.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover)) > .wp-block-cover {
-	animation-name: metis-hero-turn-3;
-	animation-duration: 12s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(5) {
+		animation-delay: 16s;
+	}
 
-.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover)) > .wp-block-cover {
-	animation-name: metis-hero-turn-5;
-	animation-duration: 20s;
+	/* The default cycle is for four Covers; these retime it for two, three or five. */
+	.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover)) > .wp-block-cover {
+		animation-name: metis-hero-turn-2;
+		animation-duration: 8s;
+	}
+
+	.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover)) > .wp-block-cover {
+		animation-name: metis-hero-turn-3;
+		animation-duration: 12s;
+	}
+
+	.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover)) > .wp-block-cover {
+		animation-name: metis-hero-turn-5;
+		animation-duration: 20s;
+	}
 }
 
 @keyframes metis-hero-turn-2 {
@@ -381,17 +357,6 @@ footer.wp-block-template-part {
 	20% { flex-grow: 1; }
 	24% { flex-grow: 0; }
 	100% { flex-grow: 0; }
-}
-
-/* The !important outranks the retiming rules above. */
-@media (prefers-reduced-motion: reduce) {
-	.hero-rotate.hero-rotate > .wp-block-cover {
-		animation: none !important;
-	}
-
-	.hero-rotate.hero-rotate > .wp-block-cover:first-child {
-		flex-grow: 1;
-	}
 }
 
 .wp-block-tabs.tabs-split {
@@ -475,8 +440,9 @@ footer.wp-block-template-part {
 	padding-bottom: 0 !important;
 }
 
-.wp-block-playlist .wp-block-playlist__tracklist {
-	margin-top: var(--wp--preset--spacing--40) !important;
+/* Core resets the list's margin and already leaves a spacing 20 gap. */
+.wp-block-playlist__tracklist {
+	padding-top: calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--20));
 }
 
 /* Above .on-top. */

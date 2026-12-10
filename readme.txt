@@ -20,7 +20,7 @@ Mētis comes with three headers to show the range of what's possible. For a cons
 The header "Header, minimal with menu button" and the Navigation Overlay already include it. To turn any Group into the switch, select it, open Advanced → Additional CSS class(es) and add metis-mode-toggle. Visitors switch to the colours of the Cimmeria style, and their choice stays on every page until they switch back.
 
 = What are the extra CSS classes? =
-Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as equal-widths, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). You'll find the rest in style.css, under Utility classes.
+Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as hero-rotate, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). You'll find the rest in style.css, under Utility classes.
 
 = Which styles does Mētis add to blocks? =
 Look in a block's Styles panel: Glossy for Buttons, Gradient for Groups, Hanging and Blank for Quotes, and Eyebrow for Paragraphs, Headings and the Navigation Overlay's Close button.
