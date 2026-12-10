@@ -8,17 +8,16 @@
  * @since Metis 1.0
  */
 
-/*
- * Two stylesheets: style.css for the site and assets/css/editor-style.css for
- * the Editor. They follow the same sections; change a rule in both. The
- * design itself lives in theme.json.
- */
+// Loads the theme stylesheet in the Editor too, then the few overrides only the Editor needs.
 if ( ! function_exists( 'metis_editor_style' ) ) :
 	/**
-	 * Load the editor stylesheet.
+	 * Load the theme stylesheet and editor-style.css in the Editor.
 	 */
 	function metis_editor_style() {
-		add_editor_style( 'assets/css/editor-style.css' );
+		// In a child theme, the Editor would load the child's style.css instead.
+		$src = SCRIPT_DEBUG && ! is_child_theme() ? 'style.css' : 'style.min.css';
+
+		add_editor_style( array( $src, 'assets/css/editor-style.css' ) );
 	}
 endif;
 add_action( 'after_setup_theme', 'metis_editor_style' );
