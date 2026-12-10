@@ -9,8 +9,8 @@
  */
 
 ?>
-<!-- wp:group {"tagName":"footer","metadata":{"name":"<?php echo esc_html_x( 'Footer, tagline and pill bar', 'Name of a Group block', 'metis' ); ?>"},"style":{"border":{"right":{"color":"var:preset|color|base","width":"10px"},"bottom":{"color":"var:preset|color|base","width":"10px"},"left":{"color":"var:preset|color|base","width":"10px"}},"spacing":{"blockGap":"var:preset|spacing|80","padding":{"bottom":"var:preset|spacing|50"}},"@tablet":{"border":{"width":"0px","style":"none"}},"@mobile":{"border":{"width":"0px","style":"none"}},"background":{"gradient":"var:preset|gradient|gradient-8"}},"layout":{"type":"constrained"}} -->
-<footer class="wp-block-group" style="border-right-color:var(--wp--preset--color--base);border-right-width:10px;border-bottom-color:var(--wp--preset--color--base);border-bottom-width:10px;border-left-color:var(--wp--preset--color--base);border-left-width:10px;padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:columns {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Footer, tagline and pill bar', 'Name of a Group block', 'metis' ); ?>"},"style":{"border":{"right":{"color":"var:preset|color|base","width":"10px"},"bottom":{"color":"var:preset|color|base","width":"10px"},"left":{"color":"var:preset|color|base","width":"10px"}},"spacing":{"blockGap":"var:preset|spacing|80","padding":{"bottom":"var:preset|spacing|50"}},"@tablet":{"border":{"width":"0px","style":"none"}},"@mobile":{"border":{"width":"0px","style":"none"}},"background":{"gradient":"var:preset|gradient|gradient-8"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="border-right-color:var(--wp--preset--color--base);border-right-width:10px;border-bottom-color:var(--wp--preset--color--base);border-bottom-width:10px;border-left-color:var(--wp--preset--color--base);border-left-width:10px;padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:columns {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns alignwide" style="margin-top:var(--wp--preset--spacing--70);margin-bottom:var(--wp--preset--spacing--70)"><!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"></div>
 <!-- /wp:column -->
@@ -62,5 +62,5 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --></footer>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
