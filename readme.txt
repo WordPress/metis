@@ -92,6 +92,12 @@ Monoton, by Vernon Adams
 License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 Source: https://fonts.google.com/specimen/Monoton
 
+== Audio ==
+
+white-noise.m4a, generated for Mētis by Henrique Iamarino
+License: CC0 1.0 Universal (CC0 1.0)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+
 == Fonts ==
 
 Open Runde
