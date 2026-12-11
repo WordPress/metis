@@ -6,12 +6,12 @@ Author URI: https://wordpress.org/themes/author/wordpressdotorg/
 Description: Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates share one pattern library, six style variations, and a Dark Mode switch, all designed to be customized in the Site Editor until the site feels like yours.
 Requires at least: 7.2
 Tested up to: 7.2
-Requires PHP: 7.2
+Requires PHP: 7.4
 Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: metis
-Tags: one-column, full-site-editing, block-patterns, block-styles, style-variations, blog, translation-ready
+Tags: one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, blog, portfolio, news
 */
 
 /*
