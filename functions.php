@@ -332,7 +332,7 @@ if ( ! function_exists( 'metis_mode_toggle_is_cimmeria' ) ) :
 	function metis_mode_toggle_is_cimmeria() {
 		static $is_cimmeria = null;
 		if ( null === $is_cimmeria ) {
-			$colors = static function ( $palette ) {
+			$colors      = static function ( $palette ) {
 				return array_map( 'strtolower', array_column( (array) $palette, 'color', 'slug' ) );
 			};
 			$style       = wp_json_file_decode( get_theme_file_path( 'styles/cimmeria.json' ), array( 'associative' => true ) );
@@ -399,8 +399,8 @@ if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
 	 * turns on, and keeps their alpha.
 	 */
 	function metis_mode_toggle_svg() {
-		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
 		// Dark Mode paints the artwork in the duotone's light end; the light colours, its dark end.
+		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
 		$hex               = reset( $duotone )['colors'][ metis_mode_toggle_is_cimmeria() ? 0 : 1 ] ?? '#FFFFFF';
 		list( $r, $g, $b ) = array_map(
 			static function ( $channel ) {
