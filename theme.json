@@ -88,6 +88,14 @@
 					],
 					"name": "Artwork",
 					"slug": "duotone-2"
+				},
+				{
+					"colors": [
+						"#FAFAFA",
+						"#FAFAFA"
+					],
+					"name": "Reversed artwork",
+					"slug": "duotone-3"
 				}
 			],
 			"gradients": [
@@ -712,12 +720,12 @@
 						},
 						"border": {
 							"bottom": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							},
 							"left": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							},
@@ -728,12 +736,12 @@
 								"topRight": "20px"
 							},
 							"right": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							},
 							"top": {
-								"color": "#d8d8d8",
+								"color": "var(--wp--preset--color--accent-6)",
 								"style": "solid",
 								"width": "1px"
 							}

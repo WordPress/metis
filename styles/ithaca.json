@@ -137,6 +137,32 @@
 					"name": "White rise",
 					"slug": "gradient-12"
 				}
+			],
+			"duotone": [
+				{
+					"colors": [
+						"#000000",
+						"#FFFFFF"
+					],
+					"name": "Black and white",
+					"slug": "duotone-1"
+				},
+				{
+					"colors": [
+						"#000000",
+						"#FFFFFF"
+					],
+					"name": "Artwork",
+					"slug": "duotone-2"
+				},
+				{
+					"colors": [
+						"#FAFAFA",
+						"#FAFAFA"
+					],
+					"name": "Reversed artwork",
+					"slug": "duotone-3"
+				}
 			]
 		},
 		"typography": {
