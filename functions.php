@@ -232,7 +232,8 @@ if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 	 * button. A click sets a flag on <html> that swaps the palette for that
 	 * visitor only and stays on across every page until the next click, including
 	 * pages without the switch. Turning it off brings back the site's own style.
-	 * Colours are read from styles/cimmeria.json.
+	 * Colours are read from styles/cimmeria.json, or from theme.json when the
+	 * site already uses Cimmeria, so the switch always has somewhere to go.
 	 *
 	 * @param string $block_content The block content.
 	 * @param array  $block         The block.
@@ -247,16 +248,107 @@ if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 			$tags->set_attribute( 'role', 'button' );
 			$tags->set_attribute( 'tabindex', '0' );
 			$tags->set_attribute( 'aria-pressed', 'false' );
-			$tags->set_attribute( 'aria-label', __( 'Dark mode', 'metis' ) );
+			// Keep a label the owner gave the Group; otherwise name the switch.
+			if ( null === $tags->get_attribute( 'aria-label' ) ) {
+				$tags->set_attribute( 'aria-label', metis_mode_toggle_is_cimmeria() ? __( 'Light mode', 'metis' ) : __( 'Dark mode', 'metis' ) );
+			}
 		}
 		return $tags->get_updated_html();
 	}
 endif;
 add_filter( 'render_block_core/group', 'metis_mode_toggle_render', 10, 2 );
 
+if ( ! function_exists( 'metis_mode_toggle_variation' ) ) :
+	/**
+	 * Offer the Dark Mode switch in the inserter, as a Group variation with the
+	 * same Icon and styles as the switch in "Header, minimal with menu button".
+	 *
+	 * @param array         $variations The block's variations.
+	 * @param WP_Block_Type $block_type The block type.
+	 * @return array The variations, with the switch added to the Group.
+	 */
+	function metis_mode_toggle_variation( $variations, $block_type ) {
+		if ( 'core/group' !== $block_type->name ) {
+			return $variations;
+		}
+		$variations[] = array(
+			'name'        => 'metis-mode-toggle',
+			'title'       => __( 'Dark Mode switch', 'metis' ),
+			'description' => __( 'A button that lets each visitor switch the site to dark colours, and back.', 'metis' ),
+			'scope'       => array( 'inserter' ),
+			'keywords'    => array( __( 'dark', 'metis' ), __( 'light', 'metis' ), __( 'mode', 'metis' ), __( 'toggle', 'metis' ) ),
+			// Match more attributes than core's Stack, which shares the vertical flex layout.
+			'isActive'    => array( 'className', 'layout.type', 'layout.orientation' ),
+			'attributes'  => array(
+				'metadata'        => array( 'name' => _x( 'Dark Mode Button', 'Name of a Group block', 'metis' ) ),
+				'className'       => 'metis-mode-toggle',
+				'backgroundColor' => 'accent-3',
+				'style'           => array(
+					'spacing' => array(
+						'padding' => array(
+							'top'    => 'var:preset|spacing|20',
+							'bottom' => 'var:preset|spacing|20',
+							'left'   => 'var:preset|spacing|20',
+							'right'  => 'var:preset|spacing|20',
+						),
+					),
+					'border'  => array(
+						'radius' => array(
+							'topLeft'     => '15px',
+							'topRight'    => '15px',
+							'bottomLeft'  => '15px',
+							'bottomRight' => '15px',
+						),
+					),
+				),
+				'layout'          => array(
+					'type'              => 'flex',
+					'orientation'       => 'vertical',
+					'justifyContent'    => 'center',
+					'verticalAlignment' => 'center',
+				),
+			),
+			'innerBlocks' => array(
+				array(
+					'core/icon',
+					array(
+						'icon'      => 'core/shadow',
+						'textColor' => 'base',
+						'style'     => array( 'elements' => array( 'link' => array( 'color' => array( 'text' => 'var:preset|color|base' ) ) ) ),
+					),
+				),
+			),
+		);
+		return $variations;
+	}
+endif;
+add_filter( 'get_block_type_variations', 'metis_mode_toggle_variation', 10, 2 );
+
+if ( ! function_exists( 'metis_mode_toggle_is_cimmeria' ) ) :
+	/**
+	 * Whether the site's palette is Cimmeria's, so Dark Mode has nothing to add.
+	 *
+	 * @return bool
+	 */
+	function metis_mode_toggle_is_cimmeria() {
+		static $is_cimmeria = null;
+		if ( null === $is_cimmeria ) {
+			$colors      = static function ( $palette ) {
+				return array_map( 'strtolower', array_column( (array) $palette, 'color', 'slug' ) );
+			};
+			$style       = wp_json_file_decode( get_theme_file_path( 'styles/cimmeria.json' ), array( 'associative' => true ) );
+			$cimmeria    = $colors( $style['settings']['color']['palette'] ?? array() );
+			$site        = $colors( wp_get_global_settings( array( 'color', 'palette', 'theme' ) ) );
+			$is_cimmeria = ! empty( $cimmeria ) && array_intersect_assoc( $cimmeria, $site ) === $cimmeria;
+		}
+		return $is_cimmeria;
+	}
+endif;
+
 if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 	/**
-	 * Get the Dark Mode colours from styles/cimmeria.json.
+	 * Get the colours the switch turns on: Cimmeria's from styles/cimmeria.json,
+	 * or the default ones from theme.json when the site already uses Cimmeria.
 	 *
 	 * @return array The colour settings, or an empty array.
 	 */
@@ -264,7 +356,8 @@ if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 		// Called twice per page (wp_head and wp_body_open), so read the file once.
 		static $colors = null;
 		if ( null === $colors ) {
-			$style  = wp_json_file_decode( get_theme_file_path( 'styles/cimmeria.json' ), array( 'associative' => true ) );
+			$file   = metis_mode_toggle_is_cimmeria() ? 'theme.json' : 'styles/cimmeria.json';
+			$style  = wp_json_file_decode( get_theme_file_path( $file ), array( 'associative' => true ) );
 			$colors = $style['settings']['color'] ?? array();
 		}
 		return $colors;
@@ -277,7 +370,8 @@ if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 	 */
 	function metis_mode_toggle_head() {
 		$colors = metis_mode_toggle_colors();
-		$css    = 'color-scheme:dark;--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
+		$scheme = metis_mode_toggle_is_cimmeria() ? 'light' : 'dark';
+		$css    = 'color-scheme:' . $scheme . ';--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
 		foreach ( $colors['palette'] ?? array() as $color ) {
 			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
@@ -302,11 +396,13 @@ add_action( 'wp_head', 'metis_mode_toggle_head' );
 if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
 	/**
 	 * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
-	 * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
+	 * a filter that paints them in the Artwork colour of the colours the switch
+	 * turns on, and keeps their alpha.
 	 */
 	function metis_mode_toggle_svg() {
+		// Dark Mode paints the artwork in the duotone's light end; the light colours, its dark end.
 		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
-		$hex               = reset( $duotone )['colors'][1] ?? '#FFFFFF';
+		$hex               = reset( $duotone )['colors'][ metis_mode_toggle_is_cimmeria() ? 0 : 1 ] ?? '#FFFFFF';
 		list( $r, $g, $b ) = array_map(
 			static function ( $channel ) {
 				return round( $channel / 255, 3 );
