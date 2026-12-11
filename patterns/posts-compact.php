@@ -2,7 +2,7 @@
 /**
  * Title: Posts, compact list
  * Slug: metis/posts-compact
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: A dense post list with dates and a read-more mark.
  *

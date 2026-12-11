@@ -2,7 +2,7 @@
 /**
  * Title: Posts with title, magazine archive
  * Slug: metis/posts-columns-title
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: An archive section opened by a large title, listing posts as magazine rows.
  *
