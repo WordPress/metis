@@ -278,11 +278,6 @@ footer.wp-block-template-part {
 	opacity: 1;
 }
 
-.wp-block-cover.metis-motion-blur img.wp-block-cover__image-background {
-	filter: url(#metis-motion-blur);
-	transform: scale(1.08);
-}
-
 .menu-and-icon .wp-block-navigation__responsive-container-open {
 	display: inline-flex;
 	align-items: center;

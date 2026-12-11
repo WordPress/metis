@@ -875,6 +875,9 @@
 					"fontWeight": "600"
 				}
 			},
+			"core/cover": {
+				"css": "&.is-style-motion-blur .wp-block-cover__image-background{filter:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='metis-motion-blur' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='12 0'/%3E%3C/filter%3E%3C/svg%3E#metis-motion-blur\");transform:scale(1.08);}"
+			},
 			"core/list": {
 				"css": "&{padding-inline-start:var(--wp--preset--spacing--40);} & ul{padding-inline-start:var(--wp--preset--spacing--40);} & ol{padding-inline-start:var(--wp--preset--spacing--40);} & li::marker{color:var(--wp--preset--color--accent-4);}"
 			},
