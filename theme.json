@@ -93,32 +93,32 @@
 			"gradients": [
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-1) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Gold fade",
+					"name": "Accent fade 1",
 					"slug": "gradient-1"
 				},
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-2) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Coral fade",
+					"name": "Accent fade 2",
 					"slug": "gradient-2"
 				},
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-7) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Green fade",
+					"name": "Accent fade 3",
 					"slug": "gradient-3"
 				},
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-8) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Blue fade",
+					"name": "Accent fade 4",
 					"slug": "gradient-4"
 				},
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-9) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Periwinkle fade",
+					"name": "Accent fade 5",
 					"slug": "gradient-5"
 				},
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-10) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Pink fade",
+					"name": "Accent fade 6",
 					"slug": "gradient-6"
 				},
 				{
