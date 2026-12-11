@@ -28,6 +28,9 @@ Look in a block's Styles panel: Glossy for Buttons, Gradient for Groups, Hanging
 = How do I remove the Gradient animation? =
 If the Gradient animation is not for you, you can remove it. It sits in the "Masthead with Gradient" section at the top of ten templates: the front page, blog, single posts (all three), pages (both), archive, search and 404. In the Site Editor, open each template, select "Masthead with Gradient" in List View, and under Advanced → Additional CSS class(es) delete is-style-gradient-flow, or choose Default in the block's Styles panel. The section then shows its plain background. Visitors who ask their device to reduce motion never see the animation.
 
+= Why does some italic text look only slanted? =
+Two of Mētis's fonts have no italic: Open Runde, used for buttons, eyebrows and post details, and Faculty Glyphic, used for headings in the Ithaca style. When you italicise text set in them, the browser slants the regular letters instead. Every other font in Mētis comes with a true italic.
+
 == Changelog ==
 
 = 1.0.0 =
