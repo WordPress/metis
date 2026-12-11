@@ -19,7 +19,7 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Nav Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center","justifyContent":"right"}} -->
-<div class="wp-block-group"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'metis' ); ?>","overlayMenu":"always","overlay":"navigation-overlay","icon":"menu","hasIcon":false,"className":"menu-and-icon","layout":{"type":"flex"}} /--></div>
+<div class="wp-block-group"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Name of the main site navigation', 'metis' ); ?>","overlayMenu":"always","overlay":"navigation-overlay","icon":"menu","hasIcon":false,"className":"menu-and-icon","layout":{"type":"flex"}} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></header>
 <!-- /wp:group -->

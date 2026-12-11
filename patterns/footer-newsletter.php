@@ -52,7 +52,7 @@
 <p class="is-style-eyebrow has-x-small-font-size"><?php esc_html_e( 'Menu', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Footer', 'Accessible name of the footer navigation', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"spacing":{"blockGap":"0"}},"fontSize":"x-large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
+<!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Footer', 'Name of the navigation displayed in the footer', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"spacing":{"blockGap":"0"}},"fontSize":"x-large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Matches', 'metis' ); ?>","url":"#"} /-->
@@ -68,7 +68,7 @@
 <p class="is-style-eyebrow has-x-small-font-size"><?php esc_html_e( 'Social', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Social', 'Accessible name of the social links navigation', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"var:preset|spacing|20"}},"fontSize":"medium","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
+<!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Social', 'Name of the social links navigation displayed in the footer', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"var:preset|spacing|20"}},"fontSize":"medium","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Patterns', 'metis' ); ?>","url":"#"} /-->
