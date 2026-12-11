@@ -687,10 +687,14 @@ function validatePatternHeaders( slugPrefix ) {
  * @param {Object}      markup       Result of stripPhp().
  * @param {string}      slugPrefix   The theme's pattern slug prefix.
  * @param {Set<string>} patternSlugs The theme's pattern slugs.
+ * @return {{queries: Object[], patterns: string[]}} The Query blocks in the
+ *                                                   file, and the files of the
+ *                                                   theme patterns it uses.
  */
 function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 	const open = [];
 	const queries = [];
+	const patterns = [];
 	let blocks = 0;
 
 	for ( const match of markup.text.matchAll( BLOCK_DELIMITER ) ) {
@@ -741,6 +745,7 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 		let query;
 		if ( block === 'core/query' ) {
 			query = {
+				file,
 				line,
 				custom: attributes.query?.inherit !== true,
 				queryId: attributes.queryId,
@@ -770,10 +775,10 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 					'pattern-reference',
 					`"${ label }" has no slug.`
 				);
-			} else if (
-				slug.startsWith( `${ slugPrefix }/` ) &&
-				! patternSlugs.has( slug )
-			) {
+			} else if ( patternSlugs.has( slug ) ) {
+				const name = slug.slice( slugPrefix.length + 1 );
+				patterns.push( join( 'patterns', `${ name }.php` ) );
+			} else if ( slug.startsWith( `${ slugPrefix }/` ) ) {
 				report(
 					file,
 					line,
@@ -869,12 +874,32 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
 		report( file, 1, 'block-markup', 'No blocks found.' );
 	}
 
-	checkQueryIds( file, queries );
+	return { queries, patterns };
 }
 
 /**
- * Checks that the Query blocks in a file have a "queryId" only where they need
- * one.
+ * Gets the Query blocks in a file and in the patterns it uses.
+ *
+ * @param {string}   file     Path relative to the theme root.
+ * @param {Map}      contents What checkBlocks() returned for each file.
+ * @param {string[]} parents  The files that led to this one.
+ * @return {Object[]} The Query blocks.
+ */
+function collectQueries( file, contents, parents = [] ) {
+	if ( parents.includes( file ) || ! contents.has( file ) ) {
+		return [];
+	}
+	const { queries, patterns } = contents.get( file );
+	return [
+		...queries,
+		...patterns.flatMap( ( pattern ) =>
+			collectQueries( pattern, contents, [ ...parents, file ] )
+		),
+	];
+}
+
+/**
+ * Checks that the Query blocks have a "queryId" only where they need one.
  *
  * Core reads the page number of a custom query, one that doesn't inherit the
  * page's query, from `query-{queryId}-page`, or from `query-page` when it has
@@ -884,43 +909,60 @@ function checkBlocks( file, markup, slugPrefix, patternSlugs ) {
  * a fresh one when the block is inserted, while a fixed one can clash with
  * another pattern's on the same page.
  *
- * @param {string}   file    Path relative to the theme root.
- * @param {Object[]} queries The Query blocks in the file.
+ * @param {Map} contents What checkBlocks() returned for each file.
  */
-function checkQueryIds( file, queries ) {
-	const custom = queries.filter( ( query ) => query.custom );
-	const needed =
-		custom.length > 1 && custom.some( ( query ) => query.paginated );
-	const used = new Map();
+function checkQueryIds( contents ) {
+	const needed = new Set();
+	const reported = new Set();
+	const reportOnce = ( query, rule, message ) => {
+		if ( ! reported.has( query ) ) {
+			reported.add( query );
+			report( query.file, query.line, rule, message );
+		}
+	};
 
-	for ( const query of queries ) {
-		if ( ! needed || ! query.custom ) {
-			if ( query.queryId !== undefined ) {
-				report(
-					file,
-					query.line,
+	for ( const file of contents.keys() ) {
+		const custom = collectQueries( file, contents ).filter(
+			( query ) => query.custom
+		);
+		if (
+			custom.length < 2 ||
+			! custom.some( ( query ) => query.paginated )
+		) {
+			continue;
+		}
+
+		const used = new Map();
+		for ( const query of custom ) {
+			needed.add( query );
+			const other = used.get( query.queryId );
+			if ( query.queryId === undefined ) {
+				reportOnce(
+					query,
+					'query-id',
+					`"wp:query" needs a "queryId". ${ file } has more than one custom query and pagination, so each custom query needs its own.`
+				);
+			} else if ( other ) {
+				reportOnce(
+					query,
+					'query-id',
+					`"queryId" ${ query.queryId } is already used by the Query block at ${ other.file }:${ other.line }. Each custom query in ${ file } needs its own.`
+				);
+			} else {
+				used.set( query.queryId, query );
+			}
+		}
+	}
+
+	for ( const { queries } of contents.values() ) {
+		for ( const query of queries ) {
+			if ( query.queryId !== undefined && ! needed.has( query ) ) {
+				reportOnce(
+					query,
 					'editor-leftovers',
 					'Remove "queryId" from "wp:query". Only a page with more than one custom query and pagination needs one.'
 				);
 			}
-		} else if ( query.queryId === undefined ) {
-			report(
-				file,
-				query.line,
-				'query-id',
-				'"wp:query" needs a "queryId". This page has more than one custom query and pagination, so each custom query needs its own.'
-			);
-		} else if ( used.has( query.queryId ) ) {
-			report(
-				file,
-				query.line,
-				'query-id',
-				`"queryId" ${ query.queryId } is already used by the Query block on line ${ used.get(
-					query.queryId
-				) }. Each custom query on this page needs its own.`
-			);
-		} else {
-			used.set( query.queryId, query.line );
 		}
 	}
 }
@@ -1005,16 +1047,21 @@ function validateBlockMarkup( slugPrefix, patternSlugs ) {
 		...listFiles( 'parts', '.html' ),
 	];
 
+	const contents = new Map();
 	for ( const file of files ) {
 		const source = read( file );
 
 		// "0" stands in for PHP output both inside and outside JSON strings.
 		const markup = stripPhp( source, '0' );
 
-		checkBlocks( file, markup, slugPrefix, patternSlugs );
+		contents.set(
+			file,
+			checkBlocks( file, markup, slugPrefix, patternSlugs )
+		);
 		checkSiteMedia( file, markup );
 		checkText( file, stripPhp( source, '' ) );
 	}
+	checkQueryIds( contents );
 }
 
 function escapeAnnotation( text, isProperty = false ) {
