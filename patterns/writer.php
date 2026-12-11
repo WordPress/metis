@@ -2,6 +2,7 @@
 /**
  * Title: Mētis Writer
  * Slug: metis/writer
+ * Template Types: front-page
  * Inserter: no
  *
  * @package metis

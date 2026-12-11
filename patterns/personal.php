@@ -2,6 +2,7 @@
 /**
  * Title: Mētis Personal
  * Slug: metis/personal
+ * Template Types: front-page
  * Inserter: no
  *
  * @package metis

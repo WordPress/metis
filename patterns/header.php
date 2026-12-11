@@ -2,7 +2,8 @@
 /**
  * Title: Header, uppercase title and search bar
  * Slug: metis/header
- * Inserter: no
+ * Categories: header
+ * Block Types: core/template-part/header
  *
  * @package metis
  */

@@ -2,7 +2,8 @@
 /**
  * Title: Footer, studio contact grid
  * Slug: metis/footer-contact
- * Inserter: no
+ * Categories: footer
+ * Block Types: core/template-part/footer
  *
  * @package metis
  */

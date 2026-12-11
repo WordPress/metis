@@ -2,6 +2,7 @@
 /**
  * Title: Single Post
  * Slug: metis/single
+ * Template Types: single
  * Inserter: no
  *
  * @package metis

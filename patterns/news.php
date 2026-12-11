@@ -2,6 +2,7 @@
 /**
  * Title: Mētis News
  * Slug: metis/news
+ * Template Types: front-page
  * Inserter: no
  *
  * @package metis
