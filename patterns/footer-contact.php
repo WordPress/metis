@@ -53,11 +53,25 @@
 <!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:columns {"isStackedOnMobile":false} -->
 <div class="wp-block-columns is-not-stacked-on-mobile"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Footer', 'Name of the navigation displayed in the footer', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"textTransform":"uppercase","fontWeight":"600","lineHeight":"1.2"}},"fontSize":"large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} /--></div>
+<div class="wp-block-column"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Footer', 'Name of the navigation displayed in the footer', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"textTransform":"uppercase","fontWeight":"600","lineHeight":"1.2"}},"fontSize":"large","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->
+
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Patterns', 'metis' ); ?>","url":"#"} /-->
+
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Templates', 'metis' ); ?>","url":"#"} /-->
+
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Variations', 'metis' ); ?>","url":"#"} /-->
+<!-- /wp:navigation --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Secondary', 'Name of the secondary navigation displayed in the footer', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"fontStyle":"normal","fontWeight":"600","textTransform":"uppercase","lineHeight":"1.2"}},"fontSize":"small","layout":{"type":"flex","orientation":"vertical"}} /--></div>
+<div class="wp-block-column"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Secondary', 'Name of the secondary navigation displayed in the footer', 'metis' ); ?>","overlayMenu":"never","style":{"typography":{"fontStyle":"normal","fontWeight":"600","textTransform":"uppercase","lineHeight":"1.2"}},"fontSize":"small","layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'metis' ); ?>","url":"#"} /-->
+
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Matches', 'metis' ); ?>","url":"#"} /-->
+
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Notes', 'metis' ); ?>","url":"#"} /-->
+<!-- /wp:navigation --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:column --></div>
