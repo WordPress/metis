@@ -133,3 +133,23 @@ Texturina
 Copyright 2020 The Texturina Project Authors (https://github.com/Omnibus-Type/Texturina)
 License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 Source: https://github.com/Omnibus-Type/Texturina
+
+== Music ==
+
+Title: 1-small-things.m4a ("Small Things")
+Author: 3xBlast (https://opengameart.org/users/3xblast)
+Source: https://opengameart.org/content/small-things
+License: CC0 1.0 Universal - dedicated to the public domain by the author.
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+
+Title: 2-near-and-far.m4a ("Near and Far")
+Author: Joth (https://opengameart.org/users/joth)
+Source: https://opengameart.org/content/near-and-far
+License: CC0 1.0 Universal - dedicated to the public domain by the author.
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+
+Title: 3-long-journey.m4a ("Long Journey")
+Author: Sudocolon (https://opengameart.org/users/sudocolon)
+Source: https://opengameart.org/content/long-journey
+License: CC0 1.0 Universal - dedicated to the public domain by the author.
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
