@@ -151,27 +151,6 @@ if ( ! function_exists( 'metis_pattern_categories' ) ) :
 endif;
 add_action( 'init', 'metis_pattern_categories' );
 
-/*
- * Core bundles its generic Query Loop patterns under a category that is
- * also labelled "Posts", so the inserter shows two Posts groups beside
- * the theme's own. The theme's Posts collection covers that ground, so
- * core's are dropped and the heading collapses back to one.
- */
-if ( ! function_exists( 'metis_collapse_posts_patterns' ) ) :
-	/**
-	 * Unregister core's generic Query Loop patterns.
-	 */
-	function metis_collapse_posts_patterns() {
-		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
-			$categories = (array) ( $pattern['categories'] ?? array() );
-			if ( 0 === strpos( $pattern['name'], 'core/' ) && array_intersect( array( 'query', 'posts' ), $categories ) ) {
-				unregister_block_pattern( $pattern['name'] );
-			}
-		}
-	}
-endif;
-add_action( 'init', 'metis_collapse_posts_patterns', 20 );
-
 if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 	/**
 	 * Dark Mode switch: a per-visitor switch to the colours of the Cimmeria style.
