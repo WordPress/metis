@@ -23,7 +23,7 @@ The header "Header, minimal with menu button" and the Navigation Overlay already
 Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as equal-widths, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). You'll find the rest in style.css, under Utility classes.
 
 = Which styles does Mētis add to blocks? =
-Look in a block's Styles panel: Glossy for Buttons, Gradient for Groups, Hanging and Blank for Quotes, and Eyebrow for Paragraphs, Headings and the Navigation Overlay's Close button.
+Look in a block's Styles panel: Glossy for Buttons, Gradient for Groups, Overlap for Accordions, Hanging and Blank for Quotes, and Eyebrow for Paragraphs, Headings and the Navigation Overlay's Close button.
 
 = How do I remove the Gradient animation? =
 If the Gradient animation is not for you, you can remove it. It sits in the "Masthead with Gradient" section at the top of ten templates: the front page, blog, single posts (all three), pages (both), archive, search and 404. In the Site Editor, open each template, select "Masthead with Gradient" in List View, and under Advanced → Additional CSS class(es) delete is-style-gradient-flow, or choose Default in the block's Styles panel. The section then shows its plain background. Visitors who ask their device to reduce motion never see the animation.

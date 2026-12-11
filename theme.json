@@ -588,6 +588,19 @@
 	},
 	"styles": {
 		"blocks": {
+			"core/accordion": {
+				"variations": {
+					"overlap": {
+						"@tablet": {
+							"css": "--metis-overlap: 15px;"
+						},
+						"@mobile": {
+							"css": "--metis-overlap: 15px;"
+						},
+						"css": "--metis-overlap: 40px;\n& > .wp-block-accordion-item {\n\tposition: relative;\n\tmargin-top: 0;\n}\n& > :not(.is-open) + .wp-block-accordion-item {\n\tmargin-top: calc(-1 * var(--metis-overlap));\n}\n& > .is-open:last-child {\n\tpadding-bottom: var(--metis-overlap);\n}"
+					}
+				}
+			},
 			"core/accordion-heading": {
 				"@tablet": {
 					"typography": {

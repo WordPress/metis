@@ -38,8 +38,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:accordion {"align":"wide","backgroundColor":"base"} -->
-<div role="group" class="wp-block-accordion alignwide has-base-background-color has-background"><!-- wp:accordion-item {"style":{"spacing":{"margin":{"top":"-40px","bottom":"0"}},"@tablet":{"spacing":{"margin":{"top":"-15px"}}},"@mobile":{"spacing":{"margin":{"top":"-15px"}}}},"backgroundColor":"base"} -->
+<!-- wp:accordion {"align":"wide","className":"is-style-overlap","backgroundColor":"base"} -->
+<div role="group" class="wp-block-accordion alignwide is-style-overlap has-base-background-color has-background"><!-- wp:accordion-item {"style":{"spacing":{"margin":{"top":"-40px","bottom":"0"}},"@tablet":{"spacing":{"margin":{"top":"-15px"}}},"@mobile":{"spacing":{"margin":{"top":"-15px"}}}},"backgroundColor":"base"} -->
 <div class="wp-block-accordion-item has-base-background-color has-background" style="margin-top:-40px;margin-bottom:0"><!-- wp:accordion-heading -->
 <h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title"><?php esc_html_e( 'The Almanac Press', 'metis' ); ?></span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
 <!-- /wp:accordion-heading -->
@@ -101,8 +101,8 @@
 <!-- /wp:accordion-panel --></div>
 <!-- /wp:accordion-item -->
 
-<!-- wp:accordion-item {"style":{"spacing":{"margin":{"top":"-40px","bottom":"0"}},"border":{"top":{"width":"1px","style":"dotted"},"right":[],"bottom":[],"left":[]},"@tablet":{"spacing":{"margin":{"top":"-15px"}}},"@mobile":{"spacing":{"margin":{"top":"-15px"}}}},"backgroundColor":"base"} -->
-<div class="wp-block-accordion-item has-base-background-color has-background" style="border-top-style:dotted;border-top-width:1px;margin-top:-40px;margin-bottom:0"><!-- wp:accordion-heading -->
+<!-- wp:accordion-item {"style":{"border":{"top":{"width":"1px","style":"dotted"},"right":[],"bottom":[],"left":[]}},"backgroundColor":"base"} -->
+<div class="wp-block-accordion-item has-base-background-color has-background" style="border-top-style:dotted;border-top-width:1px"><!-- wp:accordion-heading -->
 <h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title"><?php esc_html_e( 'Parallel', 'metis' ); ?></span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
 <!-- /wp:accordion-heading -->
 
@@ -163,8 +163,8 @@
 <!-- /wp:accordion-panel --></div>
 <!-- /wp:accordion-item -->
 
-<!-- wp:accordion-item {"style":{"spacing":{"margin":{"top":"-40px","bottom":"0"}},"border":{"top":{"width":"1px","style":"dotted"},"right":[],"bottom":[],"left":[]},"@tablet":{"spacing":{"margin":{"top":"-15px"}}},"@mobile":{"spacing":{"margin":{"top":"-15px"}}}},"backgroundColor":"base"} -->
-<div class="wp-block-accordion-item has-base-background-color has-background" style="border-top-style:dotted;border-top-width:1px;margin-top:-40px;margin-bottom:0"><!-- wp:accordion-heading -->
+<!-- wp:accordion-item {"style":{"border":{"top":{"width":"1px","style":"dotted"},"right":[],"bottom":[],"left":[]}},"backgroundColor":"base"} -->
+<div class="wp-block-accordion-item has-base-background-color has-background" style="border-top-style:dotted;border-top-width:1px"><!-- wp:accordion-heading -->
 <h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title"><?php esc_html_e( 'The Coast Atlas', 'metis' ); ?></span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
 <!-- /wp:accordion-heading -->
 
@@ -225,8 +225,8 @@
 <!-- /wp:accordion-panel --></div>
 <!-- /wp:accordion-item -->
 
-<!-- wp:accordion-item {"style":{"spacing":{"margin":{"top":"-40px","bottom":"0"}},"border":{"top":{"width":"1px","style":"dotted"},"right":[],"bottom":[],"left":[]},"@tablet":{"spacing":{"margin":{"top":"-15px"}}},"@mobile":{"spacing":{"margin":{"top":"-15px"}}}},"backgroundColor":"base"} -->
-<div class="wp-block-accordion-item has-base-background-color has-background" style="border-top-style:dotted;border-top-width:1px;margin-top:-40px;margin-bottom:0"><!-- wp:accordion-heading -->
+<!-- wp:accordion-item {"style":{"border":{"top":{"width":"1px","style":"dotted"},"right":[],"bottom":[],"left":[]}},"backgroundColor":"base"} -->
+<div class="wp-block-accordion-item has-base-background-color has-background" style="border-top-style:dotted;border-top-width:1px"><!-- wp:accordion-heading -->
 <h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title"><?php esc_html_e( 'Field Kit', 'metis' ); ?></span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
 <!-- /wp:accordion-heading -->
 
