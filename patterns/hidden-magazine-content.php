@@ -15,7 +15,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"25%"} -->
-<div class="wp-block-column" style="flex-basis:25%"><!-- wp:pattern {"slug":"metis/about-magazine"} /--></div>
+<div class="wp-block-column" style="flex-basis:25%"><!-- wp:pattern {"slug":"metis/hidden-magazine-about"} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
