@@ -77,9 +77,6 @@ footer.wp-block-template-part {
 .wp-block-button.is-style-glossy .wp-block-button__link {
 	position: relative;
 	isolation: isolate;
-	box-shadow:
-		inset 0 1px 1px rgba(255, 255, 255, 0.45),
-		inset 0 -10px 16px -6px rgba(0, 0, 0, 0.20);
 }
 
 .wp-block-button.is-style-glossy .wp-block-button__link::before {
