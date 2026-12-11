@@ -277,7 +277,8 @@ if ( ! function_exists( 'metis_mode_toggle_variation' ) ) :
 			'description' => __( 'A button that lets each visitor switch the site to dark colours, and back.', 'metis' ),
 			'scope'       => array( 'inserter' ),
 			'keywords'    => array( __( 'dark', 'metis' ), __( 'light', 'metis' ), __( 'mode', 'metis' ), __( 'toggle', 'metis' ) ),
-			'isActive'    => array( 'className' ),
+			// Match more attributes than core's Stack, which shares the vertical flex layout.
+			'isActive'    => array( 'className', 'layout.type', 'layout.orientation' ),
 			'attributes'  => array(
 				'metadata'        => array( 'name' => _x( 'Dark Mode Button', 'Name of a Group block', 'metis' ) ),
 				'className'       => 'metis-mode-toggle',
