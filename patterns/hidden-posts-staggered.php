@@ -3,7 +3,7 @@
  * Title: Posts, staggered cards query
  * Slug: metis/hidden-posts-staggered
  * Inserter: no
- * Description: The posts of the staggered cards with title pattern and the Personal template.
+ * Description: The posts of the staggered cards with title pattern, and of the Business and Personal templates.
  *
  * @package metis
  */
