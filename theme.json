@@ -789,8 +789,21 @@
 				},
 				"elements": {
 					"link": {
+						":focus-visible": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
+						":hover": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
 						"color": {
 							"text": "var(--wp--preset--color--contrast)"
+						},
+						"typography": {
+							"textDecoration": "none"
 						}
 					}
 				}
@@ -825,12 +838,23 @@
 				},
 				"elements": {
 					"link": {
+						":focus-visible": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
 						"color": {
 							"text": "var(--wp--preset--color--accent-4)"
+						},
+						"typography": {
+							"textDecoration": "none"
 						},
 						":hover": {
 							"color": {
 								"text": "var(--wp--preset--color--contrast)"
+							},
+							"typography": {
+								"textDecoration": "underline"
 							}
 						}
 					}
@@ -938,7 +962,7 @@
 				"color": {
 					"text": "var(--wp--preset--color--accent-4)"
 				},
-				"css": "white-space: nowrap;\n&::before {\n\tcontent: \"¬\";\n\tmargin-inline-end: 0.125rem;\n}",
+				"css": "white-space: nowrap;\n&::before {\n\tcontent: \"¬\";\n\tmargin-inline-end: 0.125rem;\n}\n&.is-style-plain::before {\n\tcontent: none;\n}",
 				"elements": {
 					"link": {
 						":hover": {
@@ -971,6 +995,23 @@
 				"css": "& textarea {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & textarea:hover {border-color:var(--wp--preset--color--accent-4);} & textarea:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & input:not([type=submit]):not([type=checkbox]):not([type=radio]) {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover {border-color:var(--wp--preset--color--accent-4);} & input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & select {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);color:var(--wp--preset--color--contrast);font-family:var(--wp--preset--font-family--openrunde);border:1px solid var(--wp--preset--color--accent-6);border-radius:5px;} & select:hover {border-color:var(--wp--preset--color--accent-4);} & select:focus {border-color:var(--wp--preset--color--accent-4);outline:none;} & input[type=checkbox] {background-color:rgb(from var(--wp--preset--color--contrast) r g b / 3.14%);border:1px solid var(--wp--preset--color--accent-6);border-radius:3px;} & input[type=checkbox]:hover {border-color:var(--wp--preset--color--accent-4);} & label {font-family:var(--wp--preset--font-family--openrunde);}"
 			},
 			"core/post-comments-link": {
+				"elements": {
+					"link": {
+						":focus-visible": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
+						":hover": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				},
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
 					"fontFamily": "var(--wp--preset--font-family--openrunde)",
@@ -1001,13 +1042,24 @@
 				"css": "white-space: nowrap;",
 				"elements": {
 					"link": {
+						":focus-visible": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
 						":hover": {
 							"color": {
 								"text": "var(--wp--preset--color--contrast)"
+							},
+							"typography": {
+								"textDecoration": "underline"
 							}
 						},
 						"color": {
 							"text": "var(--wp--preset--color--accent-4)"
+						},
+						"typography": {
+							"textDecoration": "none"
 						}
 					}
 				},
@@ -1037,7 +1089,7 @@
 				"color": {
 					"text": "var(--wp--preset--color--accent-4)"
 				},
-				"css": "& .wp-block-post-excerpt__more-link{text-decoration: underline;}",
+				"css": "& .wp-block-post-excerpt__more-link{text-decoration-line: underline;}",
 				"elements": {
 					"link": {
 						"color": {

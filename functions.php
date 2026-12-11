@@ -49,6 +49,7 @@ add_action( 'wp_enqueue_scripts', 'metis_styles' );
  * - Group, Gradient: a breathing fade into the page background (CSS in style.css).
  * - Quote, Hanging: the ❝ sits beside the text, testimonial-style (CSS in theme.json).
  * - Quote, Blank: keeps the bubble without the mark (CSS in theme.json).
+ * - Author Name, Plain: drops the ¬ before the name (CSS in theme.json).
  * - Paragraph, Heading and the overlay's Close button, Eyebrow: the small
  *   uppercase line that opens sections. Built from style_data, so the Editor
  *   renders it natively and every property stays editable per block.
@@ -84,6 +85,13 @@ if ( ! function_exists( 'metis_block_styles' ) ) :
 			array(
 				'name'  => 'blank',
 				'label' => __( 'Blank', 'metis' ),
+			)
+		);
+		register_block_style(
+			'core/post-author-name',
+			array(
+				'name'  => 'plain',
+				'label' => __( 'Plain', 'metis' ),
 			)
 		);
 		register_block_style(
