@@ -94,7 +94,7 @@ Source: https://fonts.google.com/specimen/Monoton
 
 == Audio ==
 
-white-noise-1.m4a, white-noise-2.m4a, white-noise-3.m4a, generated for Mētis by Henrique Iamarino
+small-things.m4a, near-and-far.m4a, long-journey.m4a, white noise generated for Mētis by Henrique Iamarino
 License: CC0 1.0 Universal (CC0 1.0)
 License URL: https://creativecommons.org/publicdomain/zero/1.0/
 
