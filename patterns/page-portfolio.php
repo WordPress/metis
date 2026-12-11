@@ -19,8 +19,8 @@
 <p class="is-style-eyebrow"><?php esc_html_e( 'Profile', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"align":"wide","className":"indent-first-line","style":{"spacing":{"margin":{"top":"-1.5rem"}}}} -->
-<h2 class="wp-block-heading alignwide indent-first-line" style="margin-top:-1.5rem"><?php esc_html_e( 'Cora Vale is a designer working in Editorial and Information Design. She has spent twenty years making complex things accessible. Partner at Landmark Studio and the creative force behind the covers of Iris Calder’s books.', 'metis' ); ?></h2>
+<!-- wp:heading {"align":"wide","style":{"typography":{"textIndent":"33.33%"},"spacing":{"margin":{"top":"-1.5rem"}}}} -->
+<h2 class="wp-block-heading alignwide" style="margin-top:-1.5rem;text-indent:33.33%"><?php esc_html_e( 'Cora Vale is a designer working in Editorial and Information Design. She has spent twenty years making complex things accessible. Partner at Landmark Studio and the creative force behind the covers of Iris Calder’s books.', 'metis' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

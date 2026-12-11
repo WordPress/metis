@@ -31,12 +31,12 @@
 <p><?php esc_html_e( 'We design, write, and build for people who build their own way. Three women, twelve years. No departments.', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons {"className":"equal-widths-phone","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|30"}},"@tablet":{"layout":{"justifyContent":"left","orientation":"horizontal"}},"@mobile":{"layout":{"justifyContent":"left"},"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}}} -->
-<div class="wp-block-buttons equal-widths-phone"><!-- wp:button {"className":"is-style-glossy"} -->
+<!-- wp:buttons {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|30"}},"@tablet":{"layout":{"justifyContent":"left","orientation":"horizontal"}},"@mobile":{"layout":{"justifyContent":"left","flexWrap":"nowrap"},"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-glossy","style":{"@mobile":{"dimensions":{"width":"50%"}}}} -->
 <div class="wp-block-button is-style-glossy"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Start a conversation', 'metis' ); ?></a></div>
 <!-- /wp:button -->
 
-<!-- wp:button {"className":"is-style-outline"} -->
+<!-- wp:button {"className":"is-style-outline","style":{"@mobile":{"dimensions":{"width":"50%"}}}} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'See how we work', 'metis' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>

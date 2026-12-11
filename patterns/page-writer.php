@@ -16,8 +16,8 @@
 <section class="wp-block-group alignfull" style="border-top-color:var(--wp--preset--color--base);border-top-width:10px;border-right-color:var(--wp--preset--color--base);border-right-width:10px;border-left-color:var(--wp--preset--color--base);border-left-width:10px"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Hero Block Wrapper', 'Name of a Group block', 'metis' ); ?>"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"0"}}},"layout":{"type":"constrained","justifyContent":"left"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:0"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":""} -->
-<div class="wp-block-column"><!-- wp:heading {"level":1,"className":"is-style-default indent-first-line","fontSize":"3-x-large","anchor":"for-creators-in-an-unmapped-moment"} -->
-<h1 id="for-creators-in-an-unmapped-moment" class="wp-block-heading is-style-default indent-first-line has-3-x-large-font-size"><?php esc_html_e( 'Iris Calder writes about landscape, attention, and how individuals navigate their environments.', 'metis' ); ?></h1>
+<div class="wp-block-column"><!-- wp:heading {"level":1,"className":"is-style-default","style":{"typography":{"textIndent":"33.33%"}},"fontSize":"3-x-large","anchor":"for-creators-in-an-unmapped-moment"} -->
+<h1 id="for-creators-in-an-unmapped-moment" class="wp-block-heading is-style-default has-3-x-large-font-size" style="text-indent:33.33%"><?php esc_html_e( 'Iris Calder writes about landscape, attention, and how individuals navigate their environments.', 'metis' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
