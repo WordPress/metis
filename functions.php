@@ -8,6 +8,13 @@
  * @since Metis 1.0
  */
 
+/*
+ * The design guide ability. An agent working on the theme's files reads DESIGN.md;
+ * one working on a live site through the Abilities API has no access to it, so the
+ * same design model is served from the site as it is now.
+ */
+require_once get_theme_file_path( 'inc/abilities.php' );
+
 // Loads the theme stylesheet in the Editor too, then the few overrides only the Editor needs.
 if ( ! function_exists( 'metis_editor_style' ) ) :
 	/**
