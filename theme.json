@@ -1124,7 +1124,7 @@
 					"background": "var(--wp--preset--color--base-2)",
 					"text": "var(--wp--preset--color--accent-4)"
 				},
-				"css": "& {text-align:left;} & blockquote::before{content:\"❝\";display:block;color:var(--wp--preset--color--accent-6);font-size:var(--wp--preset--font-size--xx-large);line-height:1;} & cite::before{content:\"— \";} & p:last-of-type {margin-bottom: var(--wp--preset--spacing--40);} & p{color:var(--wp--preset--color--contrast);}",
+				"css": "& {text-align:start;} & blockquote::before{content:\"❝\";display:block;color:var(--wp--preset--color--accent-6);font-size:var(--wp--preset--font-size--xx-large);line-height:1;} & cite::before{content:\"— \";} & p:last-of-type {margin-bottom: var(--wp--preset--spacing--40);} & p{color:var(--wp--preset--color--contrast);}",
 				"elements": {
 					"cite": {
 						"typography": {
@@ -1178,7 +1178,7 @@
 					"background": "var(--wp--preset--color--base-2)",
 					"text": "var(--wp--preset--color--accent-4)"
 				},
-				"css": "&::before{content:\"❝\";display:block;color:var(--wp--preset--color--accent-6);font-size:var(--wp--preset--font-size--xx-large);line-height:1;} & cite::before{content:\"— \";} & p{color:var(--wp--preset--color--contrast);} &.is-style-hanging{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:0 0 0 var(--wp--preset--font-size--4-x-large);} &.is-style-hanging::before{position:absolute;left:0;top:0;font-size:var(--wp--preset--font-size--4-x-large);} &.is-style-hanging cite{text-transform:uppercase;letter-spacing:0.01rem;} &.is-style-blank::before{content:none;}",
+				"css": "&::before{content:\"❝\";display:block;color:var(--wp--preset--color--accent-6);font-size:var(--wp--preset--font-size--xx-large);line-height:1;} & cite::before{content:\"— \";} & p{color:var(--wp--preset--color--contrast);} &.is-style-hanging{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:0;padding-inline-start:var(--wp--preset--font-size--4-x-large);} &.is-style-hanging::before{position:absolute;inset-inline-start:0;top:0;font-size:var(--wp--preset--font-size--4-x-large);} &.is-style-hanging cite{text-transform:uppercase;letter-spacing:0.01rem;} &.is-style-blank::before{content:none;}",
 				"elements": {
 					"cite": {
 						"typography": {
