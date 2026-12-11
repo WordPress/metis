@@ -1,15 +1,17 @@
 <?php
 /**
- * Title: Magazine, archive
- * Slug: metis/hidden-magazine-archive
- * Inserter: no
- * Description: The archive of the magazine: a list of posts under a small heading, with pagination.
+ * Title: Posts with title, dark magazine archive
+ * Slug: metis/posts-columns-title-dark
+ * Categories: posts
+ * Block Types: core/query
+ * Description: An archive section opened by a small heading, listing posts as magazine rows on a dark background.
  *
  * @package metis
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Posts with title, magazine archive', 'Name of a Group block', 'metis' ); ?>"},"align":"wide","style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","justifyContent":"left"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Posts with title, dark magazine archive', 'Name of a Group block', 'metis' ); ?>"},"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"},":hover":{"color":{"text":"var:preset|color|base-3"}}}}},"backgroundColor":"accent-3","textColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-base-color has-accent-3-background-color has-text-color has-background has-link-color"><!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Posts with title, magazine archive', 'Name of a Group block', 'metis' ); ?>"},"align":"wide","style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","justifyContent":"left"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"metadata":{"name":"<?php echo esc_html_x( 'Eyebrow', 'Name of a Heading block', 'metis' ); ?>"},"className":"is-style-eyebrow"} -->
 <h2 class="is-style-eyebrow wp-block-heading"><?php esc_html_e( 'The Almanac Archive', 'metis' ); ?></h2>
 <!-- /wp:heading -->
@@ -55,4 +57,5 @@
 <!-- /wp:query-no-results --></div>
 <!-- /wp:group --></div>
 <!-- /wp:query --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
