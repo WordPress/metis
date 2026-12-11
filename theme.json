@@ -626,7 +626,7 @@
 				":focus": {
 					"color": {
 						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
-						"text": "var(--wp--preset--color--base-2)"
+						"text": "var(--wp--preset--color--base-2, var(--wp--preset--color--base))"
 					},
 					"outline": {
 						"offset": "4px"
@@ -635,7 +635,7 @@
 				":hover": {
 					"color": {
 						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
-						"text": "var(--wp--preset--color--base-2)"
+						"text": "var(--wp--preset--color--base-2, var(--wp--preset--color--base))"
 					}
 				},
 				"border": {
@@ -1363,7 +1363,7 @@
 				":focus": {
 					"color": {
 						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
-						"text": "var(--wp--preset--color--base-2)"
+						"text": "var(--wp--preset--color--base-2, var(--wp--preset--color--base))"
 					},
 					"outline": {
 						"offset": "4px"
@@ -1372,12 +1372,12 @@
 				":hover": {
 					"color": {
 						"background": "color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent)",
-						"text": "var(--wp--preset--color--base-2)"
+						"text": "var(--wp--preset--color--base-2, var(--wp--preset--color--base))"
 					}
 				},
 				"color": {
 					"background": "var(--wp--preset--color--contrast)",
-					"text": "var(--wp--preset--color--base-2)"
+					"text": "var(--wp--preset--color--base-2, var(--wp--preset--color--base))"
 				},
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
