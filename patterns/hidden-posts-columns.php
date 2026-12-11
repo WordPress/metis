@@ -3,7 +3,7 @@
  * Title: Posts, media columns query
  * Slug: metis/hidden-posts-columns
  * Inserter: no
- * Description: The posts of the media columns pattern and the Archive template.
+ * Description: The posts of the media columns pattern, and of the Archive and Index templates.
  *
  * @package metis
  */
