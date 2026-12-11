@@ -8,26 +8,35 @@
  * @since Metis 1.0
  */
 
-/*
- * Two stylesheets: style.css for the site and assets/css/editor-style.css for
- * the Editor. They follow the same sections; change a rule in both. The
- * design itself lives in theme.json.
- */
+// Loads the theme stylesheet in the Editor too, then the few overrides only the Editor needs.
 if ( ! function_exists( 'metis_editor_style' ) ) :
+	/**
+	 * Load the theme stylesheet and editor-style.css in the Editor.
+	 */
 	function metis_editor_style() {
-		add_editor_style( 'assets/css/editor-style.css' );
+		// In a child theme, the Editor would load the child's style.css instead.
+		$src = SCRIPT_DEBUG && ! is_child_theme() ? 'style.css' : 'style.min.css';
+
+		add_editor_style( array( $src, 'assets/css/editor-style.css' ) );
 	}
 endif;
 add_action( 'after_setup_theme', 'metis_editor_style' );
 
 if ( ! function_exists( 'metis_styles' ) ) :
+	/**
+	 * Enqueue the theme stylesheet.
+	 */
 	function metis_styles() {
+		$src = SCRIPT_DEBUG ? 'style.css' : 'style.min.css';
+
 		wp_register_style(
 			'metis-style',
-			get_parent_theme_file_uri( 'style.css' ),
+			get_parent_theme_file_uri( $src ),
 			array(),
-			wp_get_theme()->get( 'Version' )
+			wp_get_theme( get_template() )->get( 'Version' )
 		);
+		// The path lets WordPress print the stylesheet inline.
+		wp_style_add_data( 'metis-style', 'path', get_parent_theme_file_path( $src ) );
 		wp_enqueue_style( 'metis-style' );
 	}
 endif;
@@ -45,6 +54,9 @@ add_action( 'wp_enqueue_scripts', 'metis_styles' );
  *   renders it natively and every property stays editable per block.
  */
 if ( ! function_exists( 'metis_block_styles' ) ) :
+	/**
+	 * Register the theme's block styles.
+	 */
 	function metis_block_styles() {
 		register_block_style(
 			'core/button',
@@ -103,6 +115,9 @@ add_action( 'init', 'metis_block_styles' );
  * element is invisible. Core prints duotone filters the same way.
  */
 if ( ! function_exists( 'metis_motion_blur_svg' ) ) :
+	/**
+	 * Print the SVG filter behind the metis-motion-blur class.
+	 */
 	function metis_motion_blur_svg() {
 		echo '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="metis-motion-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12 0" /></filter></svg>';
 	}
@@ -110,121 +125,82 @@ endif;
 add_action( 'wp_body_open', 'metis_motion_blur_svg' );
 
 /*
- * Register the pattern categories the theme's patterns declare, so every pattern
- * groups under a labelled tab in the inserter instead of scattering or hiding.
- * Slugs match the `Categories:` headers the patterns already use.
+ * Register the two pattern categories core doesn't have: full page layouts and
+ * client logos. Every other pattern uses one of core's categories as it is.
  */
 if ( ! function_exists( 'metis_pattern_categories' ) ) :
+	/**
+	 * Register the theme's own pattern categories.
+	 */
 	function metis_pattern_categories() {
-		$categories = array(
-			'about'          => __( 'About', 'metis' ),
-			'pages'          => __( 'Pages', 'metis' ),
-			'call-to-action' => __( 'Call to Action', 'metis' ),
-			'clients'        => __( 'Clients', 'metis' ),
-			'contact'        => __( 'Contact', 'metis' ),
-			'portfolio'      => __( 'Portfolio', 'metis' ),
-			'posts'          => __( 'Posts', 'metis' ),
-			'services'       => __( 'Services', 'metis' ),
-			'team'           => __( 'Team', 'metis' ),
-			'testimonials'   => __( 'Testimonials', 'metis' ),
-			'text'           => __( 'Text', 'metis' ),
+		register_block_pattern_category(
+			'metis_page',
+			array(
+				'label'       => _x( 'Pages', 'Block pattern category', 'metis' ),
+				'description' => __( 'Full page layouts, ready to be applied to a page.', 'metis' ),
+			)
 		);
-		foreach ( $categories as $slug => $label ) {
-			register_block_pattern_category( $slug, array( 'label' => $label ) );
-		}
+		register_block_pattern_category(
+			'metis_clients',
+			array(
+				'label'       => _x( 'Clients', 'Block pattern category', 'metis' ),
+				'description' => __( 'Logos of the clients and partners you work with.', 'metis' ),
+			)
+		);
 	}
 endif;
 add_action( 'init', 'metis_pattern_categories' );
 
 /*
- * Comments call-to-action binding source. Bind a paragraph's content to
- * "metis/comments-cta" and it renders "Comment first" when the post has no
- * comments, "Join in" once it has some - meant
- * to sit beside the Comments Link block, which keeps showing the count.
+ * Jetpack is optional. The template sections that use one of its blocks are
+ * patterns that check for the block first and print nothing without it, so the
+ * templates stay complete on sites without Jetpack.
  */
-if ( ! function_exists( 'metis_comments_cta_binding' ) ) :
-	function metis_comments_cta_binding() {
-		register_block_bindings_source(
-			'metis/comments-cta',
-			array(
-				'label'              => __( 'Comments CTA', 'metis' ),
-				'uses_context'       => array( 'postId' ),
-				'get_value_callback' => function ( $args, $block ) {
-					$post_id = isset( $block->context['postId'] ) ? $block->context['postId'] : get_the_ID();
-					if ( ! $post_id ) {
-						return '';
-					}
-					$label = ( 0 === (int) get_comments_number( $post_id ) )
-						? __( 'Comment first', 'metis' )
-						: __( 'Join in', 'metis' );
-					return '<a href="' . esc_url( get_comments_link( $post_id ) ) . '">' . esc_html( $label ) . '</a>';
-				},
-			)
-		);
+if ( ! function_exists( 'metis_has_block' ) ) :
+	/**
+	 * Whether a block type is registered, such as a Jetpack block.
+	 *
+	 * @param string $block_name Block name, including its namespace.
+	 * @return bool
+	 */
+	function metis_has_block( $block_name ) {
+		return WP_Block_Type_Registry::get_instance()->is_registered( $block_name );
 	}
 endif;
-add_action( 'init', 'metis_comments_cta_binding' );
 
 /*
- * Site name binding source. Bind a paragraph's content to "metis/site-title"
- * and it shows the site's own name. The Fit Text watermarks in Footer C and
- * Footer D use it, since the Site Title block has no Fit Text. The Editor
- * script shows the same name in the canvas.
+ * The Form patterns and the newsletter calls to action are built around
+ * Jetpack's form block, so they only show in the inserter when it's there.
+ * Priority 20 runs after Jetpack registers the block, on `init` 9.
  */
-if ( ! function_exists( 'metis_site_title_binding' ) ) :
-	function metis_site_title_binding() {
-		register_block_bindings_source(
-			'metis/site-title',
-			array(
-				'label'              => __( 'Site Title', 'metis' ),
-				'get_value_callback' => function () {
-					return esc_html( get_bloginfo( 'name' ) );
-				},
-			)
+if ( ! function_exists( 'metis_unregister_jetpack_form_patterns' ) ) :
+	/**
+	 * Unregister the patterns that need Jetpack's form block when it isn't available.
+	 */
+	function metis_unregister_jetpack_form_patterns() {
+		if ( metis_has_block( 'jetpack/contact-form' ) ) {
+			return;
+		}
+		$registry = WP_Block_Patterns_Registry::get_instance();
+		$patterns = array(
+			'cta-newsletter',
+			'cta-newsletter-card',
+			'form-contact',
+			'form-lead',
+			'form-rsvp',
+			'form-registration',
+			'form-appointment',
+			'form-feedback',
+			'form-salesforce',
 		);
-	}
-endif;
-add_action( 'init', 'metis_site_title_binding' );
-
-if ( ! function_exists( 'metis_site_title_binding_editor' ) ) :
-	function metis_site_title_binding_editor() {
-		wp_add_inline_script(
-			'wp-blocks',
-			"wp.blocks.registerBlockBindingsSource && wp.blocks.registerBlockBindingsSource({name:'metis/site-title',getValues:function(o){var b=o.select('core').getEntityRecord('root','__unstableBase');return {content:(b&&b.name)||''};}});"
-		);
-	}
-endif;
-add_action( 'enqueue_block_editor_assets', 'metis_site_title_binding_editor' );
-
-/**
- * Let file-based Playlist tracks render on the front end.
- *
- * The Playlist block's render callback skips any track without an
- * attachment id and returns nothing when no tracks survive — but a
- * theme pattern can only ship file URLs, never media-library ids.
- * Give id-less tracks with a source a placeholder id; the callback
- * only checks that it is non-empty, and every rendered value comes
- * from the track's own attributes. Remove once fixed upstream:
- * https://github.com/WordPress/gutenberg/issues/83857
- */
-if ( ! function_exists( 'metis_playlist_track_placeholder_id' ) ) :
-	function metis_playlist_track_placeholder_id( $parsed_block ) {
-		if ( ! empty( $parsed_block['innerBlocks'] ) ) {
-			foreach ( $parsed_block['innerBlocks'] as $i => $inner_block ) {
-				$parsed_block['innerBlocks'][ $i ] = metis_playlist_track_placeholder_id( $inner_block );
+		foreach ( $patterns as $pattern ) {
+			if ( $registry->is_registered( 'metis/' . $pattern ) ) {
+				unregister_block_pattern( 'metis/' . $pattern );
 			}
 		}
-		if (
-			'core/playlist-track' === $parsed_block['blockName'] &&
-			empty( $parsed_block['attrs']['id'] ) &&
-			! empty( $parsed_block['attrs']['src'] )
-		) {
-			$parsed_block['attrs']['id'] = -1;
-		}
-		return $parsed_block;
 	}
 endif;
-add_filter( 'render_block_data', 'metis_playlist_track_placeholder_id' );
+add_action( 'init', 'metis_unregister_jetpack_form_patterns', 20 );
 
 /*
  * Core bundles its generic Query Loop patterns under a category that is
@@ -233,6 +209,9 @@ add_filter( 'render_block_data', 'metis_playlist_track_placeholder_id' );
  * core's are dropped and the heading collapses back to one.
  */
 if ( ! function_exists( 'metis_collapse_posts_patterns' ) ) :
+	/**
+	 * Unregister core's generic Query Loop patterns.
+	 */
 	function metis_collapse_posts_patterns() {
 		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
 			$categories = (array) ( $pattern['categories'] ?? array() );
@@ -244,17 +223,21 @@ if ( ! function_exists( 'metis_collapse_posts_patterns' ) ) :
 endif;
 add_action( 'init', 'metis_collapse_posts_patterns', 20 );
 
-/**
- * Dark Mode switch: a per-visitor switch to the colours of the Cimmeria style.
- *
- * Add the class metis-mode-toggle to a Group, such as one holding an Icon, to
- * make it the switch; this filter gives it the role, focus and label of a
- * button. A click sets a flag on <html> that swaps the palette for that
- * visitor only and stays on across every page until the next click, including
- * pages without the switch. Turning it off brings back the site's own style.
- * Colours are read from styles/cimmeria.json.
- */
 if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
+	/**
+	 * Dark Mode switch: a per-visitor switch to the colours of the Cimmeria style.
+	 *
+	 * Add the class metis-mode-toggle to a Group, such as one holding an Icon, to
+	 * make it the switch; this filter gives it the role, focus and label of a
+	 * button. A click sets a flag on <html> that swaps the palette for that
+	 * visitor only and stays on across every page until the next click, including
+	 * pages without the switch. Turning it off brings back the site's own style.
+	 * Colours are read from styles/cimmeria.json.
+	 *
+	 * @param string $block_content The block content.
+	 * @param array  $block         The block.
+	 * @return string The block content, with the toggle attributes added.
+	 */
 	function metis_mode_toggle_render( $block_content, $block ) {
 		if ( ! str_contains( $block['attrs']['className'] ?? '', 'metis-mode-toggle' ) ) {
 			return $block_content;
@@ -272,6 +255,11 @@ endif;
 add_filter( 'render_block_core/group', 'metis_mode_toggle_render', 10, 2 );
 
 if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
+	/**
+	 * Get the Dark Mode colours from styles/cimmeria.json.
+	 *
+	 * @return array The colour settings, or an empty array.
+	 */
 	function metis_mode_toggle_colors() {
 		// Called twice per page (wp_head and wp_body_open), so read the file once.
 		static $colors = null;
@@ -284,16 +272,19 @@ if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 endif;
 
 if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
+	/**
+	 * Print the Dark Mode styles and toggle script in the page head.
+	 */
 	function metis_mode_toggle_head() {
 		$colors = metis_mode_toggle_colors();
 		$css    = 'color-scheme:dark;--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
 		foreach ( $colors['palette'] ?? array() as $color ) {
-			$css .= "--wp--preset--color--{$color['slug']}:{$color['color']};";
+			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
 		foreach ( $colors['gradients'] ?? array() as $gradient ) {
-			$css .= "--wp--preset--gradient--{$gradient['slug']}:{$gradient['gradient']};";
+			$css .= '--wp--preset--gradient--' . esc_attr( $gradient['slug'] ) . ':' . esc_attr( $gradient['gradient'] ) . ';';
 		}
-		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n";
+		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The <style> tag must not be escaped; every value inside $css is escaped with esc_attr() above and the whole string is passed through wp_strip_all_tags().
 		wp_print_inline_script_tag(
 			"(function(){var k='metis-mode',h=document.documentElement,s='.metis-mode-toggle';" .
 			"function sync(){document.querySelectorAll(s).forEach(function(b){b.setAttribute('aria-pressed',h.dataset.metisMode?'true':'false')})}" .
@@ -308,14 +299,14 @@ if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 endif;
 add_action( 'wp_head', 'metis_mode_toggle_head' );
 
-/**
- * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
- * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
- */
 if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
+	/**
+	 * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
+	 * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
+	 */
 	function metis_mode_toggle_svg() {
-		$duotone = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
-		$hex     = reset( $duotone )['colors'][1] ?? '#FFFFFF';
+		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
+		$hex               = reset( $duotone )['colors'][1] ?? '#FFFFFF';
 		list( $r, $g, $b ) = array_map(
 			static function ( $channel ) {
 				return round( $channel / 255, 3 );

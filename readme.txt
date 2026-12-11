@@ -1,9 +1,9 @@
-== Mētis ==
+=== Mētis ===
 
-Contributors: Automattic
-Requires at least: 7.1
-Tested up to: 7.1
-Requires PHP: 7.2
+Contributors: wordpressdotorg
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Mētis comes with three headers to show the range of what's possible. For a cons
 The header "Header, minimal with menu button" and the Navigation Overlay already include it. To turn any Group into the switch, select it, open Advanced → Additional CSS class(es) and add metis-mode-toggle. Visitors switch to the colours of the Cimmeria style, and their choice stays on every page until they switch back.
 
 = What are the extra CSS classes? =
-Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as equal-widths, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). Each one is described in style.css, most with an example pattern.
+Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as equal-widths, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). You'll find the rest in style.css, under Utility classes.
 
 = Which styles does Mētis add to blocks? =
 Look in a block's Styles panel: Glossy for Buttons, Gradient for Groups, Hanging and Blank for Quotes, and Eyebrow for Paragraphs, Headings and the Navigation Overlay's Close button.
@@ -91,6 +91,12 @@ metis-artifact--type-design.webp
 Monoton, by Vernon Adams
 License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 Source: https://fonts.google.com/specimen/Monoton
+
+== Audio ==
+
+small-things.m4a, near-and-far.m4a, long-journey.m4a, white noise generated for Mētis by Henrique Iamarino
+License: CC0 1.0 Universal (CC0 1.0)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
 
 == Fonts ==
 
