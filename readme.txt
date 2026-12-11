@@ -17,7 +17,9 @@ Mētis is a block theme for creators in an unmapped moment: people who work in m
 Mētis comes with three headers to show the range of what's possible. For a consistent site, pick one and use it in every template: in the Site Editor, open a template, select its header and replace it with the one you chose. Headers A and B include a search field and Header C doesn't, so if you choose Header C, add a Search block to the 404 template to keep search on that page.
 
 = How do I add the Dark Mode switch? =
-The header "Header, minimal with menu button" and the Navigation Overlay already include it. To turn any Group into the switch, select it, open Advanced → Additional CSS class(es) and add metis-mode-toggle. Visitors switch to the colours of the Cimmeria style, and their choice stays on every page until they switch back.
+The header "Header, minimal with menu button" and the Navigation Overlay already include it. To add it anywhere else, insert the Dark Mode switch block from the inserter. You can also turn any Group into the switch: select it, open Advanced → Additional CSS class(es) and add metis-mode-toggle. Visitors switch to the colours of the Cimmeria style, and their choice stays on every page until they switch back. If your site already uses Cimmeria, the switch turns on Mētis's default light colours instead.
+
+Dark Mode swaps the colours of the palette. Colours picked outside it, with the custom colour picker, stay as they are, so check that text on them still reads in Dark Mode, or use palette colours where it matters.
 
 = What are the extra CSS classes? =
 Mētis adds a few opt-in classes for layouts the Editor can't make on its own, such as equal-widths, no-stacking and tabs-split. Add them under Advanced → Additional CSS class(es). You'll find the rest in style.css, under Utility classes.
