@@ -2,7 +2,7 @@
 /**
  * Title: Posts, related sidebar
  * Slug: metis/posts-sidebar
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: Small thumbnail rows of recent posts, for sidebars.
  *

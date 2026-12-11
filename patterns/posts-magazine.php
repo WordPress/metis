@@ -2,7 +2,7 @@
 /**
  * Title: Posts, magazine list
  * Slug: metis/posts-magazine
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: The four latest posts as a list, each with its image beside the title, categories, date, excerpt and a read-more link.
  *

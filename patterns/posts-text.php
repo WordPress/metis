@@ -2,7 +2,7 @@
 /**
  * Title: Posts, text only
  * Slug: metis/posts-text
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: Recent posts as text rows: title, excerpt, date and a read-more mark.
  *
