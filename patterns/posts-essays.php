@@ -2,7 +2,7 @@
 /**
  * Title: Posts, essay list
  * Slug: metis/posts-essays
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: Recent posts as an inline essay list with dates and excerpts.
  *

@@ -125,8 +125,10 @@ endif;
 add_action( 'wp_body_open', 'metis_motion_blur_svg' );
 
 /*
- * Register the two pattern categories core doesn't have: full page layouts and
- * client logos. Every other pattern uses one of core's categories as it is.
+ * Register the theme's own pattern categories: full page layouts, client logos
+ * and post layouts. Post layouts get their own name because core already has
+ * two categories labelled "Posts". Every other pattern uses one of core's
+ * categories as it is.
  */
 if ( ! function_exists( 'metis_pattern_categories' ) ) :
 	/**
@@ -145,6 +147,13 @@ if ( ! function_exists( 'metis_pattern_categories' ) ) :
 			array(
 				'label'       => _x( 'Clients', 'Block pattern category', 'metis' ),
 				'description' => __( 'Logos of the clients and partners you work with.', 'metis' ),
+			)
+		);
+		register_block_pattern_category(
+			'metis_posts',
+			array(
+				'label'       => _x( 'Post layouts', 'Block pattern category', 'metis' ),
+				'description' => __( 'Lists, grids and columns of your latest posts.', 'metis' ),
 			)
 		);
 	}
@@ -201,27 +210,6 @@ if ( ! function_exists( 'metis_unregister_jetpack_form_patterns' ) ) :
 	}
 endif;
 add_action( 'init', 'metis_unregister_jetpack_form_patterns', 20 );
-
-/*
- * Core bundles its generic Query Loop patterns under a category that is
- * also labelled "Posts", so the inserter shows two Posts groups beside
- * the theme's own. The theme's Posts collection covers that ground, so
- * core's are dropped and the heading collapses back to one.
- */
-if ( ! function_exists( 'metis_collapse_posts_patterns' ) ) :
-	/**
-	 * Unregister core's generic Query Loop patterns.
-	 */
-	function metis_collapse_posts_patterns() {
-		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
-			$categories = (array) ( $pattern['categories'] ?? array() );
-			if ( 0 === strpos( $pattern['name'], 'core/' ) && array_intersect( array( 'query', 'posts' ), $categories ) ) {
-				unregister_block_pattern( $pattern['name'] );
-			}
-		}
-	}
-endif;
-add_action( 'init', 'metis_collapse_posts_patterns', 20 );
 
 if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 	/**

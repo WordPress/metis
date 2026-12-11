@@ -2,7 +2,7 @@
 /**
  * Title: Posts, media list
  * Slug: metis/posts-media
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: Post list in compact rows: a featured image beside title and meta.
  *
