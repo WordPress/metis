@@ -19,4 +19,4 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:pattern {"slug":"metis/hidden-magazine-archive"} /-->
+<!-- wp:pattern {"slug":"metis/posts-columns-title-dark"} /-->
