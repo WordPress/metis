@@ -133,12 +133,12 @@
 				},
 				{
 					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 60%) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Glow fade",
+					"name": "Haze fade",
 					"slug": "gradient-9"
 				},
 				{
 					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 0%) 0%, rgb(from var(--wp--preset--color--base) r g b / 60%) 100%)",
-					"name": "Shade rise",
+					"name": "Haze rise",
 					"slug": "gradient-10"
 				},
 				{
