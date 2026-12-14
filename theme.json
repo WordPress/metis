@@ -143,12 +143,12 @@
 				},
 				{
 					"gradient": "linear-gradient(180deg, var(--wp--preset--color--base-2) 40%, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 100%)",
-					"name": "White fade",
+					"name": "Surface fade",
 					"slug": "gradient-11"
 				},
 				{
 					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 0%, var(--wp--preset--color--base-2) 60%)",
-					"name": "White rise",
+					"name": "Surface rise",
 					"slug": "gradient-12"
 				}
 			],
