@@ -231,9 +231,6 @@ if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 		foreach ( $colors['palette'] ?? array() as $color ) {
 			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
-		foreach ( $colors['gradients'] ?? array() as $gradient ) {
-			$css .= '--wp--preset--gradient--' . esc_attr( $gradient['slug'] ) . ':' . esc_attr( $gradient['gradient'] ) . ';';
-		}
 		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The <style> tag must not be escaped; every value inside $css is escaped with esc_attr() above and the whole string is passed through wp_strip_all_tags().
 		wp_print_inline_script_tag(
 			"(function(){var k='metis-mode',h=document.documentElement,s='.metis-mode-toggle';" .
