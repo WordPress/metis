@@ -1523,11 +1523,6 @@
 			"area": "footer",
 			"name": "footer-links",
 			"title": "Footer, dark with link pills"
-		},
-		{
-			"area": "footer",
-			"name": "footer-newsletter",
-			"title": "Footer, newsletter and columns"
 		}
 	]
 }
