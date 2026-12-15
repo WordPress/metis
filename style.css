@@ -413,20 +413,6 @@ footer.wp-block-template-part {
 
 /* Block fixes */
 
-/* Items that overlap with a -40px top margin, as in "Accordions, bleeding list". */
-.wp-block-accordion-item {
-	position: relative;
-}
-
-.wp-block-accordion-item[style*="margin-top:-40"].is-open {
-	margin-bottom: 40px !important;
-}
-
-.wp-block-accordion-item:not(.is-open) .wp-block-accordion-panel {
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
-}
-
 /* Core resets the list's margin and already leaves a spacing 20 gap. */
 :where(.wp-block-playlist__tracklist) {
 	padding-top: calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--20));
