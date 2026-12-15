@@ -2,14 +2,15 @@
 /**
  * Title: Footer, newsletter and columns
  * Slug: metis/footer-newsletter
- * Inserter: no
+ * Categories: footer
+ * Block Types: core/template-part/footer
  *
  * @package metis
  */
 
 ?>
-<!-- wp:group {"tagName":"footer","metadata":{"name":"<?php echo esc_html_x( 'Footer, newsletter and columns', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained"}} -->
-<footer class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:pattern {"slug":"metis/footer-newsletter-card"} /-->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Footer, newsletter and columns', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:pattern {"slug":"metis/footer-newsletter-card"} /-->
 
 <!-- wp:columns {"verticalAlignment":"bottom","align":"wide"} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-bottom"><!-- wp:column {"verticalAlignment":"bottom","width":""} -->
@@ -75,5 +76,5 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></footer>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->
