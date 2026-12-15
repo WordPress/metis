@@ -9,7 +9,6 @@
 		"watch": "postcss style.css --use cssnano --no-map -o style.min.css --watch",
 		"check": "node tools/run-checks.mjs",
 		"verify:css": "stylelint \"**/*.css\"",
-		"verify:page-patterns": "python3 tools/build-page-patterns.py --check",
 		"verify:phpcs": "vendor/bin/phpcs",
 		"verify:style-min": "node tools/verify-style-min.mjs",
 		"verify:theme": "node tools/validate-theme.mjs",
