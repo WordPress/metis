@@ -312,7 +312,7 @@ if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 	 * @return array The colour settings, or an empty array.
 	 */
 	function metis_mode_toggle_colors() {
-		// Called twice per page (wp_head and wp_body_open), so read the file once.
+		// Called twice per page (wp_enqueue_scripts and wp_body_open), so read the file once.
 		static $colors = null;
 		if ( null === $colors ) {
 			$file   = metis_mode_toggle_is_cimmeria() ? 'theme.json' : 'styles/cimmeria.json';
@@ -323,18 +323,29 @@ if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
+if ( ! function_exists( 'metis_mode_toggle_styles' ) ) :
 	/**
-	 * Print the Dark Mode styles and toggle script in the page head.
+	 * Add the colours the switch turns on, as an inline stylesheet.
 	 */
-	function metis_mode_toggle_head() {
+	function metis_mode_toggle_styles() {
 		$colors = metis_mode_toggle_colors();
 		$scheme = metis_mode_toggle_is_cimmeria() ? 'light' : 'dark';
 		$css    = 'color-scheme:' . $scheme . ';--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
 		foreach ( $colors['palette'] ?? array() as $color ) {
 			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
-		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $css is escaped above.
+		wp_register_style( 'metis-mode-toggle', false, array(), wp_get_theme( get_template() )->get( 'Version' ) );
+		wp_add_inline_style( 'metis-mode-toggle', 'html[data-metis-mode="dark"]{' . $css . '}' );
+		wp_enqueue_style( 'metis-mode-toggle' );
+	}
+endif;
+add_action( 'wp_enqueue_scripts', 'metis_mode_toggle_styles' );
+
+if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
+	/**
+	 * Print the Dark Mode toggle script in the page head.
+	 */
+	function metis_mode_toggle_head() {
 		wp_print_inline_script_tag(
 			"(function(){var k='metis-mode',h=document.documentElement,s='.metis-mode-toggle';" .
 			"function sync(){document.querySelectorAll(s).forEach(function(b){b.setAttribute('aria-pressed',h.dataset.metisMode?'true':'false')})}" .
