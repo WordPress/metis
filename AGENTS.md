@@ -4,7 +4,7 @@ How coding agents should work on the Mētis theme. This file covers what is spec
 
 ## Key directories
 
-Templates, parts, patterns, `theme.json` and `style.css` are served as they are in the tree. The only generated files are `style.min.css` and the six starter-site page patterns.
+Templates, parts, patterns, `theme.json` and `style.css` are served as they are in the tree. The only generated file is `style.min.css`.
 
 -   `templates/*.html` - Block templates. Each is a one-line delegate to a pattern.
 -   `parts/*.html` - Template parts. Each is a one-line delegate to a pattern.
@@ -15,11 +15,10 @@ Templates, parts, patterns, `theme.json` and `style.css` are served as they are 
 -   `assets/audio/` - The three sample Playlist tracks.
 -   `assets/css/editor-style.css` - Editor-only overrides. The Editor loads the theme stylesheet first, so this file holds only what the Editor needs on top of it, which is currently one rule.
 -   `inc/abilities.php` - The `metis/get-design-guide` ability, which serves this design model to an agent working on a live site through the Abilities API. Read-only, needs `edit_theme_options`.
--   `functions.php` - Theme PHP: the stylesheets, block styles, the two pattern categories, the motion-blur SVG filter, the Dark Mode switch, and the pattern unregistering for Jetpack and for core's Posts patterns.
+-   `functions.php` - Theme PHP: the stylesheets, block styles, the three pattern categories, the Dark Mode switch and the SVG filter that keeps Artwork duotone visible under it, and the pattern unregistering for Jetpack and for core's Posts patterns.
 -   `theme.json` - Global settings and styles, fonts, `customTemplates`, `templateParts`, per-block styles.
 -   `style.css` - The theme header, a few site-wide refinements, the CSS behind two block styles, and the utility classes.
 -   `style.min.css` - `style.css` minified by `npm run build`. Loaded by the site and the Editor unless `SCRIPT_DEBUG` is on. Generated: rebuild it, never edit it.
--   `tools/build-page-patterns.py` - Generates the six `patterns/page-*.php` from their starter-site template patterns. `--check` only reports drift.
 -   `tools/validate-theme.mjs` - Checks pattern headers, block markup and untranslated text, and validates `theme.json` and the style variations against the schema.
 -   `tools/run-checks.mjs` - Runs every `verify:*` script in `package.json`. `npm run check` is the entry point.
 -   `readme.txt` - The WordPress.org readme: description, FAQ, changelog, copyright, image and font credits.
@@ -35,16 +34,16 @@ Read only what your task needs, when it needs it:
 
 ## Markdown files
 
-`AGENTS.md`, `DESIGN.md` and `README.md` are soft-wrapped: a paragraph, list item or table row is one line, however long. `CONTRIBUTING.md` is hard-wrapped. Match the file you are editing, and do not re-flow lines a change does not otherwise touch.
+Every markdown file here is soft-wrapped: a paragraph, list item or table row is one line, however long. Don't hard-wrap one, and don't re-flow lines a change does not otherwise touch — wrapping prose to a column makes every line of a section show as changed, which buries the edit, and a break landing inside a link or an emphasised phrase damages the formatting.
 
 ## Architectural decisions
 
 -   **The pattern is the source of truth.** `templates/index.html` is `<!-- wp:pattern {"slug":"metis/index"} /-->` and nothing else, and every part delegates the same way. Editing a delegate file changes nothing at render time; edit the pattern it names. A pattern that only fills a template, a part or a nested section carries ` * Inserter: no`.
--   **The six page patterns are generated.** `patterns/page-business.php`, `page-news.php`, `page-magazine.php`, `page-portfolio.php`, `page-writer.php` and `page-personal.php` are built from the matching starter-site template pattern by `python3 tools/build-page-patterns.py`. After any change to `patterns/business.php`, `news.php`, `magazine.php`, `portfolio.php`, `writer.php` or `personal.php`, run it and include both files in the change. Never hand-edit a `page-*.php`; `npm run verify:page-patterns` fails on drift.
+-   **A section that appears twice lives in one `hidden-*` pattern.** A starter site's template and its `page-*` pattern share their body: `patterns/business.php` and `patterns/page-business.php` are both thin wrappers around `patterns/hidden-business-content.php`. Seventeen `hidden-*` patterns work this way, each nested in two or three places. Change the shared section and both callers follow; there is nothing to regenerate, and no page pattern to hand-edit.
 -   **`style.min.css` is generated.** Edit `style.css`, then run `npm run build` and include both files. `npm run verify:style-min` fails if they don't match. If `style.min.css` conflicts in a merge or rebase, resolve `style.css` and rebuild rather than editing the minified file.
 -   **Style with the design tokens, not literals.** Colors come from `var(--wp--preset--color--<slug>)` or `var:preset|color|<slug>`, spacing from `var:preset|spacing|N`, sizes from the eight named steps. All fourteen colors and the whole size scale are redefined by every style variation, and the Dark Mode switch swaps the same fourteen at runtime, so a literal hex freezes one palette's look into all the others and breaks Dark Mode. `base` and `contrast` are the page; `accent-3` with `base` is that pair inverted; `accent-4` and `base-3` are the secondary inks. Three literals in `theme.json` are deliberate and predate this rule: the Button Outline variation's `#d8d8d8` border, and the colors inside the `shadow-1` and `shadow-3` presets. Leave them alone, and don't add a fourth.
 -   **`theme.json` comes first.** Prefer `theme.json` and Global Styles over custom CSS, and a block's own settings over a utility class. Add CSS only when the block editor or theme APIs cannot express the design yet, and don't add PHP or JavaScript workarounds for what the block editor might reasonably provide. Each piece of PHP in `functions.php` says in a comment why it has to exist; two earlier workarounds (a Playlist track filter and two block bindings) were removed once core caught up, and the next one should go the same way.
--   **Responsive design lives in block attributes.** A block's `style` object carries `@mobile` and `@tablet` keys, applied at WordPress's default breakpoints, and 47 of the 86 patterns use them for padding, gap, font size, borders and flex sizes. Reach for those before a utility class or a media query — see [Responsive styles](DESIGN.md#responsive-styles). The few hard breakpoints left in `style.css` are for layouts that change structure, not values.
+-   **Responsive design lives in block attributes.** A block's `style` object carries `@mobile` and `@tablet` keys, applied at WordPress's default breakpoints, and 55 of the 117 patterns use them for padding, gap, font size, borders and flex sizes. Reach for those before a utility class or a media query — see [Responsive styles](DESIGN.md#responsive-styles). The few hard breakpoints left in `style.css` are for layouts that change structure, not values.
 -   **The design guide is served twice, from one model.** An agent working on these files reads [DESIGN.md](DESIGN.md); one working on a live site reads the `metis/get-design-guide` ability, which has no access to the repository and so builds the same picture from `wp_get_global_settings()`, `wp_get_global_styles()` and the block, pattern and template registries. Anything that is true of the design in one belongs in both, and the parts the site cannot report — the color roles, the utility classes, the Dark Mode switch, the guidelines — are the lists in `inc/abilities.php` to keep in step.
 -   **CSS explains why, in prose.** Rules in `style.css` carry a comment when the reason isn't obvious from the selector — why the rule exists, or which pattern it serves. `css` strings in `theme.json` cannot hold comments, so anything subtle belongs in `style.css` instead.
 -   **Motion is opt-out.** Every animation stops under `prefers-reduced-motion: reduce`. Anything you add with motion does the same.
@@ -57,7 +56,7 @@ Read only what your task needs, when it needs it:
 
 ## Checks
 
-`npm run check` runs every check, as pull requests do, and it passes on a clean tree — so anything it reports after your change comes from your change. The individual checks are `verify:css` (Stylelint), `verify:page-patterns`, `verify:phpcs`, `verify:style-min` and `verify:theme`. None can be skipped for one file. If a check is wrong about your change, fix the check, separately from the change it was wrong about.
+`npm run check` runs every check, as pull requests do, and it passes on a clean tree — so anything it reports after your change comes from your change. The individual checks are `verify:css` (Stylelint), `verify:phpcs`, `verify:style-min` and `verify:theme`. None can be skipped for one file. If a check is wrong about your change, fix the check, separately from the change it was wrong about.
 
 ## Do not reformat block markup
 

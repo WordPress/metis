@@ -37,7 +37,7 @@ Both ship with the theme, so they stay true for any copy of it: no links to this
 
 Templates are composed from the patterns in `patterns/` — in most cases a template or section you see in the Site Editor originates in a pattern file, which is the source of truth. If you spot a divergence between a template and its pattern,  that is worth an issue rather than a silent fix: knowing *which side drifted* matters to us.
 
-Two sets of files are generated, and both have a check that fails on drift: `style.min.css`, from `style.css`; and the six `patterns/page-*.php` starter site page patterns, from their template patterns. Edit the source, regenerate, and include both files.
+One file is generated: `style.min.css`, built from `style.css` by `npm run build`. Edit `style.css`, rebuild, and include both files; `npm run verify:style-min` fails if they drift.
 
 ## Working with coding agents
 
@@ -85,13 +85,11 @@ The `Co-authored-by` lines must:
 - Appear at the very end of the commit message.
 - Include everyone who meaningfully contributed to the pull request or linked issues, through code, design, documentation, testing, review, or other substantive contributions.
 
-Do not omit the Props Bot attribution when cleaning up the squash merge commit description. These trailers allow WordPress.org to correctly recognize contributions made through GitHub. See the [WordPress Contributor Attribution
-("Props") guide][props-guide] for additional details.
+Do not omit the Props Bot attribution when cleaning up the squash merge commit description. These trailers allow WordPress.org to correctly recognize contributions made through GitHub. See the [WordPress Contributor Attribution ("Props") guide][props-guide] for additional details.
 
 [props-bot]: https://github.com/WordPress/props-bot-action
 [props-guide]: https://make.wordpress.org/core/handbook/best-practices/contributor-attribution-props/
 
 ## Questions
 
-If something is unclear, open a
-[GitHub issue](https://github.com/WordPress/metis/issues).
+If something is unclear, open a [GitHub issue](https://github.com/WordPress/metis/issues).

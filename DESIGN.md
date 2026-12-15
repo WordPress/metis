@@ -2,7 +2,7 @@
 
 How to design with Mētis: what each preset is for, how the theme uses it, and what the style variations, templates, parts, block styles and utility classes give you. [Writing patterns](#writing-patterns) covers what a new pattern needs. [AGENTS.md](AGENTS.md) covers working on the theme's files.
 
-On a live site the same model is available through the Abilities API, as `metis/get-design-guide`: read-only, needs `edit_theme_options`, and read from the site as it is, so it follows the active style variation and anything changed in Global Styles. Call it with no arguments for the basic sections, or pass `fields` for the larger lists — style variations, block styles, utility classes, patterns, templates and template parts.
+On a live site the same model is available through the Abilities API, as `metis/get-design-guide`: read-only, needs `edit_theme_options`, and read from the site as it is, so it follows the active style variation and anything changed in Global Styles. Call it with no arguments for the basic sections, which include `pagePatterns` — the patterns to build a page from, as a slug and a description each. Pass `fields` for the larger lists: style variations, block styles, utility classes, patterns, templates and template parts. Pass `patternContent` with pattern slugs to get their block markup, which is how an agent builds a page from the theme's own patterns rather than writing the blocks by hand.
 
 ## Mētis
 
@@ -44,27 +44,27 @@ Two slugs share a value with a neighbour on purpose, because the roles are what 
 -   **Links** carry `contrast` with an underline and go `accent-4` on hover. Navigation, Site Title and Post Title links do the reverse: no underline until hover. The `no-underline` utility class gives any other group the same behaviour.
 -   **Buttons** fill with `contrast`, with `base-2` text, a 1px `contrast` border and 20px corners. Hover and focus drop the fill to `contrast` at 85%; pressing turns it `accent-5`, and every Button grows on hover and squishes on press (`style.css`). Core's Outline variation keeps the Veil rise gradient behind a light grey border.
 -   **Form fields** — Search, the comment form and Jetpack forms — fill with the ink at 3.14%, written as `rgb(from var(--wp--preset--color--contrast) r g b / 3.14%)` so it follows the palette, with a 1px `accent-6` border, 5px corners (3px on a checkbox) and Open Runde text. The border turns `accent-4` on hover and focus.
--   **The accents are not link or button colors.** `accent-1`, `accent-2`, `accent-7` to `accent-10` exist for grounds, gradients and small marks. `accent-1` and `accent-9` are the only two the theme itself leans on, in the Gradient block style and its `metis-day-night` companion.
+-   **The accents are not link or button colors.** `accent-1`, `accent-2`, `accent-7` to `accent-10` exist for grounds, gradients and small marks. `accent-1` and `accent-9` are the only two the theme itself leans on, both in the Gradient block style.
 -   **Lines** are 1px. Separators use `currentColor` with `contrast` as the text color; the dotted rules in the Tabs rail use `currentColor`; everything faint uses `accent-6`.
 -   **Light or dark is not recorded.** Mētis sets no `settings.custom.controlScheme`. Four palettes are light — the default, Aeaea, Aeolia and Ithaca — and three are dark: Ismarus, Ogygia and Cimmeria. Read the variation's `base` to tell which.
 -   **Three literals in the theme.** The Button Outline variation's border is `#d8d8d8`, so it stays the same grey under every palette, and the `shadow-1` and `shadow-3` presets carry their own ink values. They are the only hard-coded colors in the design, and exceptions rather than a precedent — `shadow-2` shows the preferred form, built from `accent-5`.
 
 ### Dark Mode
 
-Dark Mode is a per-visitor switch, not a style variation the site owner picks. Add the class `metis-mode-toggle` to a Group — one holding an Icon works well — and `functions.php` gives it a button's role, focus and label. A click sets `data-metis-mode="dark"` on `<html>`, which swaps in the palette and gradients read from `styles/cimmeria.json`, and the choice follows the visitor across every page, including ones without the switch.
+Dark Mode is a per-visitor switch, not a style variation the site owner picks. Add the class `metis-mode-toggle` to a Group — one holding an Icon works well — and `functions.php` gives it a button's role, focus and label. A click sets `data-metis-mode="dark"` on `<html>`, which swaps in the fourteen colors read from `styles/cimmeria.json`, and the choice follows the visitor across every page, including ones without the switch. The gradients are not swapped and do not need to be: each is built from palette colors, so the swap carries them.
 
 The Header, minimal with menu button part and the Navigation Overlay already carry the switch. Because the swap redefines the same fourteen presets, anything styled with slugs follows it; anything styled with a literal color does not.
 
 ### Gradients
 
-Twelve presets, all vertical. Core's defaults are off.
+Twelve presets, all vertical. Core's defaults are off. The style variations define none of their own: every gradient is built from palette colors, so each variation gets its own rendering of the same twelve, and the names say which role fades rather than which hue.
 
 | Slugs | Name | What it is |
 | --- | --- | --- |
-| `gradient-1` … `gradient-6` | Gold, Coral, Green, Blue, Periwinkle, Pink fade | The matching accent fading into a transparent page background |
+| `gradient-1` … `gradient-6` | Accent fade 1 … 6 | The matching accent fading into a transparent page background |
 | `gradient-7`, `gradient-8` | Veil fade, Veil rise | `accent-5` fading down, or rising from nothing to `accent-5`. The most-used pair: a barely-there wash on cards and sections |
-| `gradient-9`, `gradient-10` | Glow fade, Shade rise | The page background at 60% fading down, or rising. For scrims over images |
-| `gradient-11`, `gradient-12` | White fade, White rise | `base-2` fading down from 40%, or rising to 60%. For scrims on light artwork |
+| `gradient-9`, `gradient-10` | Haze fade, Haze rise | The page background at 60% fading down, or rising. For scrims over images |
+| `gradient-11`, `gradient-12` | Surface fade, Surface rise | `base-2` fading down from 40%, or rising to 60%. For scrims on light artwork |
 
 ### Duotone
 
@@ -85,7 +85,7 @@ Aeaea, Aeolia and Ithaca define no duotone, so they inherit the default.
 
 ## Typography
 
-Eight self-hosted families, in `assets/fonts/`, one directory per family, each credited under `== Fonts ==` in `readme.txt`. Open Runde, Recursive Linear, Recursive Mono and Faculty Glyphic ship as static weights, one file per weight; the other four are variable fonts, in files named `-vf-`.
+Eight self-hosted families, in `assets/fonts/`, one directory per family, each credited under `== Fonts ==` in `readme.txt`. Open Runde ships as four static weights, one file per weight, and Faculty Glyphic as a single face; the other six are variable fonts, in files named `-vf-`, each with a true italic beside the upright rather than a slanted synthetic one.
 
 | Slug | Family | Role |
 | --- | --- | --- |
@@ -171,7 +171,7 @@ Mētis does its responsive work in block attributes, not in media queries. A blo
 "style":{"spacing":{"padding":{"top":"var:preset|spacing|80"}},"@tablet":{"spacing":{"padding":{"top":"var:preset|spacing|50"}}}}
 ```
 
-47 of the 86 patterns use them, for padding and block gap, font size, borders, minimum heights, and the flex sizes of a Row's children. The masthead frame is the clearest case: a 10px `base` border on the top, right and left, set to `0px` and `none` at both `@tablet` and `@mobile`, so the frame is a desktop detail and phones get an edge-to-edge hero.
+55 of the 117 patterns use them, for padding and block gap, font size, borders, minimum heights, and the flex sizes of a Row's children. The masthead frame is the clearest case: a 10px `base` border on the top, right and left, set to `0px` and `none` at both `@tablet` and `@mobile`, so the frame is a desktop detail and phones get an edge-to-edge hero.
 
 Reach for these before a [utility class](#utility-classes) or custom CSS. They are editable in the Editor, they travel with the block, and they are why the theme could retire two of its own utility classes. `theme.json` uses the same keys in `styles.blocks`, for the Tab List's padding and for two font sizes.
 
@@ -179,15 +179,20 @@ Mētis sets no `settings.breakpoints`, so the breakpoints are WordPress's defaul
 
 ## Corners and lines
 
-| Radius | Where |
-| --- | --- |
-| 20px | Buttons, and three corners of a comment bubble |
-| 10px | Quotes, Pullquotes, the Playlist, the Navigation Overlay's Close button, cards in patterns |
-| 5px | Featured Images, Avatars, form fields, images in patterns, the fourth corner of a comment bubble |
-| 3px | Checkboxes |
-| 9999px | The Categories block, whose terms become outlined pills |
+Six radius presets, set in `settings.border.radiusSizes` and referenced as `var:preset|border-radius|<slug>`:
 
-A comment bubble is 20px on three corners and 5px at the bottom left, so it points at its author. Lines are 1px throughout; the only dotted lines in the theme are the rules in the `tabs-split` rail.
+| Slug | Size | Where |
+| --- | --- | --- |
+| `x-small` | 2px | The images in the vertical Tabs pattern, its only use |
+| `small` | 5px | Featured Images, Avatars, form fields, images in patterns, the fourth corner of a comment bubble |
+| `medium` | 10px | Quotes, Pullquotes, the Playlist, the Navigation Overlay's Close button, cards in patterns |
+| `large` | 15px | The newsletter and pricing cards, the alternating features rows, the minimal header's pill |
+| `x-large` | 20px | Buttons, and three corners of a comment bubble |
+| `full` | 9999px | The Categories block, whose terms become outlined pills |
+
+A comment bubble is `x-large` on three corners and `small` at the bottom left, so it points at its author. Use the slugs rather than the pixel values: a radius typed as a literal will not follow a change to the scale. One literal is left, the checkbox's 3px, inside a `css` string in `theme.json`.
+
+Lines are 1px throughout; the only dotted lines in the theme are the rules in the `tabs-split` rail.
 
 ## Style variations
 
@@ -211,19 +216,22 @@ Beyond color and type, each variation also carries a few per-block adjustments, 
 
 ## Block styles
 
-`functions.php` registers five. The class is `is-style-` plus the name.
+`functions.php` registers eight. The class is `is-style-` plus the name.
 
 | Style | Class | Blocks | What it does |
 | --- | --- | --- | --- |
 | Eyebrow | `is-style-eyebrow` | Paragraph, Heading, Navigation Overlay Close | The small uppercase Open Runde line that opens a section. See [The meta voice](#the-meta-voice) |
 | Glossy | `is-style-glossy` | Button | A see-through sheen and a soft inner rim over whatever color and corners the button already has. On hover the sheen settles and the fill turns `contrast`. CSS in `style.css` |
 | Gradient | `is-style-gradient-flow` | Group | Fades from `accent-1` at the top into the page background, and the fade slowly breathes. `accent-9` instead when the visitor's device is in dark mode. CSS in `style.css` |
+| Motion blur | `is-style-motion-blur` | Cover | Blurs the background image sideways, like movement, while the text stays sharp. An inline SVG filter in `theme.json` |
 | Hanging | `is-style-hanging` | Quote | The `❝` moves out beside the text at 4X-Large and the bubble disappears, testimonial-style; the cite goes uppercase. CSS in `theme.json` |
 | Blank | `is-style-blank` | Quote | Keeps the bubble, drops the `❝`. CSS in `theme.json` |
+| Overlap | `is-style-overlap` | Accordion | Closed items sit 40px over the one above, 15px on tablet and phone, and part as one opens. CSS in `theme.json` |
+| Plain | `is-style-plain` | Post Author Name | Drops the small `¬` the theme puts before an author's name. CSS in `theme.json` |
 
 Two of them need a little care:
 
--   **Gradient:** leave the Group's own Background empty. A picked color sits below the fade and leaves a hard edge on tall sections, and a picked gradient or image replaces the fade outright. For a flat band that matches the fade's top color — including its dark-mode swap — use the `metis-day-night` class instead.
+-   **Gradient:** leave the Group's own Background empty. A picked color sits below the fade and leaves a hard edge on tall sections, and a picked gradient or image replaces the fade outright. For a flat band that matches the fade's top color, skip this style and give a plain Group a background of `accent-1`, which the Dark Mode switch swaps along with the rest of the palette.
 -   **Glossy:** the sheen follows the button's corners through `border-radius: inherit` and deliberately avoids `overflow: hidden`, which would knock the button off its row's baseline.
 
 Mētis also restyles core's own variations in `theme.json`: Button Outline (light grey border over the Veil rise gradient, filling `base-2` on hover) and Quote Plain (no ground, padding, corners or shadow).
@@ -265,26 +273,30 @@ Mētis's template patterns carry no `Template Types:` header — the delegate fi
 | `header-filled` | header | `metis/header-filled` | Business, Magazine, Portfolio, Single with Sidebar. An inline menu on a dark bar, falling back to core's own responsive overlay |
 | `header-minimal` | header | `metis/header-minimal` | News, Writer, Personal. An inline menu in a rounded pill, and the Dark Mode switch |
 | `navigation-overlay` | navigation-overlay | `metis/navigation-overlay` | The `header` part, whose Navigation sets `"overlayMenu":"always"` and `"overlay":"navigation-overlay"`. Carries the Dark Mode switch |
-| `comments` | uncategorized | `metis/comments` | The three single templates |
+| `comments` | uncategorized | `metis/comments` | Single, and Single with Sidebar through its content pattern |
 | `footer` | footer | `metis/footer` | Everything but Magazine, News, Portfolio and Writer. A Fit Text watermark on a gradient |
 | `footer-contact` | footer | `metis/footer-contact` | Portfolio |
 | `footer-links` | footer | `metis/footer-links` | News, Magazine |
-| `footer-newsletter` | footer | `metis/footer-newsletter` | None; an alternative with a newsletter and columns |
 | `footer-tagline` | footer | `metis/footer-tagline` | Writer |
 
 The `header` and `header-filled` parts include a search field and `header-minimal` does not. Neither the `search` nor the `404` template carries a Search block of its own, so a site that standardises on `header-minimal` should add one to both.
 
 ### Patterns
 
-`patterns/` holds every template and part's markup plus the insertable library — 86 files in one flat directory, named by section and role: `posts-media.php`, `about-ledger.php`, `work-covers.php`, `header-filled.php`. The names follow the default themes, so the file name says what the pattern is rather than where it sits in a list.
+`patterns/` holds every template and part's markup plus the insertable library — 117 files in one flat directory, named by section and role: `posts-media.php`, `about-ledger.php`, `work-covers.php`, `header-filled.php`. The names follow the default themes, so the file name says what the pattern is rather than where it sits in a list.
 
-Insertable patterns use core's pattern categories as they are, with two exceptions `functions.php` registers: `metis_page` (Pages) for the six full page layouts, and `metis_clients` (Clients) for the logo row. Core's generic Query Loop patterns are unregistered, so the inserter shows one Posts group rather than three.
+Insertable patterns use core's pattern categories as they are, with three exceptions `functions.php` registers: `metis_page` (Pages) for the six full page layouts, `metis_posts` (Post layouts) for the theme's own post listings, and `metis_clients` (Clients) for the logo row. Core's generic Query Loop patterns are unregistered, so the inserter shows one Posts group rather than three.
 
-Three groups of patterns are not insertable on their own:
+38 of the 117 carry `Inserter: no`, in two groups:
 
--   **Template and part patterns** carry `Inserter: no` and fill a template or a part.
--   **Section patterns nested inside a template** also carry `Inserter: no`: `business-newsletter` and `news-newsletter` sit in their starter sites, and `sharing-buttons` sits in all three single templates.
--   **The six `page-*.php` patterns** are *generated* from the matching starter-site template pattern by `tools/build-page-patterns.py`: the same page with the header group and footer part removed. Edit the template pattern and regenerate; never edit a page pattern by hand. `npm run verify:page-patterns` fails if the two drift.
+-   **Template patterns**, named after the template they fill: `index`, `archive`, `search`, `404`, `front-page`, `page`, `page-no-title`, the three singles, and the six starter sites — sixteen in all.
+-   **Shared sections**, named `hidden-*`: seventeen of them, each nested in more than one place. `hidden-business-content` is the body of both the Business template and the Business page pattern, which is how the two stay identical without being generated.
+
+A handful of older hidden sections keep their own names: `business-newsletter`, `news-newsletter`, `sharing-buttons`, `footer-newsletter-card` and `comments`.
+
+The header, footer and Navigation Overlay patterns *are* insertable, but each carries a `Block Types` header scoping it to its template part — `core/template-part/header`, `/footer` or `/navigation-overlay` — so it is offered when editing that part rather than when building a page.
+
+The six `page-*.php` patterns are the starter sites as a single insertable pattern. Each is a thin wrapper: a masthead section and the same `hidden-*` content pattern the matching template uses, so a change to the section reaches both. Build a page from the section patterns unless one of the six fits whole: `page-business` resolves to about 590 lines of markup across thirteen patterns, which is a great deal to edit down if only part of it was wanted.
 
 **Jetpack is optional.** The nine patterns built around Jetpack's form block — `cta-newsletter`, `cta-newsletter-card` and the seven `form-*` patterns — are unregistered when that block isn't available, so they never appear broken in the inserter. The template sections that use one check for the block first and print nothing without it, so the templates stay complete either way.
 
@@ -292,14 +304,12 @@ Three groups of patterns are not insertable on their own:
 
 Most of what `style.css` adds beyond `theme.json` is a set of opt-in classes for layouts the Editor cannot make on its own. Select a block, open **Advanced → Additional CSS class(es)**, and type the name; separate several with spaces. Doubled selectors (`.fill-cover.fill-cover`) let a class win over the block's own layout settings.
 
-Prefer the Editor's own settings where they reach, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles). Two older classes have already been retired that way, so if you remember `grow` or `fill-width`, use the block's flex and width controls instead.
+Prefer the Editor's own settings where they reach, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles). Seven classes have already been retired that way: `grow` and `fill-width` became the block's flex and width controls, `equal-widths` the Grid layout, `equal-widths-phone` a phone-only Button width, `indent-first-line` the Heading's line indent, `no-symbol` the Plain block style on Post Author Name, and `no-stroke` the block's own border settings. `metis-day-night` went with them, unused. If you remember any of them, reach for the block's own settings.
 
 ### Layout helpers
 
 | Class | On | What it does |
 | --- | --- | --- |
-| `equal-widths` | A Row | Every child gets the same width, whatever its content |
-| `equal-widths-phone` | A Row | The same, only at 480px and narrower |
 | `fill-cover` | A Cover | Its content fills the full height, so an inner Stack can space items top to bottom |
 | `pull-sides` | A Group | Pulls the block sideways under its neighbours by spacing `60` on each side. Give the neighbours `on-top` |
 | `on-top` | Any block | Keeps it above anything that overlaps it (`z-index: 100`) |
@@ -321,17 +331,13 @@ These three go on the **Post Template**, and all of them count only visible item
 | Class | What it does |
 | --- | --- |
 | `balance-text` | Evens out the line lengths of a heading |
-| `indent-first-line` | Indents the first line by a third of the width |
 | `no-underline` | Links inside show no underline until hover or focus. The most-used class in the theme, on every meta row |
-| `no-symbol` | Removes the small `¬` before a Post Author Name |
-| `no-stroke` | Removes the rule and inset beside a Post Date |
 
 ### Image helpers
 
 | Class | What it does |
 | --- | --- |
 | `dim-images` | Images inside show at half strength and brighten on hover or focus |
-| `metis-motion-blur` | On a Cover, blurs its image sideways, like movement, while the text stays sharp. Front end only; the SVG filter is printed by `functions.php` |
 
 ### Header and navigation
 
@@ -347,7 +353,6 @@ These three go on the **Post Template**, and all of them count only visible item
 | --- | --- |
 | `hero-rotate` | On a Row of two to five Covers, they take turns opening — one wide while the others wait as slivers — four seconds each, and the Row keeps a 2:1 shape. Pure CSS; it retimes itself for the number of Covers |
 | `tabs-split` | On a Tabs block, puts the tab list in a left column and the panels on the right, like a Columns block. Each tab becomes a large heading with a `+` that turns into `−` when open. Returns to tabs-above-panels at 782px and narrower |
-| `metis-day-night` | A flat background matching the Gradient style's top color, `accent-1`, or `accent-9` in device dark mode. Clear the block's own Background color |
 
 Three of these need a particular setup:
 
