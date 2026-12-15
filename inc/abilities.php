@@ -110,16 +110,6 @@ if ( ! function_exists( 'metis_get_utility_classes' ) ) :
 	function metis_get_utility_classes() {
 		return array(
 			array(
-				'name'        => 'equal-widths',
-				'appliesTo'   => __( 'A Row block', 'metis' ),
-				'description' => __( 'Every child gets the same width, whatever its content.', 'metis' ),
-			),
-			array(
-				'name'        => 'equal-widths-phone',
-				'appliesTo'   => __( 'A Row block', 'metis' ),
-				'description' => __( 'The same equal widths, only at 480px and narrower.', 'metis' ),
-			),
-			array(
 				'name'        => 'fill-cover',
 				'appliesTo'   => __( 'A Cover block', 'metis' ),
 				'description' => __( 'Its content fills the full height, so an inner Stack can space items from top to bottom.', 'metis' ),
@@ -165,34 +155,14 @@ if ( ! function_exists( 'metis_get_utility_classes' ) ) :
 				'description' => __( 'Evens out the line lengths of a short heading.', 'metis' ),
 			),
 			array(
-				'name'        => 'indent-first-line',
-				'appliesTo'   => __( 'A Paragraph block', 'metis' ),
-				'description' => __( 'Indents the first line by a third of the width.', 'metis' ),
-			),
-			array(
 				'name'        => 'no-underline',
 				'appliesTo'   => __( 'Any block holding links', 'metis' ),
 				'description' => __( 'Links inside show no underline until hover or focus. The theme uses it on every meta row.', 'metis' ),
 			),
 			array(
-				'name'        => 'no-symbol',
-				'appliesTo'   => __( 'A Post Author Name block', 'metis' ),
-				'description' => __( 'Removes the small mark the theme prints before the author name.', 'metis' ),
-			),
-			array(
-				'name'        => 'no-stroke',
-				'appliesTo'   => __( 'A Post Date block', 'metis' ),
-				'description' => __( 'Removes the rule and inset the theme prints beside the date.', 'metis' ),
-			),
-			array(
 				'name'        => 'dim-images',
 				'appliesTo'   => __( 'Any block holding images', 'metis' ),
 				'description' => __( 'Images inside show at half strength and brighten on hover or focus.', 'metis' ),
-			),
-			array(
-				'name'        => 'metis-motion-blur',
-				'appliesTo'   => __( 'A Cover block', 'metis' ),
-				'description' => __( 'Blurs the Cover\'s image sideways, like movement, while its text stays sharp. Front end only, since the SVG filter it needs is printed with the page.', 'metis' ),
 			),
 			array(
 				'name'        => 'menu-and-icon',
@@ -218,11 +188,6 @@ if ( ! function_exists( 'metis_get_utility_classes' ) ) :
 				'name'        => 'tabs-split',
 				'appliesTo'   => __( 'A Tabs block', 'metis' ),
 				'description' => __( 'Puts the tab list in a left column and the panels on the right, like a Columns block, with each tab a large heading carrying a plus that turns into a minus when open. Returns to tabs above panels at 782px and narrower, and it reads the Tab List block\'s own typography, so keep those headings short.', 'metis' ),
-			),
-			array(
-				'name'        => 'metis-day-night',
-				'appliesTo'   => __( 'Any block', 'metis' ),
-				'description' => __( 'A flat background matching the Gradient block style\'s top color, including its swap when the visitor\'s device is in dark mode. Clear the block\'s own background color first.', 'metis' ),
 			),
 		);
 	}
@@ -1136,15 +1101,21 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 		}
 
 		if ( isset( $sections['pagePatterns'] ) ) {
-			/*
-			 * Everything that fills a template, a part or a section nested in one
-			 * is hidden from the inserter, which is the only thing to leave out:
-			 * the headers, footers and the Navigation Overlay among them.
-			 */
 			$guide['pagePatterns'] = array();
 			foreach ( $theme_pattern_slugs as $slug ) {
 				$pattern = $registry->get_registered( $slug );
+				// The sections that fill a template or are nested in one are hidden from the inserter.
 				if ( null === $pattern || ( isset( $pattern['inserter'] ) && ! $pattern['inserter'] ) ) {
+					continue;
+				}
+
+				/*
+				 * The header, footer and Navigation Overlay patterns are in the
+				 * inserter, but a block type scopes each to its template part, and
+				 * a part is not a page. They are listed in patterns instead.
+				 */
+				$block_types = $pattern['blockTypes'] ?? null;
+				if ( is_array( $block_types ) && preg_grep( '#^core/template-part/#', $block_types ) ) {
 					continue;
 				}
 				$guide['pagePatterns'][] = array(
