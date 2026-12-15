@@ -8,7 +8,6 @@
  * @since Metis 1.0
  */
 
-// Loads the theme stylesheet in the Editor too, then the few overrides only the Editor needs.
 if ( ! function_exists( 'metis_editor_style' ) ) :
 	/**
 	 * Load the theme stylesheet and editor-style.css in the Editor.
@@ -42,21 +41,6 @@ if ( ! function_exists( 'metis_styles' ) ) :
 endif;
 add_action( 'wp_enqueue_scripts', 'metis_styles' );
 
-/*
- * Block styles, picked in the Editor from a block's Styles panel.
- *
- * - Button, Glossy: a see-through sheen over the colours you choose (CSS in style.css).
- * - Cover, Motion blur: blurs the background image sideways, like movement;
- *   the content stays sharp (CSS in theme.json).
- * - Group, Gradient: a breathing fade into the page background (CSS in style.css).
- * - Accordion, Overlap: each item covers the bottom of the closed one above it (CSS in theme.json).
- * - Quote, Hanging: the ❝ sits beside the text, testimonial-style (CSS in theme.json).
- * - Quote, Blank: keeps the bubble without the mark (CSS in theme.json).
- * - Author Name, Plain: drops the ¬ before the name (CSS in theme.json).
- * - Paragraph, Heading and the overlay's Close button, Eyebrow: the small
- *   uppercase line that opens sections. Built from style_data, so the Editor
- *   renders it natively and every property stays editable per block.
- */
 if ( ! function_exists( 'metis_block_styles' ) ) :
 	/**
 	 * Register the theme's block styles.
@@ -133,12 +117,6 @@ if ( ! function_exists( 'metis_block_styles' ) ) :
 endif;
 add_action( 'init', 'metis_block_styles' );
 
-/*
- * Register the theme's own pattern categories: full page layouts, client logos
- * and post layouts. Post layouts get their own name because core already has
- * two categories labelled "Posts". Every other pattern uses one of core's
- * categories as it is.
- */
 if ( ! function_exists( 'metis_pattern_categories' ) ) :
 	/**
 	 * Register the theme's own pattern categories.
@@ -158,6 +136,7 @@ if ( ! function_exists( 'metis_pattern_categories' ) ) :
 				'description' => __( 'Logos of the clients and partners you work with.', 'metis' ),
 			)
 		);
+		// Core already has two categories labelled "Posts".
 		register_block_pattern_category(
 			'metis_posts',
 			array(
@@ -169,11 +148,6 @@ if ( ! function_exists( 'metis_pattern_categories' ) ) :
 endif;
 add_action( 'init', 'metis_pattern_categories' );
 
-/*
- * Jetpack is optional. The template sections that use one of its blocks are
- * patterns that check for the block first and print nothing without it, so the
- * templates stay complete on sites without Jetpack.
- */
 if ( ! function_exists( 'metis_has_block' ) ) :
 	/**
 	 * Whether a block type is registered, such as a Jetpack block.
@@ -186,11 +160,6 @@ if ( ! function_exists( 'metis_has_block' ) ) :
 	}
 endif;
 
-/*
- * The Form patterns and the newsletter calls to action are built around
- * Jetpack's form block, so they only show in the inserter when it's there.
- * Priority 20 runs after Jetpack registers the block, on `init` 9.
- */
 if ( ! function_exists( 'metis_unregister_jetpack_form_patterns' ) ) :
 	/**
 	 * Unregister the patterns that need Jetpack's form block when it isn't available.
@@ -218,18 +187,12 @@ if ( ! function_exists( 'metis_unregister_jetpack_form_patterns' ) ) :
 		}
 	}
 endif;
+// Jetpack registers its blocks on `init` at priority 9.
 add_action( 'init', 'metis_unregister_jetpack_form_patterns', 20 );
 
 if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 	/**
-	 * Dark Mode switch: a per-visitor switch to the colours of the Cimmeria style.
-	 *
-	 * Add the class metis-mode-toggle to a Group, such as one holding an Icon, to
-	 * make it the switch; this filter gives it the role, focus and label of a
-	 * button. A click sets a flag on <html> that swaps the palette for that
-	 * visitor only and stays on across every page until the next click, including
-	 * pages without the switch. Turning it off brings back the site's own style.
-	 * Colours are read from styles/cimmeria.json.
+	 * Make a Group with the metis-mode-toggle class work as the Dark Mode button.
 	 *
 	 * @param string $block_content The block content.
 	 * @param array  $block         The block.
@@ -278,7 +241,7 @@ if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 		foreach ( $colors['palette'] ?? array() as $color ) {
 			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
 		}
-		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The <style> tag must not be escaped; every value inside $css is escaped with esc_attr() above and the whole string is passed through wp_strip_all_tags().
+		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $css is escaped above.
 		wp_print_inline_script_tag(
 			"(function(){var k='metis-mode',h=document.documentElement,s='.metis-mode-toggle';" .
 			"function sync(){document.querySelectorAll(s).forEach(function(b){b.setAttribute('aria-pressed',h.dataset.metisMode?'true':'false')})}" .
@@ -295,8 +258,7 @@ add_action( 'wp_head', 'metis_mode_toggle_head' );
 
 if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
 	/**
-	 * Keeps the dark logos and icons (the Artwork duotone) visible in Dark Mode:
-	 * a filter that paints them in Cimmeria's Artwork colour and keeps their alpha.
+	 * Print the SVG filter that keeps Artwork duotone logos and icons visible in Dark Mode.
 	 */
 	function metis_mode_toggle_svg() {
 		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
