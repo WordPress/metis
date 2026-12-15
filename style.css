@@ -31,9 +31,12 @@ h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
 }
 
 /* Hover and focus underlines from theme.json and core reset the thickness.
-   :where() lets a plain selector win, even in Additional CSS. */
+   :where() lets a plain selector win, even in Additional CSS.
+   A block's own link settings are stronger, so those two selectors match them. */
 :where(a, button, a *, button *),
 :root :where(a:hover, a:focus-visible),
+:root [class*="wp-elements-"] a,
+:root [class*="wp-elements-"] a:hover,
 .wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.1em;
@@ -200,15 +203,6 @@ footer.wp-block-template-part {
 
 .balance-text.balance-text {
 	text-wrap: balance;
-}
-
-.no-underline a {
-	text-decoration-line: none;
-}
-
-.no-underline a:hover,
-.no-underline a:focus-visible {
-	text-decoration-line: underline;
 }
 
 .dim-images.dim-images .wp-block-image img {

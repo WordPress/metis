@@ -29,7 +29,7 @@
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Meta: Date, Author and Category', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"elements":{"link":{"color":{"text":"var:preset|color|base-3"},":hover":{"color":{"text":"var:preset|color|base"}}}}},"textColor":"base-3","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group has-base-3-color has-text-color has-link-color"><!-- wp:post-date {"format":"M j Y","isLink":true,"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
 
-<!-- wp:post-terms {"term":"category","separator":" ⊹ ","prefix":"⊹ ","className":"no-underline"} /--></div>
+<!-- wp:post-terms {"term":"category","separator":" ⊹ ","prefix":"⊹ "} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
