@@ -37,7 +37,7 @@ const PATTERN_HEADERS = [
  * Pattern categories the theme registers itself — see
  * metis_pattern_categories() in functions.php.
  */
-const THEME_PATTERN_CATEGORIES = [ 'metis_clients', 'metis_page' ];
+const THEME_PATTERN_CATEGORIES = [ 'metis_clients', 'metis_page', 'metis_posts' ];
 
 /**
  * Pattern categories that core registers, from
