@@ -259,6 +259,25 @@
 				}
 			]
 		},
+		"custom": {
+			"mode": {
+				"base": "#000000",
+				"contrast": "#FFFFFF",
+				"accent-3": "#FFFFFF",
+				"accent-4": "#ffffffb3",
+				"accent-5": "#FFFFFF0D",
+				"accent-6": "#FFFFFF0D",
+				"base-3": "#000000BF",
+				"base-2": "#141414",
+				"accent-1": "#333333bf",
+				"accent-2": "#404040",
+				"accent-7": "#2B2B2B",
+				"accent-8": "#4d4d4d80",
+				"accent-9": "#59595980",
+				"accent-10": "#262626",
+				"artwork": "brightness(0) invert(1)"
+			}
+		},
 		"shadow": {
 			"presets": [
 				{
