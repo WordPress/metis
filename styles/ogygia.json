@@ -56,13 +56,13 @@
 					"slug": "accent-2"
 				},
 				{
-					"color": "#233552",
-					"name": "Navy 2",
+					"color": "#6fb7ff",
+					"name": "Sky",
 					"slug": "accent-7"
 				},
 				{
-					"color": "#233552",
-					"name": "Navy 3",
+					"color": "#e6d08a",
+					"name": "Sand",
 					"slug": "accent-8"
 				},
 				{
@@ -71,8 +71,8 @@
 					"slug": "accent-9"
 				},
 				{
-					"color": "#233552",
-					"name": "Navy 4",
+					"color": "#7fe3b0",
+					"name": "Mint",
 					"slug": "accent-10"
 				}
 			],

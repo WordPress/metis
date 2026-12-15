@@ -56,13 +56,13 @@
 					"slug": "accent-2"
 				},
 				{
-					"color": "#4a0c6a",
-					"name": "Plum 2",
+					"color": "#d98cf0",
+					"name": "Orchid",
 					"slug": "accent-7"
 				},
 				{
-					"color": "#4a0c6a",
-					"name": "Plum 3",
+					"color": "#ffb08a",
+					"name": "Peach",
 					"slug": "accent-8"
 				},
 				{
@@ -71,8 +71,8 @@
 					"slug": "accent-9"
 				},
 				{
-					"color": "#4a0c6a",
-					"name": "Plum 4",
+					"color": "#ffd166",
+					"name": "Gold",
 					"slug": "accent-10"
 				}
 			],
