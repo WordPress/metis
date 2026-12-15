@@ -26,19 +26,26 @@ if ( ! function_exists( 'metis_register_abilities' ) ) :
 			'metis/get-design-guide',
 			array(
 				'label'                 => __( 'Get Design Guide', 'metis' ),
-				'description'           => __( 'Returns the design guide of the Mētis theme, read from the site as it is now. By default returns the basic design sections: the active theme, whether the palette is light or dark, the color palette and what each color is for, gradients, duotone, shadows, typography, spacing, layout widths, the Dark Mode switch, and guidelines. Pass fields to request specific sections, including larger lists such as style variations, block styles, utility classes, patterns, templates, template parts, and template part areas. Read it before building pages, templates or styles, and read the utilityClasses and blockStyles sections before writing any CSS.', 'metis' ),
+				'description'           => __( 'Returns the design guide of the Mētis theme, read from the site as it is now. By default returns the basic design sections: the active theme, whether the palette is light or dark, the color palette and what each color is for, gradients, duotone, shadows, typography, spacing, layout widths, the Dark Mode switch, the patterns to build pages from, and guidelines. Pass patternContent with pattern slugs to get the block markup of those patterns. Pass fields to request specific sections, including larger lists such as style variations, block styles, utility classes, patterns, templates, template parts, and template part areas. Read it before building pages, templates or styles, and read the utilityClasses and blockStyles sections before writing any CSS.', 'metis' ),
 				'category'              => 'site',
 				'input_schema'          => array(
 					'type'                 => 'object',
 					'properties'           => array(
-						'fields' => array(
+						'fields'         => array(
 							'type'        => 'array',
 							'title'       => __( 'Fields', 'metis' ),
-							'description' => __( 'Optional. Sections to return. When omitted or empty, returns the basic design sections (theme, colorScheme, colors, gradients, duotone, shadows, typography, spacing, layout, darkMode, guidelines). When set, returns only the listed sections. Every section name in the enum is valid, including larger lists such as utility classes, patterns, templates, template parts, template part areas, block styles, and style variations.', 'metis' ),
+							'description' => __( 'Optional. Sections to return. When omitted or empty, returns the basic design sections (theme, colorScheme, colors, gradients, duotone, shadows, typography, spacing, layout, darkMode, pagePatterns, guidelines). When set, returns only the listed sections. Every section name in the enum is valid, including larger lists such as utility classes, patterns, templates, template parts, template part areas, block styles, and style variations.', 'metis' ),
 							'items'       => array(
 								'type' => 'string',
-								'enum' => array_keys( $output_schema['properties'] ),
+								// The patternContent section is requested through its own input.
+								'enum' => array_values( array_diff( array_keys( $output_schema['properties'] ), array( 'patternContent' ) ) ),
 							),
+						),
+						'patternContent' => array(
+							'type'        => 'array',
+							'title'       => __( 'Pattern Content', 'metis' ),
+							'description' => __( 'Optional. Slugs of theme patterns, such as the ones in pagePatterns, whose block markup to return. Pass it alone, without fields, to get only the patternContent section. The markup needs no section from fields, and each section listed there is added to the answer.', 'metis' ),
+							'items'       => array( 'type' => 'string' ),
 						),
 					),
 					'additionalProperties' => false,
@@ -227,7 +234,8 @@ if ( ! function_exists( 'metis_get_design_guide_default_fields' ) ) :
 	 *
 	 * Larger lists (style variations, block styles, utility classes, patterns,
 	 * templates, template parts, and template part areas) are left out of the
-	 * default response and must be requested through fields.
+	 * default response and must be requested through fields. The markup of a
+	 * pattern is requested through the patternContent input instead.
 	 *
 	 * @return array The section names.
 	 */
@@ -243,6 +251,7 @@ if ( ! function_exists( 'metis_get_design_guide_default_fields' ) ) :
 			'spacing',
 			'layout',
 			'darkMode',
+			'pagePatterns',
 			'guidelines',
 		);
 	}
@@ -600,7 +609,7 @@ if ( ! function_exists( 'metis_get_design_guide_schema' ) ) :
 				),
 				'patterns'          => $object_list(
 					__( 'Patterns', 'metis' ),
-					__( 'The patterns registered by the active theme, without their markup, which is at /wp/v2/block-patterns/patterns. Includes both insertable patterns and hidden ones that fill templates, template parts and nested sections. Optional fields (blockTypes, templateTypes, postTypes) are omitted when empty.', 'metis' ),
+					__( 'The patterns registered by the active theme, without their markup. Pass slugs in patternContent to get it, or read /wp/v2/block-patterns/patterns. Includes both insertable patterns and hidden ones that fill templates, template parts and nested sections. Optional fields (blockTypes, templateTypes, postTypes) are omitted when empty.', 'metis' ),
 					array(
 						'slug'          => array(
 							'type'        => 'string',
@@ -652,6 +661,40 @@ if ( ! function_exists( 'metis_get_design_guide_schema' ) ) :
 						),
 					),
 					array( 'slug', 'title', 'description', 'categories', 'hidden' )
+				),
+				'pagePatterns'      => $object_list(
+					__( 'Page Patterns', 'metis' ),
+					__( 'The theme patterns to build pages from: sections, post listings, and the six whole-page layouts named page-*, which are the starter sites as a single pattern. Build a page from section patterns unless one of the six fits the whole page, since a whole page is a great deal of markup. Pass their slugs in patternContent to get their block markup. The patterns for headers, footers, navigation overlays and the sections nested in templates are in patterns.', 'metis' ),
+					array(
+						'slug'        => array(
+							'type'        => 'string',
+							'title'       => __( 'Slug', 'metis' ),
+							'description' => __( 'The pattern slug.', 'metis' ),
+						),
+						'description' => array(
+							'type'        => 'string',
+							'title'       => __( 'Description', 'metis' ),
+							'description' => __( 'What the pattern is and what is in it.', 'metis' ),
+						),
+					),
+					array( 'slug', 'description' )
+				),
+				'patternContent'    => $object_list(
+					__( 'Pattern Content', 'metis' ),
+					__( 'The block markup of the patterns named in the patternContent input, with the theme\'s sample text, links and images. Present only when that input is set. Slugs that are not patterns of the theme are left out.', 'metis' ),
+					array(
+						'slug'    => array(
+							'type'        => 'string',
+							'title'       => __( 'Slug', 'metis' ),
+							'description' => __( 'The pattern slug.', 'metis' ),
+						),
+						'content' => array(
+							'type'        => 'string',
+							'title'       => __( 'Content', 'metis' ),
+							'description' => __( 'The block markup of the pattern.', 'metis' ),
+						),
+					),
+					array( 'slug', 'content' )
 				),
 				'templates'         => $object_list(
 					__( 'Templates', 'metis' ),
@@ -810,6 +853,29 @@ if ( ! function_exists( 'metis_get_design_guide_font_slug' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'metis_get_design_guide_theme_pattern_slugs' ) ) :
+	/**
+	 * The slugs of the patterns in the active theme and its parent.
+	 *
+	 * The guide looks the theme's patterns up by slug, since the registry drops
+	 * a pattern's filePath once its content is loaded.
+	 *
+	 * @return array The pattern slugs.
+	 */
+	function metis_get_design_guide_theme_pattern_slugs() {
+		$theme = wp_get_theme();
+		$slugs = array();
+		foreach ( array_filter( array( $theme, $theme->parent() ) ) as $pattern_theme ) {
+			foreach ( $pattern_theme->get_block_patterns() as $file_pattern ) {
+				if ( isset( $file_pattern['slug'] ) && is_string( $file_pattern['slug'] ) ) {
+					$slugs[] = $file_pattern['slug'];
+				}
+			}
+		}
+		return array_values( array_unique( $slugs ) );
+	}
+endif;
+
 if ( ! function_exists( 'metis_get_design_guide_pattern_slug' ) ) :
 	/**
 	 * The pattern a template or template part delegates to.
@@ -904,15 +970,25 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 	 * @param array $input {
 	 *     The ability input.
 	 *
-	 *     @type array $fields Optional. The sections to return. When omitted or empty,
-	 *                         returns the sections from metis_get_design_guide_default_fields().
+	 *     @type array $fields         Optional. The sections to return. When omitted or
+	 *                                 empty, returns the sections from
+	 *                                 metis_get_design_guide_default_fields().
+	 *     @type array $patternContent Optional. Slugs of theme patterns whose block markup
+	 *                                 to return. Without fields, only that markup is returned.
 	 * }
 	 * @return array The design guide, keyed by section.
 	 */
 	function metis_get_design_guide( $input = array() ) {
-		$all_sections = array_keys( metis_get_design_guide_schema()['properties'] );
+		$all_sections    = array_keys( metis_get_design_guide_schema()['properties'] );
+		$pattern_content = array();
+		if ( isset( $input['patternContent'] ) && is_array( $input['patternContent'] ) ) {
+			$pattern_content = array_unique( array_filter( $input['patternContent'], 'is_string' ) );
+		}
 		if ( ! empty( $input['fields'] ) ) {
 			$sections = array_values( array_intersect( $all_sections, $input['fields'] ) );
+		} elseif ( ! empty( $pattern_content ) ) {
+			// An agent that asks for markup has read the guide, so it isn't sent again.
+			$sections = array();
 		} else {
 			$sections = metis_get_design_guide_default_fields();
 		}
@@ -1053,21 +1129,48 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 			$guide['utilityClasses'] = metis_get_utility_classes();
 		}
 
-		if ( isset( $sections['patterns'] ) ) {
-			// Look up the theme's patterns by slug, since the registry drops a pattern's filePath once its content is loaded.
-			$theme               = wp_get_theme();
-			$theme_pattern_slugs = array();
-			foreach ( array_filter( array( $theme, $theme->parent() ) ) as $pattern_theme ) {
-				foreach ( $pattern_theme->get_block_patterns() as $file_pattern ) {
-					if ( isset( $file_pattern['slug'] ) && is_string( $file_pattern['slug'] ) ) {
-						$theme_pattern_slugs[] = $file_pattern['slug'];
-					}
-				}
-			}
+		$registry            = WP_Block_Patterns_Registry::get_instance();
+		$theme_pattern_slugs = array();
+		if ( isset( $sections['patterns'] ) || isset( $sections['pagePatterns'] ) || ! empty( $pattern_content ) ) {
+			$theme_pattern_slugs = metis_get_design_guide_theme_pattern_slugs();
+		}
 
-			$registry          = WP_Block_Patterns_Registry::get_instance();
+		if ( isset( $sections['pagePatterns'] ) ) {
+			/*
+			 * Everything that fills a template, a part or a section nested in one
+			 * is hidden from the inserter, which is the only thing to leave out:
+			 * the headers, footers and the Navigation Overlay among them.
+			 */
+			$guide['pagePatterns'] = array();
+			foreach ( $theme_pattern_slugs as $slug ) {
+				$pattern = $registry->get_registered( $slug );
+				if ( null === $pattern || ( isset( $pattern['inserter'] ) && ! $pattern['inserter'] ) ) {
+					continue;
+				}
+				$guide['pagePatterns'][] = array(
+					'slug'        => $pattern['name'],
+					'description' => $pattern['description'] ?? '',
+				);
+			}
+		}
+
+		if ( ! empty( $pattern_content ) ) {
+			$guide['patternContent'] = array();
+			foreach ( array_intersect( $pattern_content, $theme_pattern_slugs ) as $slug ) {
+				$pattern = $registry->get_registered( $slug );
+				if ( null === $pattern ) {
+					continue;
+				}
+				$guide['patternContent'][] = array(
+					'slug'    => $pattern['name'],
+					'content' => is_string( $pattern['content'] ) ? trim( $pattern['content'] ) : '',
+				);
+			}
+		}
+
+		if ( isset( $sections['patterns'] ) ) {
 			$guide['patterns'] = array();
-			foreach ( array_unique( $theme_pattern_slugs ) as $slug ) {
+			foreach ( $theme_pattern_slugs as $slug ) {
 				$pattern = $registry->get_registered( $slug );
 				if ( null === $pattern ) {
 					continue;
@@ -1128,6 +1231,7 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 
 		if ( isset( $sections['guidelines'] ) ) {
 			$guide['guidelines'] = array(
+				__( 'Build pages from the patterns in pagePatterns before writing blocks by hand. Choose the pattern that fits each section, pass its slug in patternContent to get its block markup, and save that markup with the sample text, links and images replaced by the site\'s own. Keep its blocks, attributes and class names as they are, since they carry the design. Repeat or remove repeated items, such as a card or a row, to fit the content. Write a section by hand only when no pattern fits.', 'metis' ),
 				__( 'Style with the presets in this guide, by slug, rather than with literal values. Every style variation redefines all fourteen colors and the whole font size scale, and the Dark Mode switch redefines the colors again for the visitor, so a literal value keeps the look of one palette under all the others.', 'metis' ),
 				__( 'The colors come in pairs: base and contrast are the page, accent-3 with base is that pair inverted for a dark section, and accent-4 and base-3 are the secondary inks on each of those grounds. Read each color\'s role before picking one.', 'metis' ),
 				__( 'Reach for a block\'s own settings first, including the @mobile and @tablet responsive styles, then a utility class from the utilityClasses section, and only then CSS.', 'metis' ),
