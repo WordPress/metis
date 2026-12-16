@@ -20,8 +20,8 @@ if ( ! metis_has_block( 'jetpack/contact-form' ) ) {
 <h2 id="newsletter" class="wp-block-heading has-contrast-color has-text-color has-link-color has-x-large-font-size"><?php esc_html_e( 'Newsletter', 'metis' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:heading {"className":"text-balance","style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontSize":"x-large"} -->
-<h2 class="wp-block-heading text-balance has-accent-4-color has-text-color has-link-color has-x-large-font-size"><?php esc_html_e( 'Join our mailing list and stay in the know.', 'metis' ); ?></h2>
+<!-- wp:heading {"className":"balance-text","style":{"elements":{"link":{"color":{"text":"var:preset|color|accent-4"}}}},"textColor":"accent-4","fontSize":"x-large"} -->
+<h2 class="wp-block-heading balance-text has-accent-4-color has-text-color has-link-color has-x-large-font-size"><?php esc_html_e( 'Join our mailing list and stay in the know.', 'metis' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
