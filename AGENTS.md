@@ -8,55 +8,47 @@ Templates, parts, patterns, `theme.json` and `style.css` are served as they are 
 
 -   `templates/*.html` - Block templates. Each is a one-line delegate to a pattern.
 -   `parts/*.html` - Template parts. Each is a one-line delegate to a pattern.
--   `patterns/*.php` - The markup of every template, part and nested section, plus the insertable library. One flat directory, named like the default themes.
--   `styles/*.json` - The six style variations. Each sets a palette, a text and heading font, and its own font-size scale. `cimmeria.json` is colors only, and is also what the Dark Mode switch reads. `styles/blocks/card.json` is the Card block style.
+-   `patterns/*.php` - The markup of every template, part and nested section, plus the insertable patterns.
+-   `styles/*.json` - The six style variations. `cimmeria.json` is colors only, and is also what the Dark Mode switch reads.
+-   `styles/blocks/*.json` - Block style variations. The `slug` is used in markup as `is-style-<slug>`.
 -   `assets/fonts/` - Self-hosted fonts, one directory per family, credited under `== Fonts ==` in `readme.txt`.
 -   `assets/images/` - Theme artwork, `metis-artifact--<subject>.webp`, credited under `== Images ==` in `readme.txt`.
--   `assets/audio/` - The three sample Playlist tracks.
--   `assets/css/editor-style.css` - Editor-only overrides. The Editor loads the theme stylesheet first, so this file holds only what the Editor needs on top of it.
--   `inc/abilities.php` - The `metis/get-design-guide` ability, which serves this design model to an agent working on a live site through the Abilities API. Read-only, needs `edit_theme_options`.
--   `functions.php` - Theme PHP: the stylesheets, block styles, the three pattern categories, the Dark Mode switch and the SVG filter that keeps Artwork duotone visible under it, and the pattern unregistering for Jetpack.
+-   `assets/css/editor-style.css` - Editor-only overrides, loaded after the theme stylesheet in the Editor.
+-   `inc/abilities.php` - The `metis/get-design-guide` ability, which serves the design model to agents on a live site through the Abilities API. Its color roles, utility classes and guidelines are lists to keep in step with [DESIGN.md](DESIGN.md).
+-   `functions.php` - Theme PHP: stylesheets, block styles, pattern categories, the Dark Mode switch, and unregistering the Jetpack patterns.
 -   `theme.json` - Global settings and styles, fonts, `customTemplates`, `templateParts`, per-block styles.
--   `style.css` - The theme header, a few site-wide refinements, the CSS behind two block styles, and the utility classes.
--   `style.min.css` - `style.css` minified by `npm run build`. Loaded by the site and the Editor unless `SCRIPT_DEBUG` is on. Generated: rebuild it, never edit it.
--   `tools/validate-theme.mjs` - Checks pattern headers, block markup and untranslated text, and validates `theme.json` and the style variations against the schema.
--   `tools/run-checks.mjs` - Runs every `verify:*` script in `package.json`. `npm run check` is the entry point.
+-   `style.css` - The theme header plus the CSS that `theme.json` cannot express, mostly the utility classes.
+-   `style.min.css` - `style.css` minified by `npm run build`. Loaded unless `SCRIPT_DEBUG` is on. Generated: rebuild it, never edit it.
+-   `tools/` - The checks behind `npm run check`.
 -   `readme.txt` - The WordPress.org readme: description, FAQ, changelog, copyright, image and font credits.
 
 ## Progressive discovery
 
 Read only what your task needs, when it needs it:
 
--   **Styling, or building pages, patterns or templates**: read [DESIGN.md](DESIGN.md) first. It covers the fourteen color slugs and what each is for, the type and spacing scales, the style variations, the block styles, the utility classes, and which pattern fills each template and part.
--   **Adding or changing a pattern**: read [Writing patterns](DESIGN.md#writing-patterns) in DESIGN.md first. It covers file names, titles, headers, the i18n functions the patterns use, images, cleaning up copied markup, presets and block names.
--   **A layout the Editor cannot express**: read [Utility classes](DESIGN.md#utility-classes) before writing CSS. The class you want may already exist, or the block's own settings may now reach it.
--   **Anything touching color**: read [Color](DESIGN.md#color). The slugs are Twenty Twenty-Five's, every variation redefines all fourteen, and the Dark Mode switch swaps them again at runtime.
+-   **Styling, or building pages, patterns or templates**: read [DESIGN.md](DESIGN.md) first. It covers the color roles, the type and spacing scales, the style variations, the block styles, the utility classes, and which pattern fills each template and part.
+-   **Adding or changing a pattern**: read [Writing patterns](DESIGN.md#writing-patterns) in DESIGN.md first. It covers file names, headers, the i18n functions, images, and cleaning up copied markup.
 
 ## Markdown files
 
-Every markdown file here is soft-wrapped: a paragraph, list item or table row is one line, however long. Don't hard-wrap one, and don't re-flow lines a change does not otherwise touch — wrapping prose to a column makes every line of a section show as changed, which buries the edit, and a break landing inside a link or an emphasised phrase damages the formatting.
+Mētis's Markdown files are soft-wrapped: a paragraph, list item or table row is one line, however long. Do not hard-wrap prose, and do not re-flow lines a change does not otherwise touch.
 
 ## Architectural decisions
 
 -   **The pattern is the source of truth.** `templates/index.html` is `<!-- wp:pattern {"slug":"metis/index"} /-->` and nothing else, and every part delegates the same way. Editing a delegate file changes nothing at render time; edit the pattern it names. A pattern that only fills a template, a part or a nested section carries ` * Inserter: no`.
--   **A section that appears twice lives in one `hidden-*` pattern.** A starter site's template and its `page-*` pattern share their body: `patterns/business.php` and `patterns/page-business.php` are both thin wrappers around `patterns/hidden-business-content.php`. Every `hidden-*` pattern works this way. Change the shared section and both callers follow; there is nothing to regenerate, and no page pattern to hand-edit.
--   **`style.min.css` is generated.** Edit `style.css`, then run `npm run build` and include both files. `npm run verify:style-min` fails if they don't match. If `style.min.css` conflicts in a merge or rebase, resolve `style.css` and rebuild rather than editing the minified file.
--   **Style with the design tokens, not literals.** Colors come from `var(--wp--preset--color--<slug>)` or `var:preset|color|<slug>`, spacing from `var:preset|spacing|N`, sizes from the eight named steps. All fourteen colors and the whole size scale are redefined by every style variation, and the Dark Mode switch swaps the same fourteen at runtime, so a literal hex freezes one palette's look into all the others and breaks Dark Mode. `base` and `contrast` are the page; `accent-3` with `base` is that pair inverted; `accent-4` and `base-3` are the secondary inks. Three literals in `theme.json` are deliberate and predate this rule: the Button Outline variation's `#d8d8d8` border, and the colors inside the `shadow-1` and `shadow-3` presets. Leave them alone, and don't add a fourth.
--   **`theme.json` comes first.** Prefer `theme.json` and Global Styles over custom CSS, and a block's own settings over a utility class. Add CSS only when the block editor or theme APIs cannot express the design yet, and don't add PHP or JavaScript workarounds for what the block editor might reasonably provide. PHP in `functions.php` stays only until core can do the same.
--   **Responsive design lives in block attributes.** A block's `style` object carries `@mobile` and `@tablet` keys, applied at WordPress's default breakpoints, and patterns use them for padding, gap, font size, borders and flex sizes. Reach for those before a utility class or a media query — see [Responsive styles](DESIGN.md#responsive-styles). The few hard breakpoints left in `style.css` are for layouts that change structure, not values.
--   **The design guide is served twice, from one model.** An agent working on these files reads [DESIGN.md](DESIGN.md); one working on a live site reads the `metis/get-design-guide` ability, which has no access to the repository and so builds the same picture from `wp_get_global_settings()`, `wp_get_global_styles()` and the block, pattern and template registries. Anything that is true of the design in one belongs in both, and the parts the site cannot report — the color roles, the utility classes, the Dark Mode switch, the guidelines — are the lists in `inc/abilities.php` to keep in step.
--   **CSS explains why, in prose.** Rules in `style.css` carry a comment when the reason isn't obvious from the selector — why the rule exists, or which pattern it serves. `css` strings in `theme.json` cannot hold comments, so anything subtle belongs in `style.css` instead.
--   **Motion is opt-out.** Every animation stops under `prefers-reduced-motion: reduce`. Anything you add with motion does the same.
--   **Jetpack is optional.** Patterns built around Jetpack's form block are unregistered when the block isn't available, and the template sections that use one check `metis_has_block()` first and print nothing without it. A new Jetpack-dependent pattern needs adding to the list in `metis_unregister_jetpack_form_patterns()`.
--   **Text domain is `metis`.** Every user-visible string goes through an i18n function, in WordPress spacing: `esc_html_e( 'About', 'metis' )`. Block names and descriptions in `metadata` count as user-visible and are translated with `esc_html_x()` plus a context.
--   **PHP follows the WordPress coding standards**, in tabs, checked by `npm run verify:phpcs` and fixable with `composer run format`. Functions in `functions.php` are wrapped in `if ( ! function_exists( '…' ) ) : … endif;`, each carries a docblock, and the file header carries `@package Metis` and `@since Metis 1.0`.
--   **"Metis" in code, "Mētis" in prose.** The theme name, text domain, function prefix, slugs and classes are all `metis`. User-facing text — descriptions, pattern titles, the readme — uses the macron spelling, Mētis.
--   **Headings are for structure.** Small labels and taglines use a Paragraph with the Eyebrow style, not a low-level heading, and a template carries one `h1` — see [Conventions](DESIGN.md#conventions) for the two exceptions.
--   **`Version:` stays at `1.0.0`.** Don't bump it or add a changelog entry unless the task asks for it. Tell copies apart by the git commit, not the version.
+-   **A section that appears twice lives in one `hidden-*` pattern.** A starter site's template and its `page-*` pattern are both thin wrappers around the same `hidden-*` content pattern. Change the shared section and both follow.
+-   **`style.min.css` is generated.** Edit `style.css`, run `npm run build` and include both files. If `style.min.css` conflicts in a merge, resolve `style.css` and rebuild.
+-   **Style with the design tokens, not literals.** Colors come from `var(--wp--preset--color--<slug>)` or `var:preset|color|<slug>`, spacing from `var:preset|spacing|N`. The slugs are Twenty Twenty-Five's: `base` and `contrast` are the page, `accent-3` with `base` is that pair inverted, and `accent-4` and `base-3` are the secondary inks. Every style variation redefines all fourteen colors and the size scale, and the Dark Mode switch swaps the colors again at runtime, so a literal hex freezes one palette's look into all the others.
+-   **`theme.json` comes first.** Prefer `theme.json` and Global Styles over custom CSS, and a block's own settings over a utility class. Add CSS only when the block editor or theme APIs cannot express the design yet, and don't add PHP or JavaScript workarounds for what the block editor might reasonably provide.
+-   **Responsive design lives in block attributes.** A block's `style` object carries `@mobile` and `@tablet` keys. Reach for those before a utility class or a media query; see [Responsive styles](DESIGN.md#responsive-styles).
+-   **Jetpack is optional.** A new pattern built around a Jetpack block needs adding to the list in `metis_unregister_jetpack_form_patterns()`, and a template section that uses one checks `metis_has_block()` first.
+-   **Text domain is `metis`.** Every user-visible string goes through an i18n function, including block names and descriptions in `metadata`. The code says `metis`; user-facing text uses the macron spelling, Mētis.
+-   **PHP follows the WordPress coding standards**, in tabs. Functions in `functions.php` and `inc/` are wrapped in `if ( ! function_exists( '…' ) ) : … endif;`, each carries a docblock, and the file header carries `@package Metis` and `@since Metis 1.0`.
+-   **`Version:` stays at `1.0.0`.** Don't bump it or add a changelog entry unless the task asks for it.
 
 ## Checks
 
-`npm run check` runs every check, as pull requests do, and it passes on a clean tree — so anything it reports after your change comes from your change. The individual checks are `verify:css` (Stylelint), `verify:phpcs`, `verify:style-min` and `verify:theme`. None can be skipped for one file. If a check is wrong about your change, fix the check, separately from the change it was wrong about.
+`npm run check` runs every check, as pull requests do: `verify:css`, `verify:phpcs`, `verify:style-min` and `verify:theme`. It passes on a clean tree, so anything it reports comes from your change.
 
 ## Do not reformat block markup
 
@@ -67,6 +59,4 @@ The delimiters in templates, parts and patterns are Gutenberg's serialization, n
 <div class="wp-block-group"><!-- wp:post-title /-->
 ```
 
-Reindenting or rewrapping it produces a large diff that the next editor round-trip undoes. The same goes for attribute order inside a delimiter: leave it as the editor wrote it. Prefer markup the editor produced over markup written by hand.
-
-Patterns in Mētis are long, so work by the `metadata.name` of the section you are changing rather than by line number, and change only the blocks the task calls for.
+Reindenting or rewrapping it produces a large diff that the next editor round-trip undoes. Work by the `metadata.name` of the section you are changing, and change only the blocks the task calls for.

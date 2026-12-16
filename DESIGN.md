@@ -2,13 +2,13 @@
 
 How to design with Mētis: what each preset is for, how the theme uses it, and what the style variations, templates, parts, block styles and utility classes give you. [Writing patterns](#writing-patterns) covers what a new pattern needs. [AGENTS.md](AGENTS.md) covers working on the theme's files.
 
-On a live site the same model is available through the Abilities API, as `metis/get-design-guide`: read-only, needs `edit_theme_options`, and read from the site as it is, so it follows the active style variation and anything changed in Global Styles. Call it with no arguments for the basic sections, which include `pagePatterns` — the patterns to build a page from, as a slug and a description each. Pass `fields` for the larger lists: style variations, block styles, utility classes, patterns, templates and template parts. Pass `patternContent` with pattern slugs to get their block markup, with any theme pattern nested in them already resolved, which is how an agent builds a page from the theme's own patterns rather than writing the blocks by hand.
+On a live site, the `metis/get-design-guide` ability serves the same model through the Abilities API.
 
 ## Mētis
 
 Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates — Business, News, Magazine, Portfolio, Writer and Personal — share one pattern library, six style variations and a Dark Mode switch.
 
-The design is held in `theme.json`. `style.css` holds only what `theme.json` cannot express, and most of what it adds is a set of named utility classes that patterns opt into. Mētis is based on [Ichi](https://wordpress.org/themes/ichi/), which is based on Twenty Twenty-Five, and it keeps Twenty Twenty-Five's palette and font-size slugs, so patterns written for that theme find matching presets here.
+The design is held in `theme.json`. `style.css` holds only what `theme.json` cannot express, mostly the [utility classes](#utility-classes).
 
 ## Color
 
@@ -18,46 +18,46 @@ Fourteen palette colors. The slugs are Twenty Twenty-Five's, and every style var
 | --- | --- | --- | --- |
 | `base` | Snow | Page background, and the ink on inverted grounds | The root background; text, links and borders inside `accent-3` sections |
 | `contrast` | Black | Text | Body text, headings, links, Separators, button fill, paragraphs inside quotes |
-| `accent-3` | Strong Contrast | The inverted ground | Inverted sections and cards: dark in a light palette, light in a dark one. Same value as `contrast` in every palette, but it is a background, never an ink |
-| `accent-4` | Black 75% | Secondary ink | The meta voice: dates, authors, terms, excerpts, Read more, comment dates, search placeholders, quote text. Also link hover, and the hover color of field borders |
-| `accent-5` | Black 5% | Faint fill | The pressed state of a Button, the Close pill in the Navigation Overlay, the `shadow-2` shadow, and the Veil gradients |
-| `accent-6` | Border | Faint line | Field, Date and Read more borders, and the `❝` of quotes. Same value as `accent-5`, but it is a line, never a fill |
+| `accent-3` | Strong Contrast | The inverted ground | Inverted sections and cards: dark in a light palette, light in a dark one. A background, never an ink |
+| `accent-4` | Black 75% | Secondary ink | The meta voice: dates, authors, terms, excerpts, Read more. Also link hover |
+| `accent-5` | Black 5% | Faint fill | The pressed state of a Button, the `shadow-2` shadow, and the Veil gradients |
+| `accent-6` | Border | Faint line | Field, Date and Read more borders, and the `❝` of quotes. A line, never a fill |
 | `base-3` | Snow 75% | Secondary ink on inverted grounds | Meta text, navigation and links inside `accent-3` sections, where `accent-4` would disappear |
 | `base-2` | White | Raised surface | The ground of Quotes, Pullquotes and comment bubbles; button text |
 | `accent-1` | Gold | Accent | The top color of the Gradient block style, and the Code block's border |
 | `accent-2` | Coral | Accent | Patterns use it only through its gradient, `gradient-2` |
 | `accent-7` | Green | Accent | Patterns use it only through its gradient, `gradient-3` |
 | `accent-8` | Blue | Accent | Patterns use it only through its gradient, `gradient-4` |
-| `accent-9` | Periwinkle | Accent | The Gradient's top color when the visitor's device is in dark mode; the stat cards in the Business starter site |
+| `accent-9` | Periwinkle | Accent | The Gradient's top color when the visitor's device is in dark mode |
 | `accent-10` | Pink | Accent | The cover labels in the Portfolio starter site |
 
-Four pairs do the work. `base` and `contrast` are the page: background and ink. `accent-3` and `base` are that pair inverted: a dark band with light text in a light palette and the reverse in a dark one, which is how Mētis builds every inverted section, card and overlay rather than keeping a second set of colors. `accent-4` and `base-3` are the secondary inks for each of those grounds. `base-2` is the raised surface that sits on either.
+Four pairs do the work. `base` and `contrast` are the page. `accent-3` and `base` are that pair inverted, which is how Mētis builds every inverted section, card and overlay. `accent-4` and `base-3` are the secondary inks for each ground, and `base-2` is the raised surface that sits on either.
 
-Two slugs share a value with a neighbour on purpose, because the roles are what the style variations keep apart, not the hues: `accent-3` repeats `contrast`, and `accent-6` repeats `accent-5`. Treat them as distinct anyway — a variation is free to pull them apart, and `accent-3` as a text color or `accent-6` as a fill will read as a mistake the moment one does.
+`accent-3` repeats `contrast` and `accent-6` repeats `accent-5` on purpose. Treat them as distinct, since a variation is free to pull them apart.
 
-`accent-4`, `accent-5`, `accent-6` and `base-3` are translucent — the ink or the background at 75% and 5%. They tint whatever is under them, so they only read as intended on `base`, `accent-3` or `base-2`. On an accent ground, use `contrast` or `base` directly.
+`accent-4`, `accent-5`, `accent-6` and `base-3` are translucent, so they only read as intended on `base`, `accent-3` or `base-2`. On an accent ground, use `contrast` or `base`.
 
 ### Usage rules
 
 -   **Use the slugs, never literal colors.** `var(--wp--preset--color--accent-4)` in CSS, `var:preset|color|accent-4` in block attributes, or `textColor`, `backgroundColor` and `borderColor`. A literal hex freezes one palette's look into all the others and breaks Dark Mode.
--   **Text is `contrast`, secondary text is `accent-4`.** Headings and body share `contrast`; everything that annotates them — date, author, terms, excerpt, Read more, time to read, comment meta — is `accent-4`, and turns `contrast` on hover. Inside an `accent-3` section the same pair becomes `base` and `base-3`.
+-   **Text is `contrast`, secondary text is `accent-4`.** Inside an `accent-3` section the pair becomes `base` and `base-3`.
 -   **Links** carry `contrast` with an underline and go `accent-4` on hover. Navigation, Site Title and Post Title links do the reverse: no underline until hover. The `no-underline` utility class gives any other group the same behaviour.
--   **Buttons** fill with `contrast`, with `base-2` text, a 1px `contrast` border and 20px corners. Hover and focus drop the fill to `contrast` at 85%; pressing turns it `accent-5`, and every Button grows on hover and squishes on press (`style.css`). Core's Outline variation keeps the Veil rise gradient behind a light grey border.
--   **Form fields** — Search, the comment form and Jetpack forms — fill with the ink at 3.14%, written as `rgb(from var(--wp--preset--color--contrast) r g b / 3.14%)` so it follows the palette, with a 1px `accent-6` border, 5px corners (3px on a checkbox) and Open Runde text. The border turns `accent-4` on hover and focus.
+-   **Buttons** fill with `contrast`, with `base-2` text and 20px corners. Hover and focus drop the fill to `contrast` at 85%, and pressing turns it `accent-5`.
+-   **Form fields** in Search, the comment form and Jetpack forms fill with `contrast` at 3.14%, with a 1px `accent-6` border that turns `accent-4` on hover and focus.
 -   **The accents are not link or button colors.** `accent-1`, `accent-2`, `accent-7` to `accent-10` exist for grounds, gradients and small marks.
 -   **Lines** are 1px. Separators use `currentColor` with `contrast` as the text color; the dotted rules in the Tabs rail use `currentColor`; everything faint uses `accent-6`.
--   **Light or dark is not recorded.** Mētis sets no `settings.custom.controlScheme`. Four palettes are light — the default, Aeaea, Aeolia and Ithaca — and three are dark: Ismarus, Ogygia and Cimmeria. Read the variation's `base` to tell which.
--   **Three literals in the theme.** The Button Outline variation's border is `#d8d8d8`, so it stays the same grey under every palette, and the `shadow-1` and `shadow-3` presets carry their own ink values. They are the only hard-coded colors in the design, and exceptions rather than a precedent — `shadow-2` shows the preferred form, built from `accent-5`.
+-   **Light or dark is not recorded.** Mētis sets no `settings.custom.controlScheme`. Ismarus, Ogygia and Cimmeria are dark; compare a palette's `base` and `contrast` to tell.
+-   **Three literals:** the Button Outline border is `#d8d8d8`, and the `shadow-1` and `shadow-3` presets carry their own ink values. Don't add a fourth.
 
 ### Dark Mode
 
-Dark Mode is a per-visitor switch, not a style variation the site owner picks. Add the class `metis-mode-toggle` to a Group — one holding an Icon works well — and `functions.php` gives it a button's role, focus and label. A click sets `data-metis-mode="dark"` on `<html>`, which swaps in the fourteen colors read from `styles/cimmeria.json`, and the choice follows the visitor across every page, including ones without the switch. The gradients are not swapped and do not need to be: each is built from palette colors, so the swap carries them.
+Dark Mode is a per-visitor switch, not a style variation. Add the class `metis-mode-toggle` to a Group and `functions.php` gives it a button's role, focus and label. A click sets `data-metis-mode="dark"` on `<html>`, which swaps in the fourteen colors from `styles/cimmeria.json`, and the choice follows the visitor across pages. Gradients follow, since they are built from palette colors.
 
 The Header, minimal with menu button part and the Navigation Overlay already carry the switch. Because the swap redefines the same fourteen presets, anything styled with slugs follows it; anything styled with a literal color does not.
 
 ### Gradients
 
-Twelve presets, all vertical. Core's defaults are off. The style variations define none of their own: every gradient is built from palette colors, so each variation gets its own rendering of the same twelve, and the names say which role fades rather than which hue.
+Twelve presets, all vertical and all built from palette colors, so each variation gets its own rendering of the same twelve. Core's defaults are off.
 
 | Slugs | Name | What it is |
 | --- | --- | --- |
@@ -71,9 +71,7 @@ Twelve presets, all vertical. Core's defaults are off. The style variations defi
 Two presets. Core's defaults are off.
 
 -   **`duotone-1`, "Black and white"** goes on photographs, so portraits and covers read as one set whatever the palette.
--   **`duotone-2`, "Artwork"** goes on logos, icons and flat artwork. The default is the same black-and-white, and Cimmeria, Ismarus and Ogygia redefine it to a single flat light color so dark artwork stays visible on their dark grounds. In Dark Mode, `functions.php` replaces it with an SVG filter that paints artwork in Cimmeria's Artwork color and keeps its alpha.
-
-Aeaea, Aeolia and Ithaca define no duotone, so they inherit the default.
+-   **`duotone-2`, "Artwork"** goes on logos, icons and flat artwork. Cimmeria, Ismarus and Ogygia redefine it to a flat light color so dark artwork stays visible, and Dark Mode does the same with an SVG filter.
 
 ### Shadow
 
@@ -85,7 +83,7 @@ Aeaea, Aeolia and Ithaca define no duotone, so they inherit the default.
 
 ## Typography
 
-Eight self-hosted families, in `assets/fonts/`, one directory per family, each credited under `== Fonts ==` in `readme.txt`. Open Runde ships as four static weights, one file per weight, and Faculty Glyphic as a single face; the other six are variable fonts, in files named `-vf-`, each with a true italic beside the upright rather than a slanted synthetic one.
+Eight self-hosted families in `assets/fonts/`, credited under `== Fonts ==` in `readme.txt`. Open Runde and Faculty Glyphic are static; the other six are variable, each with a true italic.
 
 | Slug | Family | Role |
 | --- | --- | --- |
@@ -102,11 +100,9 @@ The Code block asks for `monospace` rather than a preset, so code falls to the r
 
 ### The meta voice
 
-Everything that annotates content shares one treatment: **Open Runde, Small, weight 500 or 600, letter-spacing 0**. `theme.json` sets it on each block that carries it — Post Date, Post Author Name, Post Terms, Post Excerpt, Read more, Time to Read, Comments Link and Count, comment author, date, edit and reply links, Site Tagline, Categories, Query No Results, Search, forms and labels.
+Everything that annotates content shares one treatment: **Open Runde, Small, weight 500 or 600, letter-spacing 0**. `theme.json` sets it on each block that carries it, such as dates, authors, terms, excerpts, Read more, comment meta and forms.
 
-For meta text you write yourself, there is a block style instead of a preset:
-
-**Eyebrow** (`is-style-eyebrow`), on Paragraph, Heading and the Navigation Overlay's Close button, is the small uppercase line that opens a section: Open Runde, Small, weight 600, line-height 1.6, letter-spacing 0.01rem, uppercase. It is built from `style_data` in `functions.php`, so the Editor renders it natively and every property stays editable on the block. Nearly every section opens with one.
+For meta text you write yourself, use the **Eyebrow** block style (`is-style-eyebrow`) on a Paragraph or Heading: the small uppercase line that opens a section. Its properties stay editable on the block.
 
 A style variation that changes the text font leaves the meta voice alone, since those blocks name Open Runde directly.
 
@@ -118,26 +114,24 @@ Eight steps. Core's default sizes are off, and `fluid` is on.
 | --- | --- | --- | --- |
 | `x-small` | X-Small | 0.75rem | Fine print |
 | `small` | Small | 0.875rem | The meta voice, h6, buttons |
-| `medium` | Medium | 1.125rem | Body text, post content, h5, Tabs, Query Title. Set in `theme.json`; no pattern needs to ask for it |
-| `large` | Large | 1.25rem | Comments pagination and Accordion headings from `theme.json`; in patterns, the Post Title in lists and cards |
+| `medium` | Medium | 1.125rem | Body text, post content, h5, Tabs, Query Title |
+| `large` | Large | 1.25rem | The Post Title in lists and cards, Comments pagination |
 | `x-large` | X-Large | 1.75rem | h4, Post Title |
 | `xx-large` | 2X-Large | 2.1875rem | h3, Query Pagination, the `❝` of quotes |
 | `3-x-large` | 3X-Large | 2.75rem | h2 |
 | `4-x-large` | 4X-Large | 4.25rem | h1, Accordion headings, the hanging `❝` |
 
-X-Small through Large are fixed; X-Large and up are fluid and shrink on narrow screens. **Every style variation but Cimmeria redefines the whole scale**, sometimes substantially — Aeaea's Large is 1.75rem against the default 1.25rem, and its 4X-Large reaches 5rem. So a size preset is a step in the scale, not a measurement: pick the step by the job it does, and let the variation decide how big that is.
-
-The slugs follow Twenty Twenty-Five, which is why the scale runs `xx-large`, `3-x-large`, `4-x-large` rather than carrying the `x` prefix all the way up.
+X-Small through Large are fixed; X-Large and up are fluid. Every style variation but Cimmeria redefines the whole scale, so a size preset is a step in the scale, not a measurement.
 
 ### Conventions
 
--   **Headings** are Open Runde at weight 600, with line-height 1.2 at h1 and h2, 1.3 from h3 to h5, and 1.6 at h6. h6 is uppercase, which makes it a heading-shaped sibling of the Eyebrow style.
+-   **Headings** are Open Runde at weight 600, with line-height 1.2 at h1 and h2, 1.3 from h3 to h5, and 1.6 at h6. h6 is uppercase.
 -   **Letter spacing** tightens as type grows: -0.04em at h1, -0.03em at h2, -0.02em from h3 to h5, -0.01rem on body text, and back to 0.01em at h6 and on buttons. The Site Title sets -0.04156em. The meta voice sets 0.
 -   **Line height** is 1.6 on body text and post content.
 -   **Weight** is 400 for text, 500 for the lighter meta blocks, 600 for headings, buttons and the Eyebrow, and 700 for Query Pagination.
 -   **Writing mode** is on.
 -   **`text-wrap: pretty`** is set in `style.css` on every heading, paragraph, blockquote and caption, so lines break more evenly. The `balance-text` class switches a short heading to `text-wrap: balance`.
--   **Headings are for structure, not for size.** Small labels and taglines use a Paragraph with the Eyebrow style, not an `h5` or `h6`, so the document outline stays readable. Each template carries one `h1` — a Heading, the Post Title, or the Query Title, which renders one by default. Two exceptions: `page-no-title` leaves the `h1` to the page's own content, and the News starter site holds a desktop and a mobile copy of its hero heading, only one of which is ever visible. Several hero patterns carry an `h1` too, so on a page that uses the default template, which already prints the title as one, change the pattern's to an `h2`.
+-   **Headings are for structure, not for size.** Small labels use a Paragraph with the Eyebrow style, not an `h5` or `h6`. Each template carries one `h1`, except `page-no-title`, which leaves it to the page's content. Several hero patterns carry an `h1` too, so on the default page template, which already prints the title as one, change the pattern's to an `h2`.
 
 ## Spacing and layout
 
@@ -160,7 +154,7 @@ Seven steps. Core's default sizes are off.
 -   **Widths:** content 742px, wide 1320px.
 -   **Root padding:** spacing `40` left and right, nothing top or bottom, with root-padding-aware alignments, so full-width blocks reach the screen edges.
 -   **Root block gap** is spacing `40`; Post Content and the Post Template both set `40` as well.
--   **The masthead frame.** Every template opens with a full-width group named "Masthead with Gradient" carrying a 10px border in the page background color, which reads as an inset frame around the header and hero. Most templates also give it the Gradient block style; the six starter sites put their own hero there instead.
+-   **The masthead frame.** Every template opens with a full-width group named "Masthead with Gradient", with a 10px border in the page background color that frames the header and hero on desktop.
 -   **No gap above the footer:** `style.css` zeroes the footer part's top margin.
 
 ### Responsive styles
@@ -171,11 +165,9 @@ Mētis does its responsive work in block attributes, not in media queries. A blo
 "style":{"spacing":{"padding":{"top":"var:preset|spacing|80"}},"@tablet":{"spacing":{"padding":{"top":"var:preset|spacing|50"}}}}
 ```
 
-Patterns use them for padding and block gap, font size, borders, minimum heights, and the flex sizes of a Row's children. The masthead frame is the clearest case: a 10px `base` border on the top, right and left, set to `0px` and `none` at both `@tablet` and `@mobile`, so the frame is a desktop detail and phones get an edge-to-edge hero.
+Patterns use them for padding, block gap, font size, borders, minimum heights and flex sizes. Reach for these before a [utility class](#utility-classes) or custom CSS: they are editable in the Editor and travel with the block.
 
-Reach for these before a [utility class](#utility-classes) or custom CSS. They are editable in the Editor and they travel with the block. `theme.json` uses the same keys in `styles.blocks`.
-
-Mētis sets no `settings.breakpoints`, so the breakpoints are WordPress's defaults. The few hard breakpoints left in `style.css` are there only for layouts that need a different structure rather than different values, such as `tabs-split` and `no-stacking`.
+Mētis sets no `settings.breakpoints`, so the breakpoints are WordPress's defaults.
 
 ## Corners and lines
 
@@ -190,13 +182,13 @@ Six radius presets, set in `settings.border.radiusSizes` and referenced as `var:
 | `x-large` | 20px | Buttons, and three corners of a comment bubble |
 | `full` | 9999px | The Categories block, whose terms become outlined pills |
 
-A comment bubble is `x-large` on three corners and `small` at the bottom left, so it points at its author. Use the slugs rather than the pixel values: a radius typed as a literal will not follow a change to the scale. One literal is left, the checkbox's 3px, inside a `css` string in `theme.json`.
+Use the slugs rather than the pixel values, so a radius follows a change to the scale.
 
-Lines are 1px throughout; the only dotted lines in the theme are the rules in the `tabs-split` rail.
+Lines are 1px throughout.
 
 ## Style variations
 
-Six variations in `styles/`, beside the default in `theme.json`. Each is a ground, an ink, a set of accents, a text font, a heading font and its own size scale. The files carry no `slug`, so WordPress derives it from the file name.
+Six variations in `styles/`, beside the default in `theme.json`. Each is a palette, a text font, a heading font and its own size scale.
 
 | Title | Ground (`base`) | Ink (`contrast`) | Text font | Heading font |
 | --- | --- | --- | --- | --- |
@@ -208,11 +200,9 @@ Six variations in `styles/`, beside the default in `theme.json`. Each is a groun
 | Ogygia | Forest `#255228` | Off White | Recursive Mono | Google Sans |
 | Cimmeria | Black `#000000` | White | — | — |
 
-Ismarus, Ogygia and Cimmeria are dark: their `base` is the dark color and `contrast` the light one, which flips every inverted section into a light card on a dark page. Ismarus and Ogygia also collapse `accent-2`, `accent-7`, `accent-8` and `accent-10` onto a single hue, so a pattern that leans on those four will look flatter there than in the default.
+Ismarus, Ogygia and Cimmeria are dark, which flips every inverted section into a light card on a dark page. Ismarus and Ogygia also collapse `accent-2`, `accent-7`, `accent-8` and `accent-10` onto a single hue.
 
-Cimmeria is colors only — no typography, no size scale. It is also the palette the Dark Mode switch reads, which is why it is the one variation to keep in step with any change to the default palette's fourteen slots.
-
-Beyond color and type, each variation also carries a few per-block adjustments, usually to Post Excerpt, Site Title and the Tabs block.
+Cimmeria is colors only. It is also the palette the Dark Mode switch reads, so keep it in step with any change to the default palette.
 
 ## Block styles
 
@@ -230,10 +220,7 @@ Beyond color and type, each variation also carries a few per-block adjustments, 
 | Plain | `is-style-plain` | Post Author Name | Drops the small `¬` the theme puts before an author's name. CSS in `theme.json` |
 | Card | `is-style-card` | Group | A raised card: the Surface fade over the Veil fade, a hairline gradient rim, 11px corners and spacing `30` padding. Defined in `styles/blocks/card.json` |
 
-Two of them need a little care:
-
--   **Gradient:** leave the Group's own Background empty. A picked color sits below the fade and leaves a hard edge on tall sections, and a picked gradient or image replaces the fade outright. For a flat band that matches the fade's top color, skip this style and give a plain Group a background of `accent-1`, which the Dark Mode switch swaps along with the rest of the palette.
--   **Glossy:** the sheen follows the button's corners through `border-radius: inherit` and deliberately avoids `overflow: hidden`, which would knock the button off its row's baseline.
+**Gradient:** leave the Group's own Background empty. A picked color leaves a hard edge under the fade, and a picked gradient or image replaces it.
 
 Mētis also restyles core's own variations in `theme.json`: Button Outline (light grey border over the Veil rise gradient, filling `base-2` on hover) and Quote Plain (no ground, padding, corners or shadow).
 
@@ -268,12 +255,12 @@ The last six are the starter sites. They are registered in `theme.json` under `c
 
 | Part | Area | Pattern | Used in |
 | --- | --- | --- | --- |
-| `header` | header | `metis/header` | Front page, blog, archive, search, 404, both pages, Single, Single without Image. Uppercase title, a search bar, and the menu button that opens the Navigation Overlay |
-| `header-filled` | header | `metis/header-filled` | Business, Magazine, Portfolio, Single with Sidebar. An inline menu on a dark bar, falling back to core's own responsive overlay |
-| `header-minimal` | header | `metis/header-minimal` | News, Writer, Personal. A rounded pill with a menu button and the Dark Mode switch |
-| `navigation-overlay` | navigation-overlay | `metis/navigation-overlay` | The `header` part, whose Navigation sets `"overlayMenu":"always"` and `"overlay":"navigation-overlay"`. Carries the Dark Mode switch |
+| `header` | header | `metis/header` | Front page, blog, archive, search, 404, both pages, Single, Single without Image |
+| `header-filled` | header | `metis/header-filled` | Business, Magazine, Portfolio, Single with Sidebar |
+| `header-minimal` | header | `metis/header-minimal` | News, Writer, Personal. Carries the Dark Mode switch |
+| `navigation-overlay` | navigation-overlay | `metis/navigation-overlay` | The `header` part's menu button. Carries the Dark Mode switch |
 | `comments` | uncategorized | `metis/comments` | The three single templates |
-| `footer` | footer | `metis/footer` | Everything but Magazine, News, Portfolio and Writer. A Fit Text watermark on a gradient |
+| `footer` | footer | `metis/footer` | Everything but Magazine, News, Portfolio and Writer |
 | `footer-contact` | footer | `metis/footer-contact` | Portfolio |
 | `footer-links` | footer | `metis/footer-links` | News, Magazine |
 | `footer-tagline` | footer | `metis/footer-tagline` | Writer |
@@ -282,28 +269,24 @@ The `header` and `header-filled` parts include a search field and `header-minima
 
 ### Patterns
 
-`patterns/` holds every template and part's markup plus the insertable library, in one flat directory, named by section and role: `posts-media.php`, `about-ledger.php`, `work-covers.php`, `header-filled.php`. The names follow the default themes, so the file name says what the pattern is rather than where it sits in a list.
+`patterns/` holds every template and part's markup plus the insertable library, in one flat directory, named by section and role: `posts-media.php`, `about-ledger.php`, `header-filled.php`.
 
 Insertable patterns use core's pattern categories as they are, with three exceptions `functions.php` registers: `metis_page` (Pages) for the six full page layouts, `metis_posts` (Post layouts) for the theme's own post listings, and `metis_clients` (Clients) for the logo row.
 
 Patterns that only fill a template, a part or a nested section carry `Inserter: no`, in two groups:
 
 -   **Template patterns**, named after the template they fill: `index`, `archive`, `search`, `404`, `front-page`, `page`, `page-no-title`, the three singles, and the six starter sites.
--   **Shared sections**, named `hidden-*`, each nested in more than one place. `hidden-business-content` is the body of both the Business template and the Business page pattern, which is how the two stay identical without being generated.
+-   **Shared sections**, named `hidden-*`, each nested in more than one place, such as a starter site's template and its page pattern.
 
-A handful of older hidden sections keep their own names: `business-newsletter`, `news-newsletter`, `sharing-buttons`, `footer-newsletter-card` and `comments`.
+The header, footer and Navigation Overlay patterns are insertable, but a `Block Types` header scopes each to its template part.
 
-The header, footer and Navigation Overlay patterns *are* insertable, but each carries a `Block Types` header scoping it to its template part — `core/template-part/header`, `/footer` or `/navigation-overlay` — so it is offered when editing that part rather than when building a page.
+The six `page-*.php` patterns are the starter sites as a single insertable pattern, each a thin wrapper around the same `hidden-*` content its template uses. Build a page from the section patterns unless one of the six fits whole.
 
-The six `page-*.php` patterns are the starter sites as a single insertable pattern. Each is a thin wrapper: a masthead section and the same `hidden-*` content pattern the matching template uses, so a change to the section reaches both. Build a page from the section patterns unless one of the six fits whole: a whole page is a great deal of markup to edit down if only part of it was wanted.
-
-**Jetpack is optional.** The patterns built around Jetpack's form block — `cta-newsletter`, `cta-newsletter-card` and the `form-*` patterns — are unregistered when that block isn't available, so they never appear broken in the inserter. The template sections that use one check for the block first and print nothing without it, so the templates stay complete either way.
+**Jetpack is optional.** The patterns built around Jetpack's form block are unregistered when that block isn't available, and the template sections that use one print nothing without it.
 
 ## Utility classes
 
-Most of what `style.css` adds beyond `theme.json` is a set of opt-in classes for layouts the Editor cannot make on its own. Select a block, open **Advanced → Additional CSS class(es)**, and type the name; separate several with spaces. Doubled selectors (`.fill-cover.fill-cover`) let a class win over the block's own layout settings.
-
-Prefer the Editor's own settings where they reach, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles).
+Opt-in classes in `style.css` for layouts the Editor cannot make on its own. Add one under **Advanced → Additional CSS class(es)**. Prefer the Editor's own settings where they reach, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles).
 
 ### Layout helpers
 
@@ -342,7 +325,7 @@ These three go on the **Post Template**, and all of them count only visible item
 
 | Class | What it does |
 | --- | --- |
-| `menu-and-icon` | Shows the menu icon *and* the "Menu" label on the Navigation's open button — core offers one or the other — and sets the label in capitals. It adds its own icon only when the button has no SVG of its own |
+| `menu-and-icon` | Shows the menu icon and the "Menu" label together on the Navigation's open button, and sets the label in capitals |
 | `search-inset` | Moves the Search text away from rounded corners |
 | `metis-mode-toggle` | Turns a Group into the Dark Mode switch. See [Dark Mode](#dark-mode) |
 
@@ -350,16 +333,10 @@ These three go on the **Post Template**, and all of them count only visible item
 
 | Class | What it does |
 | --- | --- |
-| `hero-rotate` | On a Row of two to five Covers, they take turns opening — one wide while the others wait as slivers — four seconds each, and the Row keeps a 2:1 shape. Pure CSS; it retimes itself for the number of Covers |
-| `tabs-split` | On a Tabs block, puts the tab list in a left column and the panels on the right, like a Columns block. Each tab becomes a large heading with a `+` that turns into `−` when open. Returns to tabs-above-panels at 782px and narrower |
+| `hero-rotate` | On a Row of two to five Covers and nothing else, they take turns opening, four seconds each, and the Row keeps a 2:1 shape |
+| `tabs-split` | On a Tabs block, puts the tab list in a left column and the panels on the right. Returns to tabs above panels at 782px and narrower. Keep the tab headings short |
 
-Three of these need a particular setup:
-
--   **`hero-rotate`** wants two to five direct Cover children and nothing else; the animation is keyed to that count.
--   **`tabs-split`** reads the Tab List block's own typography settings, so a style variation or a per-block change can restyle it. Keep the headings in the tab list short.
--   **`pull-sides`** only has side margins to work with, so its neighbours need `on-top` or the pulled block will cover them.
-
-**Reduced motion.** Every animation in the theme stops for a visitor who asks their device to reduce motion: the page crossfade, the Button hover and press, the Gradient's breathing, and `hero-rotate`, which stands still with the first Cover open. Anything you add with motion should do the same.
+**Reduced motion.** Every animation in the theme stops for a visitor who asks their device to reduce motion. Anything you add with motion should do the same.
 
 ## Writing patterns
 
@@ -405,7 +382,7 @@ Put a translator comment above any string with a placeholder.
 
 ### Cleaning up copied markup
 
-Markup built in the Editor carries attributes that mean nothing on another site. `npm run verify:theme` catches most of them; remove them anyway, because the Editor adds back what it needs when the pattern is inserted.
+Markup built in the Editor carries attributes that mean nothing on another site. Remove them; the Editor adds back what it needs when the pattern is inserted.
 
 -   **Attachment and post IDs**, both the `id` attribute and the `wp-image-<id>` class.
 -   **`theme` on template part blocks.** The area comes from `templateParts` in `theme.json`, so the slug is enough.
@@ -415,10 +392,10 @@ Markup built in the Editor carries attributes that mean nothing on another site.
 
 ### Presets and classes
 
--   Use the spacing, size and color presets, never fixed values. They keep the design consistent and let a variation, Global Styles or the Dark Mode switch change it in one place. The sections above say what each one is for.
--   Reach for the block's own settings first, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles); then a [utility class](#utility-classes); then CSS. If a layout needs something none of them do, and more than one pattern would want it, add a class to `style.css` with a comment saying what it is for.
+-   Use the spacing, size and color presets, never fixed values, so a variation, Global Styles or the Dark Mode switch can change the design in one place.
+-   Reach for the block's own settings first, then a [utility class](#utility-classes), then CSS.
 -   If you keep setting the same property on the same block, move it to `theme.json`.
 
 ### Block names
 
-`metadata.name` shows in the List View, and it is what an agent reads to tell blocks apart. Mētis names blocks densely and by role — `Eyebrow`, `Meta: Date, Author and Category`, `Section title and read more`, `Column Stack`, `Card Wrapper` — and at this size those names are what makes a pattern's structure navigable at all. Name a block by what it does, not what it prints, name every wrapper you add, and translate the name as [Strings](#strings) describes.
+`metadata.name` shows in the List View, and it is what an agent reads to tell blocks apart. Name a block by what it does, not what it prints, name every wrapper you add, and translate the name as [Strings](#strings) describes.
