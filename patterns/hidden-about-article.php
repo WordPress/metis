@@ -16,7 +16,7 @@
 <p class="has-openrunde-font-family has-small-font-size" style="line-height:1"><?php /* translators: The post author name follows in a separate block. If your language puts the name first, translate this as a label, such as "Author:". */ echo esc_html_x( 'Written by', 'Label before the post author name', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-author-name {"isLink":true,"className":"is-style-plain","style":{"spacing":{"margin":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"typography":{"fontStyle":"normal","fontWeight":"600"}}} /--></div>
+<!-- wp:post-author-name {"isLink":true,"className":"is-style-plain","style":{"spacing":{"margin":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"typography":{"fontStyle":"normal","fontWeight":"600"},"elements":{"link":{"color":{"text":"var:preset|color|accent-4"},":hover":{"color":{"text":"var:preset|color|contrast"}},"typography":{"textDecoration":"underline"}}}}} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Categories Wrapper', 'Name of a Group block', 'metis' ); ?>"},"style":{"spacing":{"blockGap":{"left":"0"}},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
@@ -24,7 +24,7 @@
 <p class="has-openrunde-font-family has-small-font-size" style="line-height:1"><?php /* translators: The post categories follow in a separate block. If your language needs another word or order, translate this as a label, such as "Categories:". */ echo esc_html_x( 'on', 'Word before the post categories', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-terms {"term":"category","style":{"spacing":{"padding":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"elements":{"link":{"color":{"text":"var:preset|color|contrast"}}}},"textColor":"contrast"} /--></div>
+<!-- wp:post-terms {"term":"category","style":{"spacing":{"padding":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"elements":{"link":{"color":{"text":"var:preset|color|contrast"},"typography":{"textDecoration":"underline"}}}},"textColor":"contrast"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
@@ -33,7 +33,7 @@
 <p class="has-openrunde-font-family has-small-font-size" style="line-height:1"><?php esc_html_e( 'Related to', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-terms {"term":"post_tag","style":{"spacing":{"margin":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"typography":{"fontStyle":"normal","fontWeight":"600"}}} /--></div>
+<!-- wp:post-terms {"term":"post_tag","style":{"spacing":{"margin":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}},"typography":{"fontStyle":"normal","fontWeight":"600"},"elements":{"link":{"color":{"text":"var:preset|color|accent-4"},":hover":{"color":{"text":"var:preset|color|contrast"}},"typography":{"textDecoration":"underline"}}}}} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"metis/sharing-buttons"} /--></div>
