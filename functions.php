@@ -8,7 +8,7 @@
  * @since Metis 1.0
  */
 
-// The design guide ability: an agent working on a live site has no DESIGN.md to read, so the same model is served from the site.
+// The design guide ability, for agents working on a live site.
 require_once get_parent_theme_file_path( 'inc/abilities.php' );
 
 if ( ! function_exists( 'metis_editor_style' ) ) :

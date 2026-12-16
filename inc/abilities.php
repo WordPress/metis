@@ -82,16 +82,16 @@ if ( ! function_exists( 'metis_get_color_roles' ) ) :
 		return array(
 			'base'      => __( 'The page background, and the ink on Strong Contrast grounds. With Contrast it is the page; the two are reversed inside an inverted section.', 'metis' ),
 			'contrast'  => __( 'Body text, headings and links, on Base. The main ink.', 'metis' ),
-			'accent-3'  => __( 'The dark ground of inverted sections, cards and overlays, with Base for the text. It holds the same value as Contrast in every palette, but it is a background, never an ink.', 'metis' ),
+			'accent-3'  => __( 'The ground of inverted sections, cards and overlays, with Base for the text: dark in a light palette, light in a dark one. It holds the same value as Contrast in every palette, but it is a background, never an ink.', 'metis' ),
 			'accent-4'  => __( 'Secondary ink on Base: dates, authors, terms, excerpts, Read more, and the hover state of links and field borders. Translucent, so it only reads as intended over Base, Strong Contrast or the raised surface.', 'metis' ),
 			'accent-5'  => __( 'A faint translucent fill: the pressed state of a Button, the Veil gradients, and the Close shadow. Not for text.', 'metis' ),
 			'accent-6'  => __( 'Faint translucent lines: field, Date and Read more borders. It holds the same value as the faint fill, but it is a line, never a fill, and never text.', 'metis' ),
-			'base-3'    => __( 'Secondary ink inside Strong Contrast sections, where the Base-side secondary ink would disappear. The counterpart of Accent 4 on a dark ground.', 'metis' ),
+			'base-3'    => __( 'Secondary ink inside Strong Contrast sections, where the Base-side secondary ink would disappear. The counterpart of Accent 4 on the inverted ground.', 'metis' ),
 			'base-2'    => __( 'The raised surface that sits on either ground: the background of Quotes, Pullquotes and comment bubbles, and the text color of filled Buttons.', 'metis' ),
 			'accent-1'  => __( 'An accent for grounds and marks, not for links or buttons. The theme uses it as the top color of the Gradient block style and the Code block border.', 'metis' ),
-			'accent-2'  => __( 'An accent for grounds and marks, not for links or buttons. Available as a preset and a gradient; no pattern in the theme uses it.', 'metis' ),
-			'accent-7'  => __( 'An accent for grounds and marks, not for links or buttons. Available as a preset and a gradient; no pattern in the theme uses it.', 'metis' ),
-			'accent-8'  => __( 'An accent for grounds and marks, not for links or buttons. Available as a preset and a gradient; no pattern in the theme uses it.', 'metis' ),
+			'accent-2'  => __( 'An accent for grounds and marks, not for links or buttons. The theme\'s patterns use it only through its gradient, gradient-2.', 'metis' ),
+			'accent-7'  => __( 'An accent for grounds and marks, not for links or buttons. The theme\'s patterns use it only through its gradient, gradient-3.', 'metis' ),
+			'accent-8'  => __( 'An accent for grounds and marks, not for links or buttons. The theme\'s patterns use it only through its gradient, gradient-4.', 'metis' ),
 			'accent-9'  => __( 'An accent for grounds and marks, not for links or buttons. The theme uses it as the Gradient style\'s top color when the visitor\'s device is in dark mode.', 'metis' ),
 			'accent-10' => __( 'An accent for grounds and marks, not for links or buttons. The theme uses it for the cover labels in the Portfolio starter site.', 'metis' ),
 		);
@@ -646,7 +646,7 @@ if ( ! function_exists( 'metis_get_design_guide_schema' ) ) :
 				),
 				'patternContent'    => $object_list(
 					__( 'Pattern Content', 'metis' ),
-					__( 'The block markup of the patterns named in the patternContent input, with the theme\'s sample text, links and images. Present only when that input is set. Slugs that are not patterns of the theme are left out.', 'metis' ),
+					__( 'The block markup of the patterns named in the patternContent input, with the theme\'s sample text, links and images. A theme pattern nested in another is given as its own markup, so nothing is left to look up. Present only when that input is set. Slugs that are not patterns of the theme are left out.', 'metis' ),
 					array(
 						'slug'    => array(
 							'type'        => 'string',
@@ -769,6 +769,9 @@ if ( ! function_exists( 'metis_get_design_guide_presets' ) ) :
 	/**
 	 * List the theme's presets of one kind, followed by any the site adds.
 	 *
+	 * A preset the site redefines, as an active style variation does, takes
+	 * the place of the theme's.
+	 *
 	 * @param mixed $presets The presets from the global settings, keyed by origin.
 	 *                       Anything other than an array gives an empty list.
 	 * @param array $keys    The preset properties to keep.
@@ -793,10 +796,14 @@ if ( ! function_exists( 'metis_get_design_guide_presets' ) ) :
 						$item[ $key ] = $preset[ $key ];
 					}
 				}
-				$items[] = $item;
+				if ( isset( $item['slug'] ) && is_string( $item['slug'] ) ) {
+					$items[ 'slug:' . $item['slug'] ] = $item;
+				} else {
+					$items[] = $item;
+				}
 			}
 		}
-		return $items;
+		return array_values( $items );
 	}
 endif;
 
@@ -838,6 +845,41 @@ if ( ! function_exists( 'metis_get_design_guide_theme_pattern_slugs' ) ) :
 			}
 		}
 		return array_values( array_unique( $slugs ) );
+	}
+endif;
+
+if ( ! function_exists( 'metis_get_design_guide_pattern_content' ) ) :
+	/**
+	 * The block markup of a theme pattern, with the theme patterns nested in it.
+	 *
+	 * A Pattern block has no text to replace, so each one that refers to a
+	 * theme pattern gives way to that pattern's markup.
+	 *
+	 * @param string $slug        The pattern slug.
+	 * @param array  $theme_slugs The slugs of the theme's patterns.
+	 * @param array  $parents     The patterns this one is nested in, to stop a pattern that contains itself.
+	 * @return string|null The markup, or null when the pattern isn't registered.
+	 */
+	function metis_get_design_guide_pattern_content( $slug, $theme_slugs, $parents = array() ) {
+		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+		if ( null === $pattern ) {
+			return null;
+		}
+		$content   = is_string( $pattern['content'] ) ? trim( $pattern['content'] ) : '';
+		$parents[] = $slug;
+
+		return preg_replace_callback(
+			'/<!--\s+wp:pattern\s+(\{.*?\})\s+\/-->/',
+			static function ( $matches ) use ( $theme_slugs, $parents ) {
+				$attributes = json_decode( $matches[1], true );
+				$nested     = is_array( $attributes ) && isset( $attributes['slug'] ) && is_string( $attributes['slug'] ) ? $attributes['slug'] : '';
+				if ( ! in_array( $nested, $theme_slugs, true ) || in_array( $nested, $parents, true ) ) {
+					return $matches[0];
+				}
+				return metis_get_design_guide_pattern_content( $nested, $theme_slugs, $parents ) ?? $matches[0];
+			},
+			$content
+		);
 	}
 endif;
 
@@ -1005,7 +1047,7 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 			$blocks      = $styles['blocks'] ?? null;
 			foreach ( is_array( $blocks ) ? $blocks : array() as $block_type => $block_styles ) {
 				$block_font = metis_get_design_guide_font_slug( $block_styles['typography']['fontFamily'] ?? '' );
-				if ( null !== $block_font && $block_font !== $body_font ) {
+				if ( null !== $block_font && 'inherit' !== $block_font && $block_font !== $body_font ) {
 					$block_fonts[ $block_font ][] = $block_type;
 				}
 			}
@@ -1128,13 +1170,13 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 		if ( ! empty( $pattern_content ) ) {
 			$guide['patternContent'] = array();
 			foreach ( array_intersect( $pattern_content, $theme_pattern_slugs ) as $slug ) {
-				$pattern = $registry->get_registered( $slug );
-				if ( null === $pattern ) {
+				$content = metis_get_design_guide_pattern_content( $slug, $theme_pattern_slugs );
+				if ( null === $content ) {
 					continue;
 				}
 				$guide['patternContent'][] = array(
-					'slug'    => $pattern['name'],
-					'content' => is_string( $pattern['content'] ) ? trim( $pattern['content'] ) : '',
+					'slug'    => $slug,
+					'content' => $content,
 				);
 			}
 		}
@@ -1204,11 +1246,12 @@ if ( ! function_exists( 'metis_get_design_guide' ) ) :
 			$guide['guidelines'] = array(
 				__( 'Build pages from the patterns in pagePatterns before writing blocks by hand. Choose the pattern that fits each section, pass its slug in patternContent to get its block markup, and save that markup with the sample text, links and images replaced by the site\'s own. Keep its blocks, attributes and class names as they are, since they carry the design. Repeat or remove repeated items, such as a card or a row, to fit the content. Write a section by hand only when no pattern fits.', 'metis' ),
 				__( 'Style with the presets in this guide, by slug, rather than with literal values. Every style variation redefines all fourteen colors and the whole font size scale, and the Dark Mode switch redefines the colors again for the visitor, so a literal value keeps the look of one palette under all the others.', 'metis' ),
-				__( 'The colors come in pairs: base and contrast are the page, accent-3 with base is that pair inverted for a dark section, and accent-4 and base-3 are the secondary inks on each of those grounds. Read each color\'s role before picking one.', 'metis' ),
+				__( 'The colors come in pairs: base and contrast are the page, accent-3 with base is that pair inverted, and accent-4 and base-3 are the secondary inks on each of those grounds. Read each color\'s role before picking one.', 'metis' ),
 				__( 'Reach for a block\'s own settings first, including the @mobile and @tablet responsive styles, then a utility class from the utilityClasses section, and only then CSS.', 'metis' ),
 				__( 'Each template and template part holds a single Pattern block, and that pattern holds the markup. To change one on this site, save new markup to the template or template part itself.', 'metis' ),
 				__( 'Hidden patterns are there to fill templates, template parts and sections nested in them, not to be inserted on their own.', 'metis' ),
-				__( 'Small labels and taglines use a Paragraph with the Eyebrow block style, not a low-level heading, so the document outline stays readable. Keep one h1 per page.', 'metis' ),
+				__( 'Small labels and taglines use a Paragraph with the Eyebrow block style, not a low-level heading, so the document outline stays readable.', 'metis' ),
+				__( 'Keep one h1 per page. The Pages template already prints the page title as the h1, so a pattern added to a page that has an h1 of its own, as several hero patterns do, needs it changed to an h2. Keep that h1 only when the page uses the Page without Title template.', 'metis' ),
 				__( 'Anything with motion stops for a visitor who asks their device to reduce motion. Keep that true for anything you add.', 'metis' ),
 			);
 		}
