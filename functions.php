@@ -8,6 +8,9 @@
  * @since Metis 1.0
  */
 
+// The design guide ability, for agents working on a live site.
+require_once get_parent_theme_file_path( 'inc/abilities.php' );
+
 if ( ! function_exists( 'metis_editor_style' ) ) :
 	/**
 	 * Load the theme stylesheet and editor-style.css in the Editor.
