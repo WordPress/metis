@@ -2,7 +2,7 @@
 
 How to design with Mētis: what each preset is for, how the theme uses it, and what the style variations, templates, parts, block styles and utility classes give you. [Writing patterns](#writing-patterns) covers what a new pattern needs. [AGENTS.md](AGENTS.md) covers working on the theme's files.
 
-On a live site the same model is available through the Abilities API, as `metis/get-design-guide`: read-only, needs `edit_theme_options`, and read from the site as it is, so it follows the active style variation and anything changed in Global Styles. Call it with no arguments for the basic sections, which include `pagePatterns` — the patterns to build a page from, as a slug and a description each. Pass `fields` for the larger lists: style variations, block styles, utility classes, patterns, templates and template parts. Pass `patternContent` with pattern slugs to get their block markup, which is how an agent builds a page from the theme's own patterns rather than writing the blocks by hand.
+On a live site the same model is available through the Abilities API, as `metis/get-design-guide`: read-only, needs `edit_theme_options`, and read from the site as it is, so it follows the active style variation and anything changed in Global Styles. Call it with no arguments for the basic sections, which include `pagePatterns` — the patterns to build a page from, as a slug and a description each. Pass `fields` for the larger lists: style variations, block styles, utility classes, patterns, templates and template parts. Pass `patternContent` with pattern slugs to get their block markup, with any theme pattern nested in them already resolved, which is how an agent builds a page from the theme's own patterns rather than writing the blocks by hand.
 
 ## Mētis
 
@@ -16,22 +16,22 @@ Fourteen palette colors. The slugs are Twenty Twenty-Five's, and every style var
 
 | Slug | Default name | Role | Where the theme uses it |
 | --- | --- | --- | --- |
-| `base` | Snow | Page background, and the ink on dark grounds | The root background; text, links and borders inside `accent-3` sections |
+| `base` | Snow | Page background, and the ink on inverted grounds | The root background; text, links and borders inside `accent-3` sections |
 | `contrast` | Black | Text | Body text, headings, links, Separators, button fill, paragraphs inside quotes |
-| `accent-3` | Strong Contrast | The dark ground | Inverted sections and cards. Same value as `contrast` in every palette, but it is a background, never an ink |
+| `accent-3` | Strong Contrast | The inverted ground | Inverted sections and cards: dark in a light palette, light in a dark one. Same value as `contrast` in every palette, but it is a background, never an ink |
 | `accent-4` | Black 75% | Secondary ink | The meta voice: dates, authors, terms, excerpts, Read more, comment dates, search placeholders, quote text. Also link hover, and the hover color of field borders |
 | `accent-5` | Black 5% | Faint fill | The pressed state of a Button, the Close pill in the Navigation Overlay, the `shadow-2` shadow, and the Veil gradients |
 | `accent-6` | Border | Faint line | Field, Date and Read more borders, and the `❝` of quotes. Same value as `accent-5`, but it is a line, never a fill |
-| `base-3` | Snow 75% | Secondary ink on dark grounds | Meta text, navigation and links inside `accent-3` sections, where `accent-4` would disappear |
+| `base-3` | Snow 75% | Secondary ink on inverted grounds | Meta text, navigation and links inside `accent-3` sections, where `accent-4` would disappear |
 | `base-2` | White | Raised surface | The ground of Quotes, Pullquotes and comment bubbles; button text |
 | `accent-1` | Gold | Accent | The top color of the Gradient block style, and the Code block's border |
-| `accent-2` | Coral | Accent | Available as a preset and a gradient; no pattern uses it |
-| `accent-7` | Green | Accent | Available as a preset and a gradient; no pattern uses it |
-| `accent-8` | Blue | Accent | Available as a preset and a gradient; no pattern uses it |
+| `accent-2` | Coral | Accent | Patterns use it only through its gradient, `gradient-2` |
+| `accent-7` | Green | Accent | Patterns use it only through its gradient, `gradient-3` |
+| `accent-8` | Blue | Accent | Patterns use it only through its gradient, `gradient-4` |
 | `accent-9` | Periwinkle | Accent | The Gradient's top color when the visitor's device is in dark mode; the stat cards in the Business starter site |
 | `accent-10` | Pink | Accent | The cover labels in the Portfolio starter site |
 
-Four pairs do the work. `base` and `contrast` are the page: background and ink. `accent-3` and `base` are that pair inverted: a dark band with light text, which is how Mētis builds every inverted section, card and overlay rather than keeping a second set of colors. `accent-4` and `base-3` are the secondary inks for each of those grounds. `base-2` is the raised surface that sits on either.
+Four pairs do the work. `base` and `contrast` are the page: background and ink. `accent-3` and `base` are that pair inverted: a dark band with light text in a light palette and the reverse in a dark one, which is how Mētis builds every inverted section, card and overlay rather than keeping a second set of colors. `accent-4` and `base-3` are the secondary inks for each of those grounds. `base-2` is the raised surface that sits on either.
 
 Two slugs share a value with a neighbour on purpose, because the roles are what the style variations keep apart, not the hues: `accent-3` repeats `contrast`, and `accent-6` repeats `accent-5`. Treat them as distinct anyway — a variation is free to pull them apart, and `accent-3` as a text color or `accent-6` as a fill will read as a mistake the moment one does.
 
@@ -137,7 +137,7 @@ The slugs follow Twenty Twenty-Five, which is why the scale runs `xx-large`, `3-
 -   **Weight** is 400 for text, 500 for the lighter meta blocks, 600 for headings, buttons and the Eyebrow, and 700 for Query Pagination.
 -   **Writing mode** is on.
 -   **`text-wrap: pretty`** is set in `style.css` on every heading, paragraph, blockquote and caption, so lines break more evenly. The `balance-text` class switches a short heading to `text-wrap: balance`.
--   **Headings are for structure, not for size.** Small labels and taglines use a Paragraph with the Eyebrow style, not an `h5` or `h6`, so the document outline stays readable. Each template carries one `h1` — a Heading, the Post Title, or the Query Title, which renders one by default. Two exceptions: `page-no-title` leaves the `h1` to the page's own content, and the News starter site holds a desktop and a mobile copy of its hero heading, only one of which is ever visible.
+-   **Headings are for structure, not for size.** Small labels and taglines use a Paragraph with the Eyebrow style, not an `h5` or `h6`, so the document outline stays readable. Each template carries one `h1` — a Heading, the Post Title, or the Query Title, which renders one by default. Two exceptions: `page-no-title` leaves the `h1` to the page's own content, and the News starter site holds a desktop and a mobile copy of its hero heading, only one of which is ever visible. Several hero patterns carry an `h1` too, so on a page that uses the default template, which already prints the title as one, change the pattern's to an `h2`.
 
 ## Spacing and layout
 
