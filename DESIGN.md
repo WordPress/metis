@@ -44,7 +44,7 @@ Two slugs share a value with a neighbour on purpose, because the roles are what 
 -   **Links** carry `contrast` with an underline and go `accent-4` on hover. Navigation, Site Title and Post Title links do the reverse: no underline until hover. The `no-underline` utility class gives any other group the same behaviour.
 -   **Buttons** fill with `contrast`, with `base-2` text, a 1px `contrast` border and 20px corners. Hover and focus drop the fill to `contrast` at 85%; pressing turns it `accent-5`, and every Button grows on hover and squishes on press (`style.css`). Core's Outline variation keeps the Veil rise gradient behind a light grey border.
 -   **Form fields** — Search, the comment form and Jetpack forms — fill with the ink at 3.14%, written as `rgb(from var(--wp--preset--color--contrast) r g b / 3.14%)` so it follows the palette, with a 1px `accent-6` border, 5px corners (3px on a checkbox) and Open Runde text. The border turns `accent-4` on hover and focus.
--   **The accents are not link or button colors.** `accent-1`, `accent-2`, `accent-7` to `accent-10` exist for grounds, gradients and small marks. `accent-1` and `accent-9` are the only two the theme itself leans on, both in the Gradient block style.
+-   **The accents are not link or button colors.** `accent-1`, `accent-2`, `accent-7` to `accent-10` exist for grounds, gradients and small marks.
 -   **Lines** are 1px. Separators use `currentColor` with `contrast` as the text color; the dotted rules in the Tabs rail use `currentColor`; everything faint uses `accent-6`.
 -   **Light or dark is not recorded.** Mētis sets no `settings.custom.controlScheme`. Four palettes are light — the default, Aeaea, Aeolia and Ithaca — and three are dark: Ismarus, Ogygia and Cimmeria. Read the variation's `base` to tell which.
 -   **Three literals in the theme.** The Button Outline variation's border is `#d8d8d8`, so it stays the same grey under every palette, and the `shadow-1` and `shadow-3` presets carry their own ink values. They are the only hard-coded colors in the design, and exceptions rather than a precedent — `shadow-2` shows the preferred form, built from `accent-5`.
@@ -62,7 +62,7 @@ Twelve presets, all vertical. Core's defaults are off. The style variations defi
 | Slugs | Name | What it is |
 | --- | --- | --- |
 | `gradient-1` … `gradient-6` | Accent fade 1 … 6 | The matching accent fading into a transparent page background |
-| `gradient-7`, `gradient-8` | Veil fade, Veil rise | `accent-5` fading down, or rising from nothing to `accent-5`. The most-used pair: a barely-there wash on cards and sections |
+| `gradient-7`, `gradient-8` | Veil fade, Veil rise | `accent-5` fading down, or rising from nothing to `accent-5`. A barely-there wash on cards and sections |
 | `gradient-9`, `gradient-10` | Haze fade, Haze rise | The page background at 60% fading down, or rising. For scrims over images |
 | `gradient-11`, `gradient-12` | Surface fade, Surface rise | `base-2` fading down from 40%, or rising to 60%. For scrims on light artwork |
 
@@ -106,7 +106,7 @@ Everything that annotates content shares one treatment: **Open Runde, Small, wei
 
 For meta text you write yourself, there is a block style instead of a preset:
 
-**Eyebrow** (`is-style-eyebrow`), on Paragraph, Heading and the Navigation Overlay's Close button, is the small uppercase line that opens a section: Open Runde, Small, weight 600, line-height 1.6, letter-spacing 0.01rem, uppercase. It is built from `style_data` in `functions.php`, so the Editor renders it natively and every property stays editable on the block. It is the most-used style in the theme — nearly every section in every pattern opens with one.
+**Eyebrow** (`is-style-eyebrow`), on Paragraph, Heading and the Navigation Overlay's Close button, is the small uppercase line that opens a section: Open Runde, Small, weight 600, line-height 1.6, letter-spacing 0.01rem, uppercase. It is built from `style_data` in `functions.php`, so the Editor renders it natively and every property stays editable on the block. Nearly every section opens with one.
 
 A style variation that changes the text font leaves the meta voice alone, since those blocks name Open Runde directly.
 
@@ -116,7 +116,7 @@ Eight steps. Core's default sizes are off, and `fluid` is on.
 
 | Slug | Name | Size | Used for |
 | --- | --- | --- | --- |
-| `x-small` | X-Small | 0.75rem | Fine print. Only the Magazine starter site uses it |
+| `x-small` | X-Small | 0.75rem | Fine print |
 | `small` | Small | 0.875rem | The meta voice, h6, buttons |
 | `medium` | Medium | 1.125rem | Body text, post content, h5, Tabs, Query Title. Set in `theme.json`; no pattern needs to ask for it |
 | `large` | Large | 1.25rem | Comments pagination and Accordion headings from `theme.json`; in patterns, the Post Title in lists and cards |
@@ -160,7 +160,7 @@ Seven steps. Core's default sizes are off.
 -   **Widths:** content 742px, wide 1320px.
 -   **Root padding:** spacing `40` left and right, nothing top or bottom, with root-padding-aware alignments, so full-width blocks reach the screen edges.
 -   **Root block gap** is spacing `40`; Post Content and the Post Template both set `40` as well.
--   **The masthead frame.** Every template opens with a full-width group named "Masthead with Gradient" carrying a 10px border in the page background color, which reads as an inset frame around the header and hero. Ten of the sixteen templates also give it the Gradient block style; the six starter sites put their own hero there instead.
+-   **The masthead frame.** Every template opens with a full-width group named "Masthead with Gradient" carrying a 10px border in the page background color, which reads as an inset frame around the header and hero. Most templates also give it the Gradient block style; the six starter sites put their own hero there instead.
 -   **No gap above the footer:** `style.css` zeroes the footer part's top margin.
 
 ### Responsive styles
@@ -171,11 +171,11 @@ Mētis does its responsive work in block attributes, not in media queries. A blo
 "style":{"spacing":{"padding":{"top":"var:preset|spacing|80"}},"@tablet":{"spacing":{"padding":{"top":"var:preset|spacing|50"}}}}
 ```
 
-55 of the 117 patterns use them, for padding and block gap, font size, borders, minimum heights, and the flex sizes of a Row's children. The masthead frame is the clearest case: a 10px `base` border on the top, right and left, set to `0px` and `none` at both `@tablet` and `@mobile`, so the frame is a desktop detail and phones get an edge-to-edge hero.
+Patterns use them for padding and block gap, font size, borders, minimum heights, and the flex sizes of a Row's children. The masthead frame is the clearest case: a 10px `base` border on the top, right and left, set to `0px` and `none` at both `@tablet` and `@mobile`, so the frame is a desktop detail and phones get an edge-to-edge hero.
 
-Reach for these before a [utility class](#utility-classes) or custom CSS. They are editable in the Editor, they travel with the block, and they are why the theme could retire two of its own utility classes. `theme.json` uses the same keys in `styles.blocks`, for the Tab List's padding and for two font sizes.
+Reach for these before a [utility class](#utility-classes) or custom CSS. They are editable in the Editor and they travel with the block. `theme.json` uses the same keys in `styles.blocks`.
 
-Mētis sets no `settings.breakpoints`, so the breakpoints are WordPress's defaults. The handful of hard breakpoints left in `style.css` — 480px, 782px and 783px — are there only for layouts that need a different structure rather than different values, such as `tabs-split` and `no-stacking`.
+Mētis sets no `settings.breakpoints`, so the breakpoints are WordPress's defaults. The few hard breakpoints left in `style.css` are there only for layouts that need a different structure rather than different values, such as `tabs-split` and `no-stacking`.
 
 ## Corners and lines
 
@@ -183,7 +183,7 @@ Six radius presets, set in `settings.border.radiusSizes` and referenced as `var:
 
 | Slug | Size | Where |
 | --- | --- | --- |
-| `x-small` | 2px | The images in the vertical Tabs pattern, its only use |
+| `x-small` | 2px | The images in the vertical Tabs pattern |
 | `small` | 5px | Featured Images, Avatars, form fields, images in patterns, the fourth corner of a comment bubble |
 | `medium` | 10px | Quotes, Pullquotes, the Playlist, the Navigation Overlay's Close button, cards in patterns |
 | `large` | 15px | The newsletter and pricing cards, the alternating features rows, the minimal header's pill |
@@ -216,7 +216,7 @@ Beyond color and type, each variation also carries a few per-block adjustments, 
 
 ## Block styles
 
-`functions.php` registers eight. The class is `is-style-` plus the name.
+`functions.php` registers eight, and `styles/blocks/card.json` adds Card. The class is `is-style-` plus the name.
 
 | Style | Class | Blocks | What it does |
 | --- | --- | --- | --- |
@@ -228,6 +228,7 @@ Beyond color and type, each variation also carries a few per-block adjustments, 
 | Blank | `is-style-blank` | Quote | Keeps the bubble, drops the `❝`. CSS in `theme.json` |
 | Overlap | `is-style-overlap` | Accordion | Closed items sit 40px over the one above, 15px on tablet and phone, and part as one opens. CSS in `theme.json` |
 | Plain | `is-style-plain` | Post Author Name | Drops the small `¬` the theme puts before an author's name. CSS in `theme.json` |
+| Card | `is-style-card` | Group | A raised card: the Surface fade over the Veil fade, a hairline gradient rim, 11px corners and spacing `30` padding. Defined in `styles/blocks/card.json` |
 
 Two of them need a little care:
 
@@ -244,26 +245,24 @@ Every template is a one-line delegate to a pattern of the same name: `templates/
 
 | Template | Pattern | Header | Footer | Shows |
 | --- | --- | --- | --- | --- |
-| `front-page` | `metis/front-page` | `header` | `footer` | A rotating hero labelled Templates, Patterns and Variations, an about band, two post lists, and a tour of the patterns and the six starter templates |
-| `index` | `metis/index` | `header` | `footer` | The post feed as media rows |
-| `archive` | `metis/archive` | `header` | `footer` | The archive title over the same media rows |
-| `search` | `metis/search` | `header` | `footer` | The search title, then results as media rows. The field comes from the header, as on 404 |
-| `single` | `metis/single` | `header` | `footer` | One column: the featured image in the masthead, title, a meta row, content, sharing buttons, an "About the article" block of author, categories and related topics, then comments |
-| `single-no-image` | `metis/single-no-image` | `header` | `footer` | The same without the featured image, laid out 66/33 with an author card and related posts in the side column |
-| `single-with-sidebar` | `metis/single-with-sidebar` | `header-filled` | `footer` | The same 66/33 body, under a full-bleed `metis-motion-blur` Cover of the featured image |
+| `front-page` | `metis/front-page` | `header` | `footer` | The theme's own showcase: a rotating hero, post lists and a tour of the patterns |
+| `index` | `metis/index` | `header` | `footer` | The post feed in media columns |
+| `archive` | `metis/archive` | `header` | `footer` | The archive title over the same columns |
+| `search` | `metis/search` | `header` | `footer` | The search title, then results as a media list |
+| `single` | `metis/single` | `header` | `footer` | The post in one column, with the featured image in the masthead, then comments |
+| `single-no-image` | `metis/single-no-image` | `header` | `footer` | The post without its featured image, beside a side column |
+| `single-with-sidebar` | `metis/single-with-sidebar` | `header-filled` | `footer` | The same body, under a full-width Cover of the featured image with the Motion blur style |
 | `page` | `metis/page` | `header` | `footer` | Title and content |
 | `page-no-title` | `metis/page-no-title` | `header` | `footer` | Content only |
-| `404` | `metis/404` | `header` | `footer` | A heading and a line of text pointing at search. The field itself comes from the header, so a site on Header, minimal needs a Search block added here |
-| `business` | `metis/business` | `header-filled` | `footer` | The Landmark studio: hero, services, clients, features, team, testimonial, pricing, FAQ, posts, newsletter |
-| `news` | `metis/news` | `header-minimal` | `footer-links` | Parallel: a featured story, four-column desk, archive list and newsletter |
-| `magazine` | `metis/magazine` | `header-filled` | `footer-links` | Almanac: the current issue, a category filter, the people behind it and the archive |
-| `portfolio` | `metis/portfolio` | `header-filled` | `footer-contact` | Cora Vale: selected work, a ledger bio, dated experience and a playlist |
-| `writer` | `metis/writer` | `header-minimal` | `footer-tagline` | Iris Calder: a featured book with praise, writings, books, talks and a timeline |
-| `personal` | `metis/personal` | `header-minimal` | `footer` | Ada Fenn: a portrait, a bleeding accordion list and recent posts |
+| `404` | `metis/404` | `header` | `footer` | A heading and a line of text pointing at search |
+| `business` | `metis/business` | `header-filled` | `footer` | Landmark, a studio's landing page |
+| `news` | `metis/news` | `header-minimal` | `footer-links` | Parallel, a news front page |
+| `magazine` | `metis/magazine` | `header-filled` | `footer-links` | Almanac, a magazine issue |
+| `portfolio` | `metis/portfolio` | `header-filled` | `footer-contact` | Cora Vale, a designer's portfolio |
+| `writer` | `metis/writer` | `header-minimal` | `footer-tagline` | Iris Calder, an author's site |
+| `personal` | `metis/personal` | `header-minimal` | `footer` | Ada Fenn, a personal site |
 
 The last six are the starter sites. They are registered in `theme.json` under `customTemplates` for pages, alongside Page without Title (`page-no-title`) and the two single variants, so an editor picks them per page or post.
-
-Mētis's template patterns carry no `Template Types:` header — the delegate file in `templates/` is what ties a pattern to a template.
 
 ### Template parts
 
@@ -271,9 +270,9 @@ Mētis's template patterns carry no `Template Types:` header — the delegate fi
 | --- | --- | --- | --- |
 | `header` | header | `metis/header` | Front page, blog, archive, search, 404, both pages, Single, Single without Image. Uppercase title, a search bar, and the menu button that opens the Navigation Overlay |
 | `header-filled` | header | `metis/header-filled` | Business, Magazine, Portfolio, Single with Sidebar. An inline menu on a dark bar, falling back to core's own responsive overlay |
-| `header-minimal` | header | `metis/header-minimal` | News, Writer, Personal. An inline menu in a rounded pill, and the Dark Mode switch |
+| `header-minimal` | header | `metis/header-minimal` | News, Writer, Personal. A rounded pill with a menu button and the Dark Mode switch |
 | `navigation-overlay` | navigation-overlay | `metis/navigation-overlay` | The `header` part, whose Navigation sets `"overlayMenu":"always"` and `"overlay":"navigation-overlay"`. Carries the Dark Mode switch |
-| `comments` | uncategorized | `metis/comments` | Single, and Single with Sidebar through its content pattern |
+| `comments` | uncategorized | `metis/comments` | The three single templates |
 | `footer` | footer | `metis/footer` | Everything but Magazine, News, Portfolio and Writer. A Fit Text watermark on a gradient |
 | `footer-contact` | footer | `metis/footer-contact` | Portfolio |
 | `footer-links` | footer | `metis/footer-links` | News, Magazine |
@@ -283,28 +282,28 @@ The `header` and `header-filled` parts include a search field and `header-minima
 
 ### Patterns
 
-`patterns/` holds every template and part's markup plus the insertable library — 117 files in one flat directory, named by section and role: `posts-media.php`, `about-ledger.php`, `work-covers.php`, `header-filled.php`. The names follow the default themes, so the file name says what the pattern is rather than where it sits in a list.
+`patterns/` holds every template and part's markup plus the insertable library, in one flat directory, named by section and role: `posts-media.php`, `about-ledger.php`, `work-covers.php`, `header-filled.php`. The names follow the default themes, so the file name says what the pattern is rather than where it sits in a list.
 
-Insertable patterns use core's pattern categories as they are, with three exceptions `functions.php` registers: `metis_page` (Pages) for the six full page layouts, `metis_posts` (Post layouts) for the theme's own post listings, and `metis_clients` (Clients) for the logo row. Core's generic Query Loop patterns are unregistered, so the inserter shows one Posts group rather than three.
+Insertable patterns use core's pattern categories as they are, with three exceptions `functions.php` registers: `metis_page` (Pages) for the six full page layouts, `metis_posts` (Post layouts) for the theme's own post listings, and `metis_clients` (Clients) for the logo row.
 
-38 of the 117 carry `Inserter: no`, in two groups:
+Patterns that only fill a template, a part or a nested section carry `Inserter: no`, in two groups:
 
--   **Template patterns**, named after the template they fill: `index`, `archive`, `search`, `404`, `front-page`, `page`, `page-no-title`, the three singles, and the six starter sites — sixteen in all.
--   **Shared sections**, named `hidden-*`: seventeen of them, each nested in more than one place. `hidden-business-content` is the body of both the Business template and the Business page pattern, which is how the two stay identical without being generated.
+-   **Template patterns**, named after the template they fill: `index`, `archive`, `search`, `404`, `front-page`, `page`, `page-no-title`, the three singles, and the six starter sites.
+-   **Shared sections**, named `hidden-*`, each nested in more than one place. `hidden-business-content` is the body of both the Business template and the Business page pattern, which is how the two stay identical without being generated.
 
 A handful of older hidden sections keep their own names: `business-newsletter`, `news-newsletter`, `sharing-buttons`, `footer-newsletter-card` and `comments`.
 
 The header, footer and Navigation Overlay patterns *are* insertable, but each carries a `Block Types` header scoping it to its template part — `core/template-part/header`, `/footer` or `/navigation-overlay` — so it is offered when editing that part rather than when building a page.
 
-The six `page-*.php` patterns are the starter sites as a single insertable pattern. Each is a thin wrapper: a masthead section and the same `hidden-*` content pattern the matching template uses, so a change to the section reaches both. Build a page from the section patterns unless one of the six fits whole: `page-business` resolves to about 590 lines of markup across thirteen patterns, which is a great deal to edit down if only part of it was wanted.
+The six `page-*.php` patterns are the starter sites as a single insertable pattern. Each is a thin wrapper: a masthead section and the same `hidden-*` content pattern the matching template uses, so a change to the section reaches both. Build a page from the section patterns unless one of the six fits whole: a whole page is a great deal of markup to edit down if only part of it was wanted.
 
-**Jetpack is optional.** The nine patterns built around Jetpack's form block — `cta-newsletter`, `cta-newsletter-card` and the seven `form-*` patterns — are unregistered when that block isn't available, so they never appear broken in the inserter. The template sections that use one check for the block first and print nothing without it, so the templates stay complete either way.
+**Jetpack is optional.** The patterns built around Jetpack's form block — `cta-newsletter`, `cta-newsletter-card` and the `form-*` patterns — are unregistered when that block isn't available, so they never appear broken in the inserter. The template sections that use one check for the block first and print nothing without it, so the templates stay complete either way.
 
 ## Utility classes
 
 Most of what `style.css` adds beyond `theme.json` is a set of opt-in classes for layouts the Editor cannot make on its own. Select a block, open **Advanced → Additional CSS class(es)**, and type the name; separate several with spaces. Doubled selectors (`.fill-cover.fill-cover`) let a class win over the block's own layout settings.
 
-Prefer the Editor's own settings where they reach, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles). Seven classes have already been retired that way: `grow` and `fill-width` became the block's flex and width controls, `equal-widths` the Grid layout, `equal-widths-phone` a phone-only Button width, `indent-first-line` the Heading's line indent, `no-symbol` the Plain block style on Post Author Name, and `no-stroke` the block's own border settings. `metis-day-night` went with them, unused. If you remember any of them, reach for the block's own settings.
+Prefer the Editor's own settings where they reach, including the `@mobile` and `@tablet` keys in [Responsive styles](#responsive-styles).
 
 ### Layout helpers
 
@@ -331,7 +330,7 @@ These three go on the **Post Template**, and all of them count only visible item
 | Class | What it does |
 | --- | --- |
 | `balance-text` | Evens out the line lengths of a heading |
-| `no-underline` | Links inside show no underline until hover or focus. The most-used class in the theme, on every meta row |
+| `no-underline` | Links inside show no underline until hover or focus. Used on every meta row |
 
 ### Image helpers
 
@@ -372,7 +371,7 @@ What a pattern in Mētis needs, on top of the [block patterns reference](https:/
 -   **Title** reads "Section, what makes this one different": `Posts, media list`, `About, ledger and portrait`, `Footer, watermark on gradient`. Template and part patterns take the plain name of what they fill.
 -   **Slug** is `metis/` plus the file name, and the two must match.
 -   **Description** is a full sentence saying what the pattern is, then what is in it. Patterns hidden from the inserter need one too, since agents read them through the REST API at `/wp/v2/block-patterns/patterns`.
--   **Categories** come from core's list, plus `metis_page` and `metis_clients`. A pattern with no category does not appear in the inserter under a heading of its own.
+-   **Categories** come from core's list, plus `metis_page`, `metis_posts` and `metis_clients`. A pattern with no category does not appear in the inserter under a heading of its own.
 -   **`Inserter: no`** goes on any pattern that only fills a template, a part or a section nested in a template.
 -   **Block Types** suggests the pattern when someone inserts that block: `core/query` for the Posts patterns, `jetpack/contact-form` for the Form patterns, `core/post-content` for the page patterns.
 -   **Post Types** and **Viewport Width** go on the full page patterns: `Post Types: page, wp_template` and `Viewport Width: 1400`.
@@ -390,7 +389,7 @@ Every user-visible string goes through an [i18n function](https://developer.word
 <!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'Image Wrapper', 'Name of a Group block', 'metis' ); ?>"}} -->
 ```
 
-That is why `esc_html_x()` is the most-used i18n function in the theme. Put a translator comment above any string with a placeholder.
+Put a translator comment above any string with a placeholder.
 
 ### Images
 
@@ -411,7 +410,7 @@ Markup built in the Editor carries attributes that mean nothing on another site.
 -   **Attachment and post IDs**, both the `id` attribute and the `wp-image-<id>` class.
 -   **`theme` on template part blocks.** The area comes from `templateParts` in `theme.json`, so the slug is enough.
 -   **`patternName` and `categories` in block metadata**, which the Editor writes into blocks inserted from a pattern. Keep the rest, such as `name`.
--   **`queryId` on Query blocks** — unless the page carries more than one custom query with pagination, where each needs its own. Four patterns legitimately keep one: the Magazine and News starter sites and their two page patterns.
+-   **`queryId` on Query blocks** — unless the page carries more than one custom query with pagination, where each needs its own.
 -   **Absolute URLs to uploads**, in place of a theme URI for a bundled asset.
 
 ### Presets and classes
