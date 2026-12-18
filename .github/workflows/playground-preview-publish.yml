@@ -1,0 +1,68 @@
+name: Playground Preview Publish
+
+# Posts a WordPress Playground preview link on the pull request once the build
+# workflow has zipped the theme. GitHub always runs this workflow from the
+# default branch and it never checks out pull request code, so it can safely
+# get write access, including for pull requests from forks.
+on:
+    workflow_run:
+        workflows: ['Playground Preview Build']
+        types: [completed]
+
+# Disable permissions for all available scopes by default.
+# Any needed permissions are configured at the job level.
+permissions: {}
+
+jobs:
+    publish:
+        name: Post the preview link
+        permissions:
+            # Uploads the theme ZIP to the `ci-artifacts` prerelease so
+            # Playground can download it.
+            contents: write
+            pull-requests: write
+        uses: WordPress/action-wp-playground-pr-preview/.github/workflows/preview-publish.yml@v4
+        with:
+            mode: comment
+            # Mirrors .github/blueprint.json, installing the theme from the
+            # pull request instead of trunk.
+            blueprint: |
+                {
+                    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+                    "landingPage": "/",
+                    "preferredVersions": {
+                        "php": "8.3",
+                        "wp": "latest"
+                    },
+                    "login": true,
+                    "steps": [
+                        {
+                            "step": "setSiteOptions",
+                            "options": {
+                                "blogname": "Mētis"
+                            }
+                        },
+                        {
+                            "step": "installTheme",
+                            "themeData": {
+                                "resource": "url",
+                                "url": "{{ARTIFACT_URL:metis}}"
+                            },
+                            "options": {
+                                "activate": true,
+                                "targetFolderName": "metis"
+                            }
+                        },
+                        {
+                            "step": "resetData",
+                            "contentTypes": [ "posts", "pages" ]
+                        },
+                        {
+                            "step": "importWxr",
+                            "file": {
+                                "resource": "url",
+                                "url": "https://raw.githubusercontent.com/WordPress/metis/trunk/.github/metis-demo-content.xml"
+                            }
+                        }
+                    ]
+                }
