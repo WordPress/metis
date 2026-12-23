@@ -29,7 +29,9 @@ jobs:
           script: |
             const body = context.payload.pull_request.body || '';
             const author = context.payload.pull_request.user.login;
-            const regex = /(?:close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved):? +#(\d+)/gi;
+            // \b keeps words that only end in a keyword, such as "prefix #12"
+            // or "unresolved #4", from counting as links.
+            const regex = /\b(?:close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved):? +#(\d+)/gi;
 
             const issueNumbers = new Set();
             let match;
@@ -39,10 +41,16 @@ jobs:
 
             for (const issue_number of issueNumbers) {
               core.info(`Assigning issue #${issue_number} to @${author}`);
-              await github.rest.issues.addAssignees({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number,
-                assignees: [author],
-              });
+              try {
+                await github.rest.issues.addAssignees({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number,
+                  assignees: [author],
+                });
+              } catch (error) {
+                // A number that isn't an issue here, such as a typo, shouldn't
+                // stop the other links from being assigned.
+                core.warning(`Couldn't assign #${issue_number}: ${error.message}`);
+              }
             }

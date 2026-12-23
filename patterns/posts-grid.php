@@ -2,7 +2,7 @@
 /**
  * Title: Posts, archive grid
  * Slug: metis/posts-grid
- * Categories: posts
+ * Categories: metis_posts
  * Block Types: core/query
  * Description: Recent posts in a flat archive grid with taxonomy meta.
  *
