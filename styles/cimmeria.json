@@ -94,6 +94,25 @@
 					"slug": "duotone-2"
 				}
 			]
+		},
+		"custom": {
+			"mode": {
+				"base": "#FAFAFA",
+				"contrast": "#1A1A1A",
+				"accent-3": "#1A1A1A",
+				"accent-4": "#1a1a1abf",
+				"accent-5": "#1A1A1A0D",
+				"accent-6": "#1A1A1A0D",
+				"base-3": "#FAFAFABF",
+				"base-2": "#FFFFFF",
+				"accent-1": "#FFC844",
+				"accent-2": "#FFA080",
+				"accent-7": "#81DF6E",
+				"accent-8": "#4dc3ff",
+				"accent-9": "#A8AEF0",
+				"accent-10": "#EC86F9",
+				"artwork": "brightness(0)"
+			}
 		}
 	}
 }
