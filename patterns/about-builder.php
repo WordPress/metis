@@ -18,8 +18,8 @@
 <p class="is-style-eyebrow"><?php esc_html_e( 'About', 'metis' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"className":"text-balance","fontSize":"xx-large"} -->
-<h2 class="wp-block-heading text-balance has-xx-large-font-size"><?php esc_html_e( 'Ada Feen builds the tools others use and would rather fix the drawer than talk about the desk.', 'metis' ); ?></h2>
+<!-- wp:heading {"className":"balance-text","fontSize":"xx-large"} -->
+<h2 class="wp-block-heading balance-text has-xx-large-font-size"><?php esc_html_e( 'Ada Feen builds the tools others use and would rather fix the drawer than talk about the desk.', 'metis' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
