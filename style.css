@@ -14,13 +14,6 @@ Text Domain: metis
 Tags: one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, blog, portfolio, news
 */
 
-/*
- * The site and the Editor load style.min.css, built from this file with
- * `npm run build`. The Editor then loads assets/css/editor-style.css.
- */
-
-/* Base */
-
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;
@@ -37,13 +30,12 @@ h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
 	text-wrap: pretty;
 }
 
-/* Core underlines some child elements (the Accordion title), and thickness
-   doesn't inherit. */
-a,
-button,
-a *,
-button * {
-	text-decoration-thickness: 1px !important;
+/* Hover and focus underlines from theme.json and core reset the thickness.
+   :where() lets a plain selector win, even in Additional CSS. */
+:where(a, button, a *, button *),
+:root :where(a:hover, a:focus-visible),
+.wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+	text-decoration-thickness: 1px;
 	text-underline-offset: 0.1em;
 }
 
@@ -56,10 +48,8 @@ button * {
 }
 
 footer.wp-block-template-part {
-	margin-block-start: 0 !important;
+	margin-block-start: 0;
 }
-
-/* Buttons */
 
 .wp-block-button .wp-block-button__link {
 	transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -77,9 +67,6 @@ footer.wp-block-template-part {
 .wp-block-button.is-style-glossy .wp-block-button__link {
 	position: relative;
 	isolation: isolate;
-	box-shadow:
-		inset 0 1px 1px rgba(255, 255, 255, 0.45),
-		inset 0 -10px 16px -6px rgba(0, 0, 0, 0.20);
 }
 
 .wp-block-button.is-style-glossy .wp-block-button__link::before {
@@ -112,8 +99,6 @@ footer.wp-block-template-part {
 	}
 }
 
-/* Gradient */
-
 .wp-block-group.is-style-gradient-flow {
 	--metis-gradient-top: var(--wp--preset--color--accent-1);
 	background-color: var(--wp--preset--color--base);
@@ -140,43 +125,14 @@ footer.wp-block-template-part {
 	}
 }
 
-.metis-day-night {
-	background-color: var(--wp--preset--color--accent-1);
-}
-
 @media (prefers-color-scheme: dark) {
 	.wp-block-group.is-style-gradient-flow {
 		--metis-gradient-top: var(--wp--preset--color--accent-9);
-	}
-
-	.metis-day-night {
-		background-color: var(--wp--preset--color--accent-9);
 	}
 }
 
 /* Utility classes. Doubled selectors (.fill-cover.fill-cover) outrank the
    block's own layout styles. */
-
-.equal-widths.equal-widths > *:not(.block-list-appender) {
-	flex: 1 1 0;
-	min-width: 0;
-}
-
-.equal-widths.equal-widths > .wp-block-button > .wp-block-button__link,
-.equal-widths.equal-widths > .wp-block-image img {
-	width: 100%;
-}
-
-@media (max-width: 480px) {
-	.equal-widths-phone.equal-widths-phone > *:not(.block-list-appender) {
-		flex: 1 1 0;
-		min-width: 0;
-	}
-
-	.equal-widths-phone.equal-widths-phone > .wp-block-button > .wp-block-button__link {
-		width: 100%;
-	}
-}
 
 .fill-cover.fill-cover > .wp-block-cover__inner-container {
 	align-self: stretch;
@@ -246,26 +202,13 @@ footer.wp-block-template-part {
 	text-wrap: balance;
 }
 
-.indent-first-line {
-	text-indent: 33.33%;
-}
-
 .no-underline a {
-	text-decoration: none;
+	text-decoration-line: none;
 }
 
 .no-underline a:hover,
 .no-underline a:focus-visible {
-	text-decoration: underline;
-}
-
-.no-symbol.no-symbol::before {
-	content: none;
-}
-
-.no-stroke.no-stroke {
-	border-left: none;
-	padding-left: 0;
+	text-decoration-line: underline;
 }
 
 .dim-images.dim-images .wp-block-image img {
@@ -276,11 +219,6 @@ footer.wp-block-template-part {
 .dim-images.dim-images .wp-block-image img:hover,
 .dim-images.dim-images .wp-block-image:focus-within img {
 	opacity: 1;
-}
-
-.wp-block-cover.metis-motion-blur img.wp-block-cover__image-background {
-	filter: url(#metis-motion-blur);
-	transform: scale(1.08);
 }
 
 .menu-and-icon .wp-block-navigation__responsive-container-open {
@@ -313,42 +251,50 @@ footer.wp-block-template-part {
 
 .hero-rotate.hero-rotate > .wp-block-cover {
 	flex: 0 1 15%;
-	aspect-ratio: auto !important;
 	min-height: 0;
 	overflow: hidden;
-	animation: metis-hero-turn-4 16s ease-in-out infinite;
 }
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(2) {
-	animation-delay: 4s;
+.hero-rotate.hero-rotate > .wp-block-cover:first-child {
+	flex-grow: 1;
 }
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(3) {
-	animation-delay: 8s;
-}
+@media (prefers-reduced-motion: no-preference) {
+	.hero-rotate.hero-rotate > .wp-block-cover {
+		animation: metis-hero-turn-4 16s ease-in-out infinite;
+	}
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(4) {
-	animation-delay: 12s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(2) {
+		animation-delay: 4s;
+	}
 
-.hero-rotate.hero-rotate > .wp-block-cover:nth-child(5) {
-	animation-delay: 16s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(3) {
+		animation-delay: 8s;
+	}
 
-/* The default cycle is for four Covers; these retime it for two, three or five. */
-.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover)) > .wp-block-cover {
-	animation-name: metis-hero-turn-2;
-	animation-duration: 8s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(4) {
+		animation-delay: 12s;
+	}
 
-.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover)) > .wp-block-cover {
-	animation-name: metis-hero-turn-3;
-	animation-duration: 12s;
-}
+	.hero-rotate.hero-rotate > .wp-block-cover:nth-child(5) {
+		animation-delay: 16s;
+	}
 
-.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover)) > .wp-block-cover {
-	animation-name: metis-hero-turn-5;
-	animation-duration: 20s;
+	/* The default cycle is for four Covers; these retime it for two, three or five. */
+	.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(2 of .wp-block-cover)) > .wp-block-cover {
+		animation-name: metis-hero-turn-2;
+		animation-duration: 8s;
+	}
+
+	.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(3 of .wp-block-cover)) > .wp-block-cover {
+		animation-name: metis-hero-turn-3;
+		animation-duration: 12s;
+	}
+
+	.hero-rotate.hero-rotate:has(> .wp-block-cover:first-child:nth-last-child(5 of .wp-block-cover)) > .wp-block-cover {
+		animation-name: metis-hero-turn-5;
+		animation-duration: 20s;
+	}
 }
 
 @keyframes metis-hero-turn-2 {
@@ -381,17 +327,6 @@ footer.wp-block-template-part {
 	20% { flex-grow: 1; }
 	24% { flex-grow: 0; }
 	100% { flex-grow: 0; }
-}
-
-/* The !important outranks the retiming rules above. */
-@media (prefers-reduced-motion: reduce) {
-	.hero-rotate.hero-rotate > .wp-block-cover {
-		animation: none !important;
-	}
-
-	.hero-rotate.hero-rotate > .wp-block-cover:first-child {
-		flex-grow: 1;
-	}
 }
 
 .wp-block-tabs.tabs-split {
@@ -459,24 +394,9 @@ footer.wp-block-template-part {
 	}
 }
 
-/* Block fixes */
-
-/* Items that overlap with a -40px top margin, as in "Accordions, bleeding list". */
-.wp-block-accordion-item {
-	position: relative;
-}
-
-.wp-block-accordion-item[style*="margin-top:-40"].is-open {
-	margin-bottom: 40px !important;
-}
-
-.wp-block-accordion-item:not(.is-open) .wp-block-accordion-panel {
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
-}
-
-.wp-block-playlist .wp-block-playlist__tracklist {
-	margin-top: var(--wp--preset--spacing--40) !important;
+/* Core resets the list's margin and already leaves a spacing 20 gap. */
+:where(.wp-block-playlist__tracklist) {
+	padding-top: calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--20));
 }
 
 /* Above .on-top. */

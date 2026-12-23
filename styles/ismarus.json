@@ -76,68 +76,6 @@
 					"slug": "accent-10"
 				}
 			],
-			"gradients": [
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-1) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Rose fade",
-					"slug": "gradient-1"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-2) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Plum fade",
-					"slug": "gradient-2"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-7) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Plum 2 fade",
-					"slug": "gradient-3"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-8) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Plum 3 fade",
-					"slug": "gradient-4"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-9) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Ink fade",
-					"slug": "gradient-5"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-10) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Plum 4 fade",
-					"slug": "gradient-6"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--accent-5) 0%, rgb(from var(--wp--preset--color--accent-5) r g b / 0%) 100%)",
-					"name": "Veil fade",
-					"slug": "gradient-7"
-				},
-				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--accent-5) r g b / 0%) 0%, var(--wp--preset--color--accent-5) 100%)",
-					"name": "Veil rise",
-					"slug": "gradient-8"
-				},
-				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 60%) 0%, rgb(from var(--wp--preset--color--base) r g b / 0%) 100%)",
-					"name": "Glow fade",
-					"slug": "gradient-9"
-				},
-				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base) r g b / 0%) 0%, rgb(from var(--wp--preset--color--base) r g b / 60%) 100%)",
-					"name": "Shade rise",
-					"slug": "gradient-10"
-				},
-				{
-					"gradient": "linear-gradient(180deg, var(--wp--preset--color--base-2) 40%, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 100%)",
-					"name": "White fade",
-					"slug": "gradient-11"
-				},
-				{
-					"gradient": "linear-gradient(180deg, rgb(from var(--wp--preset--color--base-2) r g b / 0%) 0%, var(--wp--preset--color--base-2) 60%)",
-					"name": "White rise",
-					"slug": "gradient-12"
-				}
-			],
 			"duotone": [
 				{
 					"colors": [
