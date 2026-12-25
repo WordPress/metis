@@ -82,21 +82,7 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:pattern {"slug":"metis/tabs-vertical"} /-->
-
-<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"0"}}}} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"verticalAlignment":"stretch","layout":{"type":"default"}} -->
-<div class="wp-block-column is-vertically-aligned-stretch"></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"66.66%","layout":{"type":"default"}} -->
-<div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline","style":{"dimensions":{"width":"var:preset|dimension|100"},"typography":{"textAlign":"center"}}} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-text-align-center wp-element-button" href="<?php echo esc_url( home_url( '/metis-templates/' ) ); ?>"><?php esc_html_e( 'Browse all templates', 'metis' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></section>
+<!-- wp:pattern {"slug":"metis/tabs-vertical"} /--></section>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 
