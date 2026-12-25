@@ -11,6 +11,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Mētis is a block theme for creators in an unmapped moment: people who work in more than one form and keep finding their way as the work changes. Six starter-site templates share one pattern library, six style variations, and a Dark Mode switch, all designed to be customized in the Site Editor until the site feels like yours.
 
+The name comes from the ancient Greek word mētis (μῆτις): the practical intelligence of reading a situation as it shifts with whatever is at hand. Homer gave it to Odysseus, and the style variations are named after the locations visited in his travels.
+
 == Frequently Asked Questions ==
 
 = Which header should I use? =
