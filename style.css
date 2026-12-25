@@ -185,13 +185,6 @@ footer.wp-block-template-part {
 	object-fit: cover;
 }
 
-/* Three 16rem columns with 16px gaps fit; four don't. */
-@container (width >= calc(48rem + 32px)) and (width < calc(64rem + 48px)) {
-	.no-orphan > li:nth-child(4 of li:not([style*="none"])) {
-		display: none;
-	}
-}
-
 @media (min-width: 783px) {
 	.stagger-middle > li:nth-child(3n+2 of li:not([style*="none"])) {
 		margin-top: var(--wp--preset--spacing--70);
