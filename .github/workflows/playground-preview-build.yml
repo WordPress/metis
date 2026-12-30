@@ -1,0 +1,66 @@
+name: Playground Preview Build
+
+# Zips the theme from the pull request so the publish workflow can post a
+# WordPress Playground preview. This runs untrusted pull request code, so it
+# only gets read access and hands a ZIP to the publish workflow.
+on:
+    pull_request:
+        types: [opened, synchronize, reopened]
+        # Skip pull requests that only touch repository tooling: nothing there
+        # changes what the theme looks like in Playground. A pull request that
+        # touches both these files and the theme itself still gets a preview.
+        paths-ignore:
+            - '.agents/**'
+            - '.github/**'
+            - '.husky/**'
+            - 'tools/**'
+            - '.gitignore'
+            - '.nvmrc'
+            - '.stylelintignore'
+            - '.stylelintrc.json'
+            - '.wp-env.json'
+            - '*.md'
+            - 'composer.json'
+            - 'composer.lock'
+            - 'package.json'
+            - 'package-lock.json'
+            - 'phpcs.xml.dist'
+
+# Cancels an earlier build for the same pull request.
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+# Disable permissions for all available scopes by default.
+# Any needed permissions are configured at the job level.
+permissions: {}
+
+jobs:
+    build:
+        name: Build the theme ZIP
+        permissions:
+            contents: read
+        uses: WordPress/action-wp-playground-pr-preview/.github/workflows/preview-build.yml@v4
+        with:
+            artifacts: metis=build/metis.zip
+            # Packages the committed theme files in a `metis` folder, leaving
+            # out files that are only used to develop the theme.
+            build-command: |
+                set -euo pipefail
+                mkdir -p build
+                git archive --format=zip --prefix=metis/ --output=build/metis.zip HEAD -- . \
+                    ':!.agents' \
+                    ':!.github' \
+                    ':!.husky' \
+                    ':!tools' \
+                    ':!.gitignore' \
+                    ':!.nvmrc' \
+                    ':!.stylelintignore' \
+                    ':!.stylelintrc.json' \
+                    ':!.wp-env.json' \
+                    ':!*.md' \
+                    ':!composer.json' \
+                    ':!composer.lock' \
+                    ':!package.json' \
+                    ':!package-lock.json' \
+                    ':!phpcs.xml.dist'
