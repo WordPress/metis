@@ -31,16 +31,6 @@
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:navigation {"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Name of the main site navigation', 'metis' ); ?>","showSubmenuIcon":false,"submenuVisibility":"always","overlayMenu":"never","style":{"typography":{"textTransform":"uppercase","lineHeight":"1.3","fontStyle":"normal","fontWeight":"600"},"spacing":{"blockGap":"0"}},"fontSize":"3-x-large","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"<?php echo esc_html_x( 'More', 'Name of a Group block', 'metis' ); ?>"},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}},"fontSize":"small"} -->
-<p class="has-text-align-center has-small-font-size"><?php esc_html_e( 'Landmark is a studio that holds many things at once.', 'metis' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-glossy","style":{"typography":{"textTransform":"uppercase"}}} -->
-<div class="wp-block-button is-style-glossy"><a class="wp-block-button__link wp-element-button" style="text-transform:uppercase"><?php esc_html_e( 'About the Studio', 'metis' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group --></div>
+<!-- wp:site-tagline {"style":{"typography":{"textAlign":"center"}},"fontSize":"small"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
