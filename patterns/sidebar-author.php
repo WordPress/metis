@@ -19,7 +19,7 @@
 <h2 class="wp-block-heading has-small-font-size" style="margin-bottom:var(--wp--preset--spacing--30);text-transform:uppercase"><?php esc_html_e( 'Meet the author', 'metis' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:post-author-name {"isLink":true,"className":"no-underline is-style-plain","fontSize":"medium"} /--></div>
+<!-- wp:post-author-name {"isLink":true,"className":"is-style-plain","fontSize":"medium"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

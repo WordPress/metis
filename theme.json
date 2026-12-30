@@ -958,13 +958,24 @@
 				"css": "white-space: nowrap;\n&::before {\n\tcontent: \"¬\";\n\tmargin-inline-end: 0.125rem;\n}\n&.is-style-plain::before {\n\tcontent: none;\n}",
 				"elements": {
 					"link": {
+						":focus-visible": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
 						":hover": {
 							"color": {
 								"text": "var(--wp--preset--color--contrast)"
+							},
+							"typography": {
+								"textDecoration": "underline"
 							}
 						},
 						"color": {
 							"text": "var(--wp--preset--color--accent-4)"
+						},
+						"typography": {
+							"textDecoration": "none"
 						}
 					}
 				},
@@ -1111,13 +1122,24 @@
 				"css": "word-break: normal;",
 				"elements": {
 					"link": {
+						":focus-visible": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
 						":hover": {
 							"color": {
 								"text": "var(--wp--preset--color--contrast)"
+							},
+							"typography": {
+								"textDecoration": "underline"
 							}
 						},
 						"color": {
 							"text": "var(--wp--preset--color--accent-4)"
+						},
+						"typography": {
+							"textDecoration": "none"
 						}
 					}
 				},
