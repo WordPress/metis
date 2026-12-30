@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Card",
+	"slug": "card",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"background": {
+			"backgroundClip": "padding-box"
+		},
+		"border": {
+			"color": "transparent",
+			"radius": "11px",
+			"style": "solid",
+			"width": "1px"
+		},
+		"color": {
+			"gradient": "var(--wp--preset--gradient--gradient-11), var(--wp--preset--gradient--gradient-7)"
+		},
+		"css": "position:relative; &.has-background{background-image:none;} &::before{background:var(--wp--preset--gradient--gradient-7);border-radius:inherit;content:\"\";inset:-1px;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:1px;pointer-events:none;position:absolute;}",
+		"spacing": {
+			"padding": {
+				"bottom": "var(--wp--preset--spacing--30)",
+				"left": "var(--wp--preset--spacing--30)",
+				"right": "var(--wp--preset--spacing--30)",
+				"top": "var(--wp--preset--spacing--30)"
+			}
+		}
+	}
+}

@@ -9,3 +9,10 @@
 .wp-block-button .wp-block-button__link:active {
 	transform: none;
 }
+
+/* theme.json loads after style.css here, and its underlines reset the thickness. */
+a:hover,
+a:focus-visible,
+.wp-block-query-pagination-numbers a {
+	text-decoration-thickness: 1px;
+}
