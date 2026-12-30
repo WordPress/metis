@@ -125,12 +125,6 @@ footer.wp-block-template-part {
 	}
 }
 
-@media (prefers-color-scheme: dark) {
-	.wp-block-group.is-style-gradient-flow {
-		--metis-gradient-top: var(--wp--preset--color--accent-9);
-	}
-}
-
 /* Utility classes. Doubled selectors (.fill-cover.fill-cover) outrank the
    block's own layout styles. */
 
@@ -243,6 +237,25 @@ footer.wp-block-template-part {
 
 .metis-mode-toggle {
 	cursor: pointer;
+}
+
+html[data-metis-mode="dark"] {
+	color-scheme: dark;
+	--wp--preset--color--base: var(--wp--custom--mode--base);
+	--wp--preset--color--contrast: var(--wp--custom--mode--contrast);
+	--wp--preset--color--accent-3: var(--wp--custom--mode--accent-3);
+	--wp--preset--color--accent-4: var(--wp--custom--mode--accent-4);
+	--wp--preset--color--accent-5: var(--wp--custom--mode--accent-5);
+	--wp--preset--color--accent-6: var(--wp--custom--mode--accent-6);
+	--wp--preset--color--base-3: var(--wp--custom--mode--base-3);
+	--wp--preset--color--base-2: var(--wp--custom--mode--base-2);
+	--wp--preset--color--accent-1: var(--wp--custom--mode--accent-1);
+	--wp--preset--color--accent-2: var(--wp--custom--mode--accent-2);
+	--wp--preset--color--accent-7: var(--wp--custom--mode--accent-7);
+	--wp--preset--color--accent-8: var(--wp--custom--mode--accent-8);
+	--wp--preset--color--accent-9: var(--wp--custom--mode--accent-9);
+	--wp--preset--color--accent-10: var(--wp--custom--mode--accent-10);
+	--wp--preset--duotone--duotone-2: var(--wp--custom--mode--artwork);
 }
 
 .hero-rotate.hero-rotate {

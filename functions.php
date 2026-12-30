@@ -197,6 +197,8 @@ if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 	/**
 	 * Make a Group with the metis-mode-toggle class work as the Dark Mode button.
 	 *
+	 * The script prints only on pages with a button, so removing every button turns Dark Mode off.
+	 *
 	 * @param string $block_content The block content.
 	 * @param array  $block         The block.
 	 * @return string The block content, with the toggle attributes added.
@@ -205,6 +207,7 @@ if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 		if ( ! str_contains( $block['attrs']['className'] ?? '', 'metis-mode-toggle' ) ) {
 			return $block_content;
 		}
+		add_action( 'wp_head', 'metis_mode_toggle_head' );
 		$tags = new WP_HTML_Tag_Processor( $block_content );
 		if ( $tags->next_tag() ) {
 			$tags->set_attribute( 'role', 'button' );
@@ -217,34 +220,11 @@ if ( ! function_exists( 'metis_mode_toggle_render' ) ) :
 endif;
 add_filter( 'render_block_core/group', 'metis_mode_toggle_render', 10, 2 );
 
-if ( ! function_exists( 'metis_mode_toggle_colors' ) ) :
-	/**
-	 * Get the Dark Mode colours from styles/cimmeria.json.
-	 *
-	 * @return array The colour settings, or an empty array.
-	 */
-	function metis_mode_toggle_colors() {
-		// Called twice per page (wp_head and wp_body_open), so read the file once.
-		static $colors = null;
-		if ( null === $colors ) {
-			$style  = wp_json_file_decode( get_theme_file_path( 'styles/cimmeria.json' ), array( 'associative' => true ) );
-			$colors = $style['settings']['color'] ?? array();
-		}
-		return $colors;
-	}
-endif;
-
 if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 	/**
-	 * Print the Dark Mode styles and toggle script in the page head.
+	 * Print the Dark Mode toggle script in the page head.
 	 */
 	function metis_mode_toggle_head() {
-		$colors = metis_mode_toggle_colors();
-		$css    = 'color-scheme:dark;--wp--preset--duotone--duotone-2:url(#metis-mode-artwork);';
-		foreach ( $colors['palette'] ?? array() as $color ) {
-			$css .= '--wp--preset--color--' . esc_attr( $color['slug'] ) . ':' . esc_attr( $color['color'] ) . ';';
-		}
-		echo '<style id="metis-mode-toggle">html[data-metis-mode="dark"]{' . wp_strip_all_tags( $css ) . "}</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $css is escaped above.
 		wp_print_inline_script_tag(
 			"(function(){var k='metis-mode',h=document.documentElement,s='.metis-mode-toggle';" .
 			"function sync(){document.querySelectorAll(s).forEach(function(b){b.setAttribute('aria-pressed',h.dataset.metisMode?'true':'false')})}" .
@@ -257,27 +237,3 @@ if ( ! function_exists( 'metis_mode_toggle_head' ) ) :
 		);
 	}
 endif;
-add_action( 'wp_head', 'metis_mode_toggle_head' );
-
-if ( ! function_exists( 'metis_mode_toggle_svg' ) ) :
-	/**
-	 * Print the SVG filter that keeps Artwork duotone logos and icons visible in Dark Mode.
-	 */
-	function metis_mode_toggle_svg() {
-		$duotone           = wp_list_filter( metis_mode_toggle_colors()['duotone'] ?? array(), array( 'slug' => 'duotone-2' ) );
-		$hex               = reset( $duotone )['colors'][1] ?? '#FFFFFF';
-		list( $r, $g, $b ) = array_map(
-			static function ( $channel ) {
-				return round( $channel / 255, 3 );
-			},
-			sscanf( $hex, '#%02x%02x%02x' )
-		);
-		printf(
-			'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="metis-mode-artwork" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 %1$s 0 0 0 0 %2$s 0 0 0 0 %3$s 0 0 0 1 0" /></filter></svg>',
-			esc_attr( $r ),
-			esc_attr( $g ),
-			esc_attr( $b )
-		);
-	}
-endif;
-add_action( 'wp_body_open', 'metis_mode_toggle_svg' );
