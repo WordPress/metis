@@ -22,7 +22,7 @@
 
 <!-- wp:buttons {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}} -->
 <div class="wp-block-buttons alignwide"><!-- wp:button {"className":"is-style-glossy"} -->
-<div class="wp-block-button is-style-glossy"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Discover the theme', 'metis' ); ?></a></div>
+<div class="wp-block-button is-style-glossy"><a class="wp-block-button__link wp-element-button" href="#some-shapes-to-start-from"><?php esc_html_e( 'Discover the theme', 'metis' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
