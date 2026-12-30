@@ -35,7 +35,7 @@ If the Gradient animation is not for you, you can remove it. It sits in the "Mas
 
 == Copyright ==
 
-Mētis WordPress Theme, (C) 2026 Automattic
+Mētis WordPress Theme, (C) 2026 the WordPress team
 Mētis is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify
